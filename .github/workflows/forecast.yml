@@ -12,6 +12,12 @@ on:
 permissions:
   contents: write
 
+# One run at a time: two overlapping runs would race on the commit/push and
+# on the Pages deployment.
+concurrency:
+  group: forecast
+  cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -48,3 +54,27 @@ jobs:
           git add charts/*.url charts/summaries.json 2>/dev/null || true
           git diff --staged --quiet || git commit -m "Automated run: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git push
+
+      # site/ is exactly what EdgeOne gets (index.html + charts/), so the
+      # stable GitHub Pages URL always shows the same page.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  # Stable, token-free URL: https://rumenmitrev.github.io/aegean-forecast/
+  # (EdgeOne's *.edgeone.cool links are signed and expire after 3 hours.)
+  pages:
+    needs: run
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Link on the run summary
+        run: echo "### Dashboard (stable link)"$'\n\n'"${{ steps.deploy.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"

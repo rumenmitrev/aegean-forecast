@@ -64,7 +64,12 @@ Every run:
 
 Automated via a GitHub Actions workflow (`.github/workflows/forecast.yml`, currently manual-only:
 **Actions -> Aegean forecast -> Run workflow**, or `gh workflow run forecast.yml -f ai=config`) that runs
-the script, deploys, and commits the updated `runs.csv`/`dashboard.html` back to the repo.
+the script, commits the updated `runs.csv`/`dashboard.html` back to the repo, and publishes `site/`.
+
+**Dashboard (stable link): https://rumenmitrev.github.io/aegean-forecast/** -- published by the
+workflow's `pages` job (GitHub Pages, source "GitHub Actions"). The EdgeOne Pages deploy still runs
+as a mirror, but its `*.edgeone.cool` domain only works through a signed link that expires after
+~3 hours (printed in the run log and on the run summary); a bare visit answers 401.
 
 ### Claude on/off
 

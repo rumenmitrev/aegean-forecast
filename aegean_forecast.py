@@ -2087,11 +2087,11 @@ def deploy_dashboard():
     # --json emits one line with a "url" field carrying ?eo_token=...&eo_time=...
     # (a signed, expiring access link). The bare *.edgeone.cool origin used to
     # serve the page on its own; since Dec 2026 EdgeOne answers it with 401
-    # unless the link is signed, so the bare URL is no longer a working
-    # bookmark -- a custom domain bound in the EdgeOne Makers console is the
-    # stable public URL. So print the signed link every run (nothing on this
-    # site or in this public repo is private -- owner's call), and in GitHub
-    # Actions also put it on the run's summary page so it's one click away.
+    # unless the link is signed, and signed links last 3 hours -- so the bare
+    # URL is no longer a working bookmark. The stable public URL is GitHub
+    # Pages (the workflow's "pages" job publishes the same site/ dir). The
+    # signed link is still printed every run (nothing on this site or in this
+    # public repo is private -- owner's call) and put on the run summary.
     line = next((l for l in result.stdout.splitlines() if l.strip().startswith("{")), None)
     url = None
     if line:
@@ -2107,9 +2107,7 @@ def deploy_dashboard():
             summary = os.environ.get("GITHUB_STEP_SUMMARY")
             if summary:
                 with open(summary, "a", encoding="utf-8") as f:
-                    f.write(f"### Dashboard\n\n[Open the dashboard (signed link, expires)]({url})\n\n"
-                            "For a permanent link, bind a custom domain to the project in the "
-                            "EdgeOne Makers console.\n")
+                    f.write(f"### EdgeOne mirror\n\n[Open on EdgeOne (signed link, valid ~3 h)]({url})\n\n")
     else:
         print(f"\nPublished to EdgeOne Pages (couldn't parse URL from output, full result below):\n{result.stdout.strip()}")
 
