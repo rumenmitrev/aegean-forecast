@@ -86,15 +86,21 @@
   // ---- 500 hPa interpretation thresholds for the AI prompts, optional ------
   // Seasonal, so set them for the trip month. Defaults (if this block is
   // omitted) are the early-October values: ridge >5850 m, trough <5700 m,
-  // cold pool t500 < -20 C, normal -10 to -15 C. Mid-April over the
-  // southern Aegean the upper air is markedly colder and lower: climatology
-  // is roughly z500 ~5650-5750 m and t500 ~ -17 to -21 C, and the spring
-  // cut-off lows that bring squally weather run -25 C or colder.
+  // cold pool t500 < -20 C, normal -10 to -15 C.
+  // Mid-April values below are from two independent sources (checked Dec 2026):
+  //  - NCEP/NCAR reanalysis, April 1991-2020 mean, 35-37.5N 25-27.5E:
+  //    z500 5634-5668 m, t500 -19.4 to -18.0 C
+  //  - Radiosondes Athens 16716 + Heraklion 16754, 10-25 Apr 2015-2024
+  //    (56 soundings, Univ. of Wyoming archive): z500 mean 5678 m,
+  //    p10/p90 5580/5774 m; t500 mean -18.0 C, p25-p75 -19.2 to -16.5,
+  //    p10 -22.1, coldest -24.6 C
+  // So: ridge ~ above p90, trough ~ p10-15, cold pool just beyond p10,
+  // normal ~ the middle half.
   "upper_air": {
-    "z500_ridge_m": 5800,
+    "z500_ridge_m": 5770,
     "z500_trough_m": 5600,
-    "t500_cold_pool_c": -25,
-    "t500_normal_c": "-17 to -21"
+    "t500_cold_pool_c": -23,
+    "t500_normal_c": "-16 to -20"
   },
 
   // ---- Medium-range/sea-state kernel, optional ------------------------------
