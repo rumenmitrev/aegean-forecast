@@ -1,12 +1,18 @@
 # Secrets -- never commit these
+anthropic_api_key.txt
+# Old EdgeOne deploy credentials (EdgeOne no longer used) -- keep ignored
+# in case a local copy is still lying around.
 edgeone_token.txt
 tencentcloud_credentials.env
-anthropic_api_key.txt
 
 # Regenerable
 node_modules/
 __pycache__/
 .edgeone/
+# Generated every run and published straight to GitHub Pages by the
+# workflow -- not kept in git (runs.csv is, for run-to-run comparison).
+dashboard.html
+site/
 
 # Local-machine-specific, not relevant to the repo
 cron.log

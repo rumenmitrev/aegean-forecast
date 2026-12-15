@@ -12,8 +12,8 @@ on:
 permissions:
   contents: write
 
-# One run at a time: two overlapping runs would race on the commit/push and
-# on the Pages deployment.
+# One run at a time: two overlapping runs would race on the runs.csv
+# commit/push and on the Pages deployment.
 concurrency:
   group: forecast
   cancel-in-progress: false
@@ -27,42 +27,44 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+          cache: pip
+          cache-dependency-path: .github/workflows/forecast.yml
 
       - run: pip install requests anthropic
 
-      - run: npm ci
+      # charts/ holds the downloaded ECMWF PNGs, their .url sidecars (skip
+      # re-downloading unchanged charts) and summaries.json (skip re-asking
+      # Claude to describe a chart it already described). It's gitignored, so
+      # it's carried between runs with the Actions cache: restore the newest
+      # copy, and the post-job step saves this run's under a fresh key.
+      - uses: actions/cache@v4
+        with:
+          path: charts
+          key: charts-${{ github.run_id }}
+          restore-keys: charts-
 
       - run: python3 aegean_forecast.py
         env:
-          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # Empty on scheduled runs (no inputs) -> area.json's "ai" applies.
           AI_MODE: ${{ inputs.ai }}
 
-      - name: Commit updated data
+      # runs.csv is the only generated file kept in git: the next run reads it
+      # to tell the AI summary what changed since last time. The dashboard
+      # itself is published straight from site/ by the pages job below.
+      - name: Commit runs.csv
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add runs.csv dashboard.html site/index.html
-          git add site/charts/ 2>/dev/null || true
-          # Cache chart URLs and summaries so the next run skips re-downloading
-          # unchanged ECMWF charts and avoids 14 unnecessary Claude vision calls.
-          git add charts/*.url charts/summaries.json 2>/dev/null || true
+          git add runs.csv
           git diff --staged --quiet || git commit -m "Automated run: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git push
 
-      # site/ is exactly what EdgeOne gets (index.html + charts/), so the
-      # stable GitHub Pages URL always shows the same page.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
-  # Stable, token-free URL: https://rumenmitrev.github.io/aegean-forecast/
-  # (EdgeOne's *.edgeone.cool links are signed and expire after 3 hours.)
+  # Stable public URL: https://rumenmitrev.github.io/aegean-forecast/
   pages:
     needs: run
     runs-on: ubuntu-latest
@@ -77,4 +79,4 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Link on the run summary
-        run: echo "### Dashboard (stable link)"$'\n\n'"${{ steps.deploy.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "### Dashboard"$'\n\n'"${{ steps.deploy.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"

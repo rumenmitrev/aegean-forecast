@@ -3,16 +3,16 @@
 Sailing forecast pull, config-driven via area.json.
 
 New area or dates: edit area.json -- trip_start/trip_end/timezone,
-chart_projection, edgeone_project_name, page_title/eyebrow/heading, the
+chart_projection, site_url, page_title/eyebrow/heading, the
 spots list (name/lat/lon/short/short_mobile), medium_models (which models
 feed the medium-range consensus), and optional kernel_step_deg,
 map_pad_lon/map_pad_lat, spread_wind_kt/spread_dir_deg/dir_flag_min_wind_kt,
 local_knowledge, upper_air (seasonal 500 hPa thresholds for the AI prompts)
 and ai (Claude on/off/auto switch). No code edit needed for any of that. What still needs a
 manual step (documented in README.md): rerun fetch_coastline.py after
-changing spots, and set up a fresh EdgeOne project / GitHub repo / Actions
-cron if this is meant to run as a second, independent area alongside this
-one -- those are about *where*/*when* it deploys, not what data it shows.
+changing spots, and set up a fresh GitHub repo (Actions + Pages) if this is
+meant to run as a second, independent area alongside this one -- that's
+about *where*/*when* it publishes, not what data it shows.
 
 Progressively sharper picture as the trip approaches:
   >46 days out : nothing skillful yet -> says when each tier switches on.
@@ -69,7 +69,6 @@ import math
 import os
 import pathlib
 import re
-import subprocess
 import sys
 import time
 from zoneinfo import ZoneInfo
@@ -140,13 +139,9 @@ TRIP_TZ = ZoneInfo(_area["timezone"])
 # chart_projection needs to be one of those, covering the area's location.
 CHART_PROJECTION = _area["chart_projection"]
 
-# Give a new area its own project name in area.json, or this overwrites the
-# live site of whichever area last used this name instead of standing up a
-# second one. RUNS_CSV/DASHBOARD_OUT/SITE_DIR/CHARTS_DIR below are relative
-# to this file's own directory, so a fresh copy of the whole project (see
-# README.md's new-area guide) keeps a second area's files separate on their
-# own regardless.
-EDGEONE_PROJECT_NAME = _area["edgeone_project_name"]
+# Public URL of the published dashboard (GitHub Pages) -- optional; used for
+# the page's share-preview tags and printed at the end of a run.
+SITE_URL = _area.get("site_url", "")
 
 # Dashboard header text -- see dashboard_template.html's buildHeader().
 PAGE_TITLE = _area["page_title"]
@@ -227,15 +222,14 @@ RUNS_CSV = pathlib.Path(__file__).resolve().parent / "runs.csv"
 COASTLINE_JSON = pathlib.Path(__file__).resolve().parent / "coastline.json"
 DASHBOARD_TEMPLATE = pathlib.Path(__file__).resolve().parent / "dashboard_template.html"
 DASHBOARD_OUT = pathlib.Path(__file__).resolve().parent / "dashboard.html"
-# EdgeOne Pages publish: a dedicated site/ dir (index.html only, not the repo)
-# gets deployed as a stable named project so every run updates the same URL.
+# GitHub Pages publish: the workflow uploads this dedicated site/ dir
+# (index.html + charts/ only, never the repo root) as the Pages artifact.
 SITE_DIR = pathlib.Path(__file__).resolve().parent / "site"
-EDGEONE_TOKEN_FILE = pathlib.Path(__file__).resolve().parent / "edgeone_token.txt"
 # LLM sailing summary: Claude API. Tried a local no-auth model
 # (deepseek-r1:1.5b via Ollama) first -- confirmed live that it hallucinates
 # ungrounded output (wrong units, fabricated place names, wrong dates) on
 # this exact task, so that approach was abandoned in favor of a real model.
-# Same graceful-skip pattern as the EdgeOne deploy if the key is missing.
+# Skips gracefully (the AI cards just stay hidden) if the key is missing.
 ANTHROPIC_API_KEY_FILE = pathlib.Path(__file__).resolve().parent / "anthropic_api_key.txt"
 SAILING_SUMMARY_MODEL = "claude-opus-5-5"
 # Opus 5.5 defaults to "medium" effort (Opus 5 defaulted to "high"); pin it
@@ -1521,7 +1515,7 @@ def generate_sailing_summary(wind_records, wind_source_label, sea_records, previ
     """Ask Claude (SAILING_SUMMARY_MODEL) to turn this run's data into a
     sailing-focused narrative. Returns None (never raises) if the API key
     isn't set up or the call fails, so the rest of the pipeline is
-    unaffected either way -- same graceful-skip pattern as deploy_dashboard.
+    unaffected either way.
 
     previous_run_csv (raw runs.csv text from before this run overwrote it,
     or None on the very first run) lets the model call out what changed
@@ -2034,7 +2028,21 @@ def write_dashboard(payload):
     import shutil
     template = DASHBOARD_TEMPLATE.read_text(encoding="utf-8")
     coastline = COASTLINE_JSON.read_text(encoding="utf-8") if COASTLINE_JSON.exists() else "null"
-    html = template.replace("__DASHBOARD_DATA_JSON__", json.dumps(payload, ensure_ascii=False))
+    # Head tags are baked in server-side (not only set by JS) so link previews
+    # in chat apps / search engines -- which don't run JS -- show the real
+    # title and route instead of the template's placeholder.
+    from html import escape
+    description = f"{EYEBROW} -- {HEADING}. Wind, sea state and model-consensus forecast " \
+                  f"for {TRIP_START:%-d %b} - {TRIP_END:%-d %b %Y}."
+    head_tags = (f'<title>{escape(PAGE_TITLE)}</title>\n'
+                 f'<meta name="description" content="{escape(description)}">\n'
+                 f'<meta property="og:type" content="website">\n'
+                 f'<meta property="og:title" content="{escape(PAGE_TITLE)}">\n'
+                 f'<meta property="og:description" content="{escape(description)}">')
+    if SITE_URL:
+        head_tags += f'\n<meta property="og:url" content="{escape(SITE_URL)}">'
+    html = template.replace("<title>Sailing Forecast</title>", head_tags)
+    html = html.replace("__DASHBOARD_DATA_JSON__", json.dumps(payload, ensure_ascii=False))
     html = html.replace("__COASTLINE_DATA_JSON__", coastline)
     DASHBOARD_OUT.write_text(html, encoding="utf-8")
     # Separate publish dir with only index.html -- deploying SITE_DIR (not the
@@ -2052,67 +2060,6 @@ def write_dashboard(payload):
             if src.exists():
                 shutil.copy2(src, dst)
 
-
-def deploy_dashboard():
-    """Publish site/ to EdgeOne Pages under a stable project name, so every
-    run updates the same URL instead of minting a new one. No-ops cleanly
-    (prints why) if the token isn't set up yet or the CLI isn't installed --
-    this is meant to be safe to call from every run regardless."""
-    token = os.environ.get("EDGEONE_API_TOKEN")
-    if not token and EDGEONE_TOKEN_FILE.exists():
-        token = EDGEONE_TOKEN_FILE.read_text(encoding="utf-8").strip()
-    if not token:
-        print(f"\nEdgeOne publish skipped: no token (set EDGEONE_API_TOKEN or write {EDGEONE_TOKEN_FILE.name}).")
-        return
-
-    script_dir = pathlib.Path(__file__).resolve().parent
-    try:
-        result = subprocess.run(
-            ["npx", "edgeone", "makers", "deploy", str(SITE_DIR),
-             "-n", EDGEONE_PROJECT_NAME, "-t", token, "--json"],
-            cwd=script_dir, capture_output=True, text=True, timeout=120,
-        )
-    except FileNotFoundError:
-        print("\nEdgeOne publish skipped: npx/node not found.")
-        return
-    except subprocess.TimeoutExpired:
-        print("\nEdgeOne publish failed: deploy command timed out.", file=sys.stderr)
-        return
-
-    if result.returncode != 0:
-        print(f"\nEdgeOne publish failed (exit {result.returncode}):", file=sys.stderr)
-        print(result.stdout.strip() or result.stderr.strip(), file=sys.stderr)
-        return
-
-    # --json emits one line with a "url" field carrying ?eo_token=...&eo_time=...
-    # (a signed, expiring access link). The bare *.edgeone.cool origin used to
-    # serve the page on its own; since Dec 2026 EdgeOne answers it with 401
-    # unless the link is signed, and signed links last 3 hours -- so the bare
-    # URL is no longer a working bookmark. The stable public URL is GitHub
-    # Pages (the workflow's "pages" job publishes the same site/ dir). The
-    # signed link is still printed every run (nothing on this site or in this
-    # public repo is private -- owner's call) and put on the run summary.
-    line = next((l for l in result.stdout.splitlines() if l.strip().startswith("{")), None)
-    url = None
-    if line:
-        try:
-            data = json.loads(line)
-            url = data.get("url") or data.get("deployUrl") or data.get("domain") or data.get("previewUrl")
-        except json.JSONDecodeError:
-            pass
-    if url:
-        print(f"\nPublished to EdgeOne Pages: {url.split('?')[0]}")
-        if "?" in url:
-            print(f"  Signed access link (the bare URL above answers 401 without it; expires): {url}")
-            summary = os.environ.get("GITHUB_STEP_SUMMARY")
-            if summary:
-                with open(summary, "a", encoding="utf-8") as f:
-                    f.write(f"### EdgeOne mirror\n\n[Open on EdgeOne (signed link, valid ~3 h)]({url})\n\n")
-    else:
-        print(f"\nPublished to EdgeOne Pages (couldn't parse URL from output, full result below):\n{result.stdout.strip()}")
-
-
-# ------------------------------------------------------------------- main --
 
 def main():
     today = now_athens_date()
@@ -2378,8 +2325,9 @@ def main():
         card_summaries=card_summaries,
     )
     write_dashboard(payload)
-    print(f"\nDashboard written to {DASHBOARD_OUT}")
-    deploy_dashboard()
+    print(f"\nDashboard written to {DASHBOARD_OUT} (publish dir: {SITE_DIR}/)")
+    if SITE_URL:
+        print(f"Published by the GitHub Actions 'pages' job to: {SITE_URL}")
 
 
 if __name__ == "__main__":

@@ -41,11 +41,12 @@
   // lists every valid projection code. Pick the one that covers this area.
   "chart_projection": "opencharts_south_east_europe",
 
-  // ---- Deployment identity ---------------------------------------------------
-  // EdgeOne Pages project name. Give a new area its own name -- reusing an
-  // existing one overwrites that area's live site instead of standing up a
-  // second one.
-  "edgeone_project_name": "aegean-forecast",
+  // ---- Published URL, optional ----------------------------------------------
+  // Where the GitHub Actions "pages" job publishes the dashboard (GitHub
+  // Pages: https://<user>.github.io/<repo>/). Used for the page's share-
+  // preview tags and printed at the end of a run; publishing itself doesn't
+  // depend on it.
+  "site_url": "https://rumenmitrev.github.io/aegean-forecast/",
 
   // ---- Dashboard header text -------------------------------------------------
   // The tab title, small-caps eyebrow label, and the big <h1>. The route
