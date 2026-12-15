@@ -25,7 +25,7 @@
     /* --place-N (N = 1..however many spots there are) are set by JS
        (applyPlacePalette(), from PALETTE_LIGHT/PALETTE_DARK below), not
        hardcoded here -- so adding a spot needs no CSS edit, up to the
-       palette's length (12 by default). They still live as real custom
+       palette's length (21 by default). They still live as real custom
        properties (not inline hex), so they stay reactive to a live
        prefers-color-scheme change the same way every other var here is. */
   }
@@ -607,15 +607,19 @@ __COASTLINE_DATA_JSON__
   // need to wrap at all.
   const LABELS = window.matchMedia("(max-width: 480px)").matches ? SHORT_MOBILE : SHORT;
 
-  // Hand-tuned palette (12 entries -- extend both arrays together if an
+  // Hand-tuned palette (21 entries -- extend both arrays together if an
   // area ever needs more; places beyond this count cycle color reuse
   // rather than erroring). Applied to --place-N as real CSS custom
   // properties (not inline hex) so they stay reactive to a live
   // prefers-color-scheme change the same way every other var here is.
   const PALETTE_LIGHT = ["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300",
-                          "#8659c9","#c0392b","#16a3b3","#8e7a3f","#5a67d8","#c2185b"];
+                          "#8659c9","#c0392b","#16a3b3","#8e7a3f","#5a67d8","#c2185b",
+                          "#0b6e99","#9a3412","#4d7c0f","#b5179e","#0f766e","#7a5c00",
+                          "#6d28d9","#be123c","#475569"];
   const PALETTE_DARK  = ["#3987e5","#d95926","#199e70","#c98500","#d55181","#008300",
-                          "#a67ee0","#e05a4d","#33b8c9","#a3894f","#7c86e8","#e0498a"];
+                          "#a67ee0","#e05a4d","#33b8c9","#a3894f","#7c86e8","#e0498a",
+                          "#38a3d1","#e07a4a","#7cb342","#d94fc0","#2bb3a3","#b38a1a",
+                          "#9f7aea","#f0607f","#94a3b8"];
   function applyPlacePalette() {
     const explicit = document.documentElement.getAttribute("data-theme");
     const dark = explicit === "dark" || (explicit !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -827,7 +831,7 @@ __COASTLINE_DATA_JSON__
       paras: [
         "Worst-case 3-second peak gust, from the worst moment, in the worst grid cell, from the most aggressive model. A deliberate safety ceiling — it will usually be higher than what you actually experience.",
         "Compare to Wind (max), not Wind (mean). Gust ÷ Wind (max) ≈ 1.3–1.5 is normal open-sea gustiness. A ratio much higher points to convective or terrain-driven gusts rather than gradient wind.",
-        "Near high islands like Samothrace or Athos, sea cells close to steep terrain can show elevated gusts from orographic effects. The grid already uses sea cells only (cell_selection=sea), but lee turbulence still affects nearby cells."
+        "Near high, steep islands, sea cells close to the terrain can show elevated gusts from orographic and downslope effects, mostly on the lee side. The grid already uses sea cells only (cell_selection=sea), but lee turbulence still affects nearby cells."
       ]
     },
     rain: {
@@ -840,7 +844,7 @@ __COASTLINE_DATA_JSON__
     temp_lo: {
       title: "Temp (low)",
       paras: [
-        "Daily minimum 2-metre air temperature — kernel mean. In the Aegean in early October, typical lows are 18–22 °C.",
+        "Daily minimum 2-metre air temperature — kernel mean.",
         "Relevant for passage planning (night watches, clothing layers) and as a rough proxy for how cool the air mass is relative to the sea surface."
       ]
     },
@@ -848,7 +852,7 @@ __COASTLINE_DATA_JSON__
       title: "Temp (high)",
       paras: [
         "Daily maximum 2-metre air temperature — kernel mean.",
-        "Relevant for crew comfort and for assessing the sea-surface/air temperature difference. When air cools sharply relative to the warm sea in autumn, convective instability can develop — see the Convection card."
+        "Relevant for crew comfort and for assessing the sea-surface/air temperature difference. When the air turns sharply colder than the sea (e.g. behind a cold front), convective instability can develop — see the Convection card."
       ]
     },
     wave: {
@@ -871,7 +875,7 @@ __COASTLINE_DATA_JSON__
       title: "Wave period",
       paras: [
         "Dominant wave period in seconds — the period of the most energetic wave component.",
-        "Short periods (3–5 s) at any significant height produce steep, choppy seas. The Thracian Sea and Aegean wind seas typically run 3–6 s, so check the Wave height (Hs) card for the amber steep-sea indicator which combines height and period.",
+        "Short periods (3–5 s) at any significant height produce steep, choppy seas. Aegean wind seas typically run 3–6 s, so check the Wave height (Hs) card for the amber steep-sea indicator which combines height and period.",
         "Long-period swell (8 s+) is associated with distant storms and produces a rolling, more manageable motion even at larger heights."
       ]
     },
@@ -929,7 +933,7 @@ __COASTLINE_DATA_JSON__
       paras: [
         "Daily indicators for squalls, thunderstorms and waterspouts — worst values across all spots, not a single central point.",
         "CAPE (Convective Available Potential Energy): > 500 J/kg = moderate convective potential, > 1000 J/kg = significant. Low skill beyond about 5 days — treat it as a rough signal only inside that window.",
-        "SST − T850 is sea surface temperature minus the day's minimum 850 hPa temperature. Above 13 °C means cool air sits over a warm sea — the standard Mediterranean indicator for convective instability, squalls and waterspouts. SST marked † is carried forward past the marine model horizon; SST changes slowly in autumn so the extrapolation is reasonable."
+        "SST − T850 is sea surface temperature minus the day's minimum 850 hPa temperature. Above 13 °C means cool air sits over a warm sea — the standard Mediterranean indicator for convective instability, squalls and waterspouts. SST marked † is carried forward past the marine model horizon; SST changes only slowly over a few days, so the extrapolation is reasonable."
       ]
     },
     charts: {
@@ -1252,7 +1256,7 @@ __COASTLINE_DATA_JSON__
       tooltipEl.innerHTML = "";
       const dateRow = document.createElement("div");
       dateRow.className = "t-date";
-      dateRow.textContent = dateLabel(DATA.dates[idx], idx === 0) + (idx === 0 ? "" : " Oct");
+      dateRow.textContent = dateLabel(DATA.dates[idx], true);
       tooltipEl.appendChild(dateRow);
 
       const ranked = PLACES
@@ -1899,7 +1903,7 @@ __COASTLINE_DATA_JSON__
       "GFS CAPE has low skill beyond ~5 days — treat it as a rough signal only inside that window. " +
       "SST − T850 > 13 °C = cool air over warm sea, elevated waterspout and squall risk (standard Med indicator); " +
       "uses daily-min T850 (coldest air = worst instability) and max CAPE across all spots. " +
-      "SST marked † is carried forward past the marine model horizon — SST changes slowly in autumn so this is reasonable.";
+      "SST marked † is carried forward past the marine model horizon — SST changes only slowly over a few days, so this is reasonable.";
     card.appendChild(note);
 
     const convCs = (DATA.cardSummaries || {}).convection;

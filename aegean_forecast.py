@@ -7,7 +7,8 @@ chart_projection, edgeone_project_name, page_title/eyebrow/heading, the
 spots list (name/lat/lon/short/short_mobile), medium_models (which models
 feed the medium-range consensus), and optional kernel_step_deg,
 map_pad_lon/map_pad_lat, spread_wind_kt/spread_dir_deg/dir_flag_min_wind_kt,
-and local_knowledge. No code edit needed for any of that. What still needs a
+local_knowledge, upper_air (seasonal 500 hPa thresholds for the AI prompts)
+and ai (Claude on/off/auto switch). No code edit needed for any of that. What still needs a
 manual step (documented in README.md): rerun fetch_coastline.py after
 changing spots, and set up a fresh EdgeOne project / GitHub repo / Actions
 cron if this is meant to run as a second, independent area alongside this
@@ -170,6 +171,49 @@ OFFICIAL_SOURCES = _area.get("official_sources", [])
 EXTENDED_RANGE_DAYS = 46
 MEDIUM_RANGE_DAYS = 15
 
+# ---- Claude on/off switch ----------------------------------------------------
+# Every Claude call (sailing summary, card summaries, disagreement notes,
+# chart summaries) costs API credits, and far out (EC46-only) there's little
+# worth paying for. area.json's "ai" picks the mode; the AI_MODE env var
+# (e.g. the GitHub workflow's "Run workflow" input) overrides it for one run:
+#   "auto" -- only once the medium-range consensus covers the trip
+#             (<= MEDIUM_RANGE_DAYS out, and on through the trip)
+#   "on"   -- every run          "off" -- never
+# JSON true/false are accepted as on/off. Anything else is a hard error, so
+# a typo can't silently turn spending on (or the summary off).
+AI_MODES = ("auto", "on", "off")
+
+
+def resolve_ai_mode():
+    env = os.environ.get("AI_MODE", "").strip().lower()
+    if env and env != "config":
+        source, mode = "AI_MODE env", env
+    else:
+        raw = _area.get("ai", "auto")
+        raw = {True: "on", False: "off"}.get(raw, raw) if isinstance(raw, bool) else raw
+        source, mode = 'area.json "ai"', str(raw).strip().lower()
+    if mode not in AI_MODES:
+        sys.exit(f"Invalid AI mode {mode!r} from {source}: use one of {', '.join(AI_MODES)}.")
+    return mode, source
+
+
+AI_MODE, AI_MODE_SOURCE = resolve_ai_mode()
+# Set once per run by main() from AI_MODE and the days to departure; None =
+# Claude allowed, otherwise the human-readable reason it's switched off.
+_ai_off_reason = None
+
+
+def claude_api_key():
+    """The Claude API key, or None when there isn't one OR the on/off switch
+    says not to call Claude this run -- every AI feature already skips
+    cleanly on a missing key, so this one gate covers all of them."""
+    if _ai_off_reason:
+        return None
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key and ANTHROPIC_API_KEY_FILE.exists():
+        api_key = ANTHROPIC_API_KEY_FILE.read_text(encoding="utf-8").strip()
+    return api_key or None
+
 CHART_PRODUCTS = [
     ("medium-mslp-wind850",  "MSLP + 850 hPa wind"),
     ("medium-z500-t850",     "500 hPa geopotential + 850 hPa temperature"),
@@ -216,6 +260,17 @@ SPREAD_DIR_DEG = _area.get("spread_dir_deg", 45)
 # Below this, direction is poorly defined in near-calm air -- don't flag
 # direction disagreement between models when nothing is really blowing.
 DIR_FLAG_MIN_WIND_KT = _area.get("dir_flag_min_wind_kt", 5)
+
+# How the AI prompts should read the 500 hPa numbers. These are seasonal
+# (spring upper air over the Aegean is far colder and lower than autumn's),
+# so they live in area.json's optional "upper_air" block next to the trip
+# dates; defaults are the original early-October values.
+_upper_air = _area.get("upper_air", {})
+Z500_RIDGE_M = _upper_air.get("z500_ridge_m", 5850)
+Z500_TROUGH_M = _upper_air.get("z500_trough_m", 5700)
+T500_COLD_POOL_C = _upper_air.get("t500_cold_pool_c", -20)
+T500_NORMAL_C = _upper_air.get("t500_normal_c", "-10 to -15")
+TRIP_SEASON = f"{TRIP_START:%B}"
 
 PLACE_WIDTH = max(len(n) for n in SPOTS) + 2
 
@@ -563,6 +618,15 @@ def fetch(url, params, attempts=3):
             # 60s: the 9-point x 3-model medium-range batch has timed out at
             # 30s three times running (26 Sep CI run lost Keramoti entirely).
             r = requests.get(url, params=params, timeout=60)
+            # 429: Open-Meteo's per-minute quota counts every kernel point
+            # (9 per spot per call), so a route with many spots can trip it
+            # mid-run -- wait out the minute instead of losing the spot.
+            if r.status_code == 429 and attempt < attempts - 1:
+                wait = int(r.headers.get("Retry-After", 60))
+                print(f"  429 rate-limited by {url.split('/')[2]}; waiting {wait}s "
+                      f"(retry {attempt + 1}/{attempts - 1})...", file=sys.stderr)
+                time.sleep(wait)
+                continue
             if r.status_code < 500 or attempt == attempts - 1:
                 r.raise_for_status()
                 return r.json()
@@ -1367,8 +1431,9 @@ def build_methodology_text(wind_source_label, sea_records, upper, convection):
                  f"'{SEA_FILL_MODEL}' = {SEA_FILL_LABEL} fill-in for dates past best_match's horizon -- a "
                  "different wave model, so a step change at that boundary may be a model change, not weather.")
     if upper:
-        text += (f" 500 hPa: z500>5850m=ridge/stable, <5700m=trough. "
-                 "t500<-20°C=cold pool/instability for Oct Aegean (-10 to -15°C is normal background).")
+        text += (f" 500 hPa: z500>{Z500_RIDGE_M}m=ridge/stable, <{Z500_TROUGH_M}m=trough. "
+                 f"t500<{T500_COLD_POOL_C}°C=cold pool/instability for the {TRIP_SEASON} Aegean "
+                 f"({T500_NORMAL_C}°C is normal background).")
     if convection:
         text += (" Convection: CAPE>500 J/kg=moderate convective potential (low skill beyond ~5 days). "
                  "SST-T850>13°C=cool air over warm sea, elevated Med waterspout/squall risk. "
@@ -1382,19 +1447,22 @@ def generate_card_summaries(wind_records, wind_source_label, sea_records, upper,
     no API key or error.  Returns {} on failure."""
     if not wind_records:
         return {}
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key and ANTHROPIC_API_KEY_FILE.exists():
-        api_key = ANTHROPIC_API_KEY_FILE.read_text(encoding="utf-8").strip()
+    api_key = claude_api_key()
     if not api_key:
         return {}
 
     methodology = build_methodology_text(wind_source_label, sea_records, upper, convection)
     data_table = summary_data_table(wind_records, sea_records, upper, convection)
 
+    # Same optional area.json context the main briefing gets (funnels, lee
+    # gusts, season) -- lets a card summary say *where* a number bites.
+    local_knowledge_section = (f"\nLOCAL CONTEXT for this route (use only where the data supports it):\n"
+                               f"{LOCAL_KNOWLEDGE}\n" if LOCAL_KNOWLEDGE else "")
+
     prompt = f"""You are a sailing weather analyst. The data covers {TRIP_START} to {TRIP_END}.
 
 {methodology}
-
+{local_knowledge_section}
 DATA:
 {data_table}
 
@@ -1461,11 +1529,9 @@ def generate_sailing_summary(wind_records, wind_source_label, sea_records, previ
     if not wind_records:
         return None
 
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key and ANTHROPIC_API_KEY_FILE.exists():
-        api_key = ANTHROPIC_API_KEY_FILE.read_text(encoding="utf-8").strip()
+    api_key = claude_api_key()
     if not api_key:
-        print(f"Sailing summary skipped: no key (set ANTHROPIC_API_KEY or write {ANTHROPIC_API_KEY_FILE.name}).")
+        print(f"Sailing summary skipped: {_ai_off_reason or 'no key (set ANTHROPIC_API_KEY or write ' + ANTHROPIC_API_KEY_FILE.name + ')'}.")
         return None
 
     places = ", ".join(SPOTS.keys())
@@ -1572,9 +1638,7 @@ def generate_disagreement_notes(wind_records, upper=None, convection=None):
     if not flagged:
         return {}
 
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key and ANTHROPIC_API_KEY_FILE.exists():
-        api_key = ANTHROPIC_API_KEY_FILE.read_text(encoding="utf-8").strip()
+    api_key = claude_api_key()
     if not api_key:
         return {}
 
@@ -1603,8 +1667,9 @@ def generate_disagreement_notes(wind_records, upper=None, convection=None):
             upper_lines.append(f"{day},{u['z500']},{u['t500']},{u['ws500']},{u['wd500']}")
         upper_section = (
             "\n\n500 hPa upper atmosphere context (GFS, central Aegean daily mean -- "
-            "z500>5850m=ridge/stable, <5700m=trough/disturbed; t500<-20°C=cold pool/instability "
-            "risk for Oct Aegean, -10 to -15°C is normal background):\n"
+            f"z500>{Z500_RIDGE_M}m=ridge/stable, <{Z500_TROUGH_M}m=trough/disturbed; "
+            f"t500<{T500_COLD_POOL_C}°C=cold pool/instability risk for the {TRIP_SEASON} Aegean, "
+            f"{T500_NORMAL_C}°C is normal background):\n"
             + "\n".join(upper_lines)
         )
 
@@ -1617,6 +1682,11 @@ def generate_disagreement_notes(wind_records, upper=None, convection=None):
         conv_section = ("\n\nConvection indicators (CAPE>500=moderate risk, SST-T850>13°C=waterspout risk):\n"
                         + "\n".join(conv_lines))
 
+    local_knowledge_section = (
+        "\nLocal context for this route -- use it to say whether a funnel, strait or lee-gust "
+        f"zone at that spot makes the disagreement matter more (only where it applies):\n{LOCAL_KNOWLEDGE}\n"
+        if LOCAL_KNOWLEDGE else "")
+
     prompt = f"""You are a sailing weather analyst. For each row in the table below, write exactly \
 1-3 plain-English sentences (no markdown) explaining what the model disagreement means in practice \
 for a sailor -- what the models are actually split on, what the upper-atmosphere and convection context \
@@ -1625,8 +1695,8 @@ when available for that date.
 
 Use only what is in the data. Be specific about the numbers. Do not use markdown. Do not invent \
 anything. Respond ONLY with valid JSON: a single object mapping "spot|||date" keys to the note string.
-Example key format: "Lemnos|||2026-10-03"
-
+Example key format: "{next(iter(SPOTS))}|||{TRIP_START}"
+{local_knowledge_section}
 Data:
 {table}{upper_section}{conv_section}"""
 
@@ -1666,9 +1736,7 @@ def generate_chart_summaries(charts_meta):
     Skips gracefully on missing API key or any call failure."""
     if not charts_meta:
         return {}
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key and ANTHROPIC_API_KEY_FILE.exists():
-        api_key = ANTHROPIC_API_KEY_FILE.read_text(encoding="utf-8").strip()
+    api_key = claude_api_key()
     if not api_key:
         return {}
 
@@ -1712,7 +1780,7 @@ def generate_chart_summaries(charts_meta):
                 f"This is an ECMWF official weather chart: {c['label']}, valid {c['date']}, "
                 f"area South-East Europe / Aegean Sea. "
                 "In 2-4 plain sentences (no markdown, no bullet points), describe what the synoptic "
-                "pattern shows and what it means practically for sailors in the Aegean and Thracian Sea: "
+                f"pattern shows and what it means practically for sailors on this route ({HEADING}): "
                 "where the highs/lows/fronts are, the implied wind gradient and direction, and whether "
                 "conditions look settled, transitional, or disturbed for that day."
             )
@@ -2045,6 +2113,14 @@ def main():
     days_out = (TRIP_START - today).days
     print(f"Today {today}, trip starts in {days_out} days.")
 
+    global _ai_off_reason
+    if AI_MODE == "off":
+        _ai_off_reason = f"Claude switched off ({AI_MODE_SOURCE} = off)"
+    elif AI_MODE == "auto" and days_out > MEDIUM_RANGE_DAYS:
+        _ai_off_reason = (f"Claude on auto, waits for the medium-range forecast "
+                          f"(<= {MEDIUM_RANGE_DAYS} days out; trip is {days_out} days out)")
+    print(f"AI summaries: {_ai_off_reason or f'enabled ({AI_MODE_SOURCE} = {AI_MODE})'}.")
+
     # Snapshot the previous run's data before anything below overwrites it --
     # runs.csv itself only ever holds the latest run (see log_rows), but the
     # file on disk right now is still whatever the *last* run left behind
@@ -2052,6 +2128,10 @@ def main():
     # it. Feeds the LLM summary a same-trip before/after comparison without
     # needing runs.csv to accumulate history again.
     previous_run_csv = RUNS_CSV.read_text(encoding="utf-8") if RUNS_CSV.exists() else None
+    # A header-only file (reset when the trip/route changes) has nothing to
+    # compare against -- treat it like a first run.
+    if previous_run_csv and len(previous_run_csv.strip().splitlines()) < 2:
+        previous_run_csv = None
 
     ec46_records = medium_records = sea_records = None
     ec46_available = TRIP_START - dt.timedelta(days=EXTENDED_RANGE_DAYS)

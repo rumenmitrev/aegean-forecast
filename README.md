@@ -1,7 +1,10 @@
 # Aegean Forecast
 
-A sailing-forecast pipeline for the North Aegean (Samothrace, Lemnos,
-Thassos, and nearby spots). Every run:
+A config-driven sailing-forecast pipeline for a Greek sailing route. Currently
+set up (`area.json`) for a one-way passage Lavrion -> Rhodes through the
+Cyclades and Dodecanese, 16-23 April 2027 (14 points along the route: the
+channels, straits and open crossings each day's leg passes through).
+Every run:
 
 1. Pulls ECMWF EC46 extended-range, medium-range consensus (ECMWF IFS / NOAA
    GFS / DWD ICON), and Open-Meteo Marine sea-state data -- whichever tiers
@@ -24,8 +27,12 @@ Thassos, and nearby spots). Every run:
    -- overwritten fresh each run, so it always reflects only the latest
    run's data (past runs' snapshots still exist in git history, just not
    accumulated in the file itself).
-5. Asks Claude (`claude-opus-5-5`) for three types of AI analysis (all skipped
-   cleanly if `ANTHROPIC_API_KEY` isn't set):
+5. Asks Claude (`claude-opus-5-5`) for four types of AI analysis -- all
+   skipped cleanly if `ANTHROPIC_API_KEY` isn't set, and gated by
+   `area.json`'s `"ai"` switch (default `"auto"`: only once the medium-range
+   forecast covers the trip, so far-out runs don't spend API credits; see
+   "Claude on/off" below). Each gets `area.json`'s `local_knowledge` (funnels,
+   lee gusts, season) as context:
    - **Sailing briefing** -- narrative comparing this run to the previous one,
      covering regime, per-spot roughness/calm, disagreement days, convection
      and squall risk, 500 hPa synoptic context, and routing/timing advice.
@@ -35,6 +42,8 @@ Thassos, and nearby spots). Every run:
    - **Disagreement notes** -- for each flagged place/day, a 1-3 sentence note
      explaining what the models are split on, informed by 500 hPa and
      convection data where available.
+   - **Card summaries** -- a 2-3 sentence read of each main dashboard card
+     (wind, wind max, gust, wave, convection).
 6. Writes `dashboard.html` with:
    - Real-coastline map card
    - Official-sources bar (before the AI summary) with links from `area.json`
@@ -53,7 +62,24 @@ Thassos, and nearby spots). Every run:
 7. Deploys to EdgeOne Pages via the `edgeone` CLI, so the same URL stays
    current run after run.
 
-Automated via a scheduled GitHub Actions workflow (`.github/workflows/forecast.yml`, once daily at 10:00 Europe/Athens) that runs the script and commits the updated `runs.csv`/`dashboard.html` back to the repo.
+Automated via a GitHub Actions workflow (`.github/workflows/forecast.yml`, currently manual-only:
+**Actions -> Aegean forecast -> Run workflow**, or `gh workflow run forecast.yml -f ai=config`) that runs
+the script, deploys, and commits the updated `runs.csv`/`dashboard.html` back to the repo.
+
+### Claude on/off
+
+`area.json`'s `"ai"` decides whether a run calls Claude at all (every call uses API credits):
+
+| Value | Claude is called |
+|---|---|
+| `"auto"` (default) | only when the trip is <= 15 days out (medium-range consensus live) and during the trip |
+| `"on"` | every run |
+| `"off"` | never |
+
+Override a single run with the workflow's **ai** dropdown (`config` = use `area.json`) or
+`AI_MODE=on|off|auto python3 aegean_forecast.py` locally. Each run prints its decision
+(`AI summaries: ...`); an unknown value stops the run instead of silently guessing. Check the
+remaining credit balance at https://platform.claude.com/settings/billing -- there's no API for it.
 
 ## How the numbers are calculated
 
@@ -225,7 +251,10 @@ pipeline reads the file fine. Fields:
   width columns respectively). Labels are never auto-abbreviated --
   collision-prone and silently wrong for odd names (nothing would catch two
   spots both landing on the same 3 letters) -- so write both by hand.
-  Up to 12 spots need no other change; see step 3 for more than that.
+  Up to 21 spots need no other change; see step 3 for more than that.
+  Keep neighbouring spots at least ~25 km apart: each one is read as a
+  ~30x25 km kernel, so closer pins mostly sample the same sea and just
+  duplicate each other's numbers.
 - **`kernel_step_deg`** (optional, default `0.15`) -- the medium-range/sea-
   state kernel size in degrees (see "How the numbers are calculated" above).
   Only worth changing if the new area's geography is much tighter or looser
@@ -237,16 +266,26 @@ pipeline reads the file fine. Fields:
   close to the map's edge or a landmass gets cut off.
 - **`local_knowledge`** (optional, default empty) -- a paragraph of
   area-specific sailing effects (channel funneling, gap winds, which spots
-  are sheltered) fed to the AI summary prompt. Leave it out entirely for a
-  new area until you've written a real one -- an empty/missing field just
-  skips that paragraph, rather than feeding the model North-Aegean-specific
-  effects for a place they don't exist in.
+  are sheltered) fed to the AI sailing summary, the per-card summaries and
+  the disagreement-popup notes. Leave it out entirely for a new area until
+  you've written a real one -- an empty/missing field just skips that
+  paragraph, rather than feeding the model another area's effects for a
+  place they don't exist in.
+- **`ai`** (optional, default `"auto"`) -- Claude on/off switch, to save API
+  credits. `"auto"` calls Claude only once the medium-range forecast covers
+  the trip (<= 15 days out); `"on"` every run; `"off"` never. Override one
+  run with the `AI_MODE` env var, or the "Run workflow" dropdown in GitHub
+  Actions (`config` = use this setting).
+- **`upper_air`** (optional) -- seasonal 500 hPa thresholds the AI prompts
+  use to read the upper-air table (`z500_ridge_m`, `z500_trough_m`,
+  `t500_cold_pool_c`, `t500_normal_c`). Defaults are early-October values;
+  spring upper air is much colder and lower, so set these for the trip month.
 
 ### 3. Edit `dashboard_template.html` (usually nothing to do here)
 
 Only touch this file if:
-- **More than 12 spots** -- `PALETTE_LIGHT`/`PALETTE_DARK` in the `<script>`
-  (search for `applyPlacePalette`) have 12 hand-tuned colors; add a matching
+- **More than 21 spots** -- `PALETTE_LIGHT`/`PALETTE_DARK` in the `<script>`
+  (search for `applyPlacePalette`) have 21 hand-tuned colors; add a matching
   pair of hex values to both arrays for each spot beyond that, or extra
   spots cycle color reuse instead of erroring.
 - **Renaming the script file** away from `aegean_forecast.py`, or **changing
@@ -373,8 +412,8 @@ workflow so the two don't both fire.
       page title/eyebrow/heading, `medium_models`, spots (with explicit
       `short`/`short_mobile` per spot), optional `spread_wind_kt`/
       `spread_dir_deg`/`dir_flag_min_wind_kt`/`kernel_step_deg`/
-      `map_pad_lon`/`map_pad_lat`/`local_knowledge`
-- [ ] `dashboard_template.html`: only if more than 12 spots (extend the
+      `map_pad_lon`/`map_pad_lat`/`local_knowledge`/`upper_air`/`ai`
+- [ ] `dashboard_template.html`: only if more than 21 spots (extend the
       palette arrays) -- everything else is already `area.json`-driven
 - [ ] `pip install shapely && python3 fetch_coastline.py` -- verify the map
       visually

@@ -1,7 +1,13 @@
 name: Aegean forecast
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      ai:
+        description: "Claude AI summaries for this run (config = use area.json's \"ai\")"
+        type: choice
+        options: [config, auto, "on", "off"]
+        default: config
 
 permissions:
   contents: write
@@ -28,6 +34,8 @@ jobs:
         env:
           EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Empty on scheduled runs (no inputs) -> area.json's "ai" applies.
+          AI_MODE: ${{ inputs.ai }}
 
       - name: Commit updated data
         run: |
