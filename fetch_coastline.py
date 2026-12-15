@@ -22,8 +22,9 @@ import json
 import pathlib
 
 import requests
-from shapely.geometry import LineString, MultiLineString, box
-from shapely.ops import linemerge
+from shapely.geometry import LineString, MultiLineString, Point, box
+from shapely.ops import linemerge, polygonize, unary_union
+from shapely.strtree import STRtree
 
 from aegean_forecast import SPOTS, load_area_config
 
@@ -42,6 +43,9 @@ SIMPLIFY_TOLERANCE_DEG = 0.0015
 # Fragments shorter than this are Overpass noise (single rocks/skerries) at
 # our zoom level -- illegible specks, not worth the bytes.
 MIN_FRAGMENT_POINTS = 6
+# Land pieces smaller than this (~0.2 km^2) aren't filled -- rocks/islets
+# that would be invisible specks at map scale but double the file size.
+MIN_LAND_AREA_DEG2 = 2e-5
 
 
 def query_bbox():
@@ -75,29 +79,84 @@ def fetch_coastline_ways(south, west, north, east):
     raise RuntimeError(f"All Overpass mirrors failed; last error: {last_err}")
 
 
-def stitch_and_simplify(elements):
+def raw_ways(elements):
+    """The coastline ways exactly as OSM draws them: node order is kept, and
+    OSM's coastline convention is LAND ON THE LEFT of that direction -- which
+    is what build_land() uses to tell land from sea."""
     nodes = {e["id"]: (e["lon"], e["lat"]) for e in elements if e["type"] == "node"}
-    ways = [e for e in elements if e["type"] == "way"]
     lines = []
-    for w in ways:
+    for w in (e for e in elements if e["type"] == "way"):
         coords = [nodes[n] for n in w["nodes"] if n in nodes]
         if len(coords) >= 2:
             lines.append(LineString(coords))
+    return lines
+
+
+def stitch_and_simplify(lines):
     merged = linemerge(MultiLineString(lines))
     parts = [merged] if merged.geom_type == "LineString" else list(merged.geoms)
     return [p.simplify(SIMPLIFY_TOLERANCE_DEG, preserve_topology=False) for p in parts]
 
 
 def clip_to_view(parts, minlon, minlat, maxlon, maxlat):
+    """Returns (all clipped pieces, pieces long enough to draw). The full set
+    is what build_land() splits the view with -- dropping a short piece there
+    could leave a land outline open and spill the fill into the sea."""
     clip_box = box(minlon, minlat, maxlon, maxlat)
     clipped = []
     for p in parts:
         inter = p.intersection(clip_box)
         if inter.is_empty:
             continue
-        geoms = [inter] if inter.geom_type == "LineString" else list(inter.geoms)
-        clipped.extend(g for g in geoms if len(list(g.coords)) >= MIN_FRAGMENT_POINTS)
-    return clipped
+        clipped.extend([inter] if inter.geom_type == "LineString" else
+                       [g for g in inter.geoms if g.geom_type == "LineString"])
+    return clipped, [g for g in clipped if len(list(g.coords)) >= MIN_FRAGMENT_POINTS]
+
+
+def _is_land(pt, ways, tree):
+    """Side of the nearest raw OSM coastline the point is on: left = land."""
+    way = ways[tree.nearest(pt)]
+    d = way.project(pt)
+    eps = min(1e-5, way.length / 4)
+    a, b = way.interpolate(max(d - eps, 0)), way.interpolate(min(d + eps, way.length))
+    on = way.interpolate(d)
+    cross = (b.x - a.x) * (pt.y - on.y) - (b.y - a.y) * (pt.x - on.x)
+    return cross > 0
+
+
+def build_land(all_clipped, ways, view_box, pins):
+    """Land polygons for the map fill, area-agnostic: split the view along
+    the coastlines and its own edge, then classify each piece by which side
+    of the nearest OSM coastline it lies (several interior samples, majority
+    vote). Returns [] -- map stays outline-only -- if any forecast spot would
+    end up on land, since that means the classification went wrong."""
+    faces = list(polygonize(unary_union(all_clipped + [view_box.boundary])))
+    tree = STRtree(ways)
+    land = []
+    for f in faces:
+        if f.area < MIN_LAND_AREA_DEG2:                       # slivers, rocks, islets
+            continue
+        samples = [f.representative_point()]
+        minx, miny, maxx, maxy = f.bounds
+        for i in range(1, 7):                                 # deterministic extra samples
+            p = Point(minx + (maxx - minx) * i / 7, miny + (maxy - miny) * ((i * 3) % 7) / 7)
+            if f.contains(p):
+                samples.append(p)
+        votes = sum(_is_land(p, ways, tree) for p in samples)
+        if votes * 2 > len(samples):
+            land.append(f)
+    wet = [n for n, (lat, lon) in pins.items() if any(f.contains(Point(lon, lat)) for f in land)]
+    if wet:
+        print(f"  Land fill SKIPPED: spot(s) {', '.join(wet)} would be on land -- map keeps outlines only.")
+        return []
+    share = sum(f.area for f in land) / view_box.area
+    print(f"  Land fill: {len(land)} polygons, {share * 100:.0f}% of the view")
+    out = []
+    for f in land:
+        g = f.simplify(SIMPLIFY_TOLERANCE_DEG, preserve_topology=True)
+        rings = [g.exterior] + list(g.interiors)
+        out.append([[[round(x, 4), round(y, 4)] for x, y in r.coords] for r in rings])
+    return out
 
 
 def main():
@@ -120,16 +179,22 @@ def main():
     print(f"  {sum(1 for e in elements if e['type'] == 'way')} raw ways, "
           f"{sum(1 for e in elements if e['type'] == 'node')} nodes")
 
-    parts = stitch_and_simplify(elements)
+    ways = raw_ways(elements)
+    parts = stitch_and_simplify(ways)
     print(f"  {len(parts)} stitched/simplified lines")
 
-    clipped = clip_to_view(parts, view_minlon, view_minlat, view_maxlon, view_maxlat)
+    all_clipped, clipped = clip_to_view(parts, view_minlon, view_minlat, view_maxlon, view_maxlat)
     total_pts = sum(len(list(p.coords)) for p in clipped)
     print(f"  {len(clipped)} lines kept after clip+noise-drop, {total_pts} points total")
+
+    land = build_land(all_clipped, ways, box(view_minlon, view_minlat, view_maxlon, view_maxlat), SPOTS)
 
     payload = {
         "bbox": [view_minlon, view_minlat, view_maxlon, view_maxlat],
         "lines": [list(p.coords) for p in clipped],
+        # [[ring, ...], ...] per land polygon (first ring outer, rest holes);
+        # empty = outline-only map (older coastline.json files lack it too).
+        "land": land,
         "pins": {name: [lat, lon] for name, (lat, lon) in SPOTS.items()},
     }
     OUT_PATH.write_text(json.dumps(payload), encoding="utf-8")
