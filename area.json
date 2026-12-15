@@ -112,7 +112,7 @@
   // A tightly clustered set of spots wants less padding than a spread-out
   // route.
   "map_pad_lon": 0.45,
-  "map_pad_lat": 0.3,
+  "map_pad_lat": 0.55,
 
   // ---- HCMR Poseidon regional forecast (tier 5), optional -------------------
   // A second, independent, Greece-specific opinion (wind + wave) from HCMR's

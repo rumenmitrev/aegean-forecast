@@ -114,7 +114,7 @@
   .map-card svg { width: 100%; height: auto; display: block; border-radius: 6px; }
   .map-sea { fill: var(--map-sea); }
   .map-coast { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-linejoin: round; }
-  .map-pin { stroke: var(--surface-card); stroke-width: 1.5; }
+  .map-pin { stroke: var(--surface-card); stroke-width: 0.75; }
   .map-pin-label {
     font-family: "Public Sans", sans-serif; font-size: 11px; font-weight: 600;
     fill: var(--ink-primary); paint-order: stroke; stroke: var(--surface-card); stroke-width: 3;
@@ -771,8 +771,8 @@ __COASTLINE_DATA_JSON__
       if (!pin) return; // place added to SPOTS since fetch_coastline.py last ran
       const [lat, lon] = pin;
       const cx = x(lon), cy = y(lat);
-      svg.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 5, class: "map-pin", fill: PLACE_VAR[place] }));
-      const label = el("text", { x: (cx + 7).toFixed(1), y: (cy + 3.5).toFixed(1), class: "map-pin-label" });
+      svg.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 2.5, class: "map-pin", fill: PLACE_VAR[place] }));
+      const label = el("text", { x: (cx + 4.5).toFixed(1), y: (cy + 3.5).toFixed(1), class: "map-pin-label" });
       label.textContent = LABELS[place];
       svg.appendChild(label);
     });

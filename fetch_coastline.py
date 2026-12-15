@@ -28,7 +28,14 @@ from shapely.ops import linemerge
 from aegean_forecast import SPOTS, load_area_config
 
 OUT_PATH = pathlib.Path(__file__).resolve().parent / "coastline.json"
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+# Public Overpass instances serving the same OSM data, tried in order: the
+# main one regularly answers 502/504 when busy (seen repeatedly), so fall
+# back to the mirrors instead of failing the whole fetch.
+OVERPASS_URLS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+]
 # Points closer together than this (in degrees) collapse to one -- ~150m at
 # this latitude. Fine for a schematic reference map, not for navigation.
 SIMPLIFY_TOLERANCE_DEG = 0.0015
@@ -56,9 +63,16 @@ def fetch_coastline_ways(south, west, north, east):
     # Overpass 406s requests' default User-Agent (confirmed) -- needs any
     # descriptive one.
     headers = {"User-Agent": "aegean-forecast-coastline-fetch/1.0 (personal project)"}
-    r = requests.post(OVERPASS_URL, data={"data": query}, headers=headers, timeout=90)
-    r.raise_for_status()
-    return r.json()["elements"]
+    last_err = None
+    for url in OVERPASS_URLS:
+        try:
+            r = requests.post(url, data={"data": query}, headers=headers, timeout=120)
+            r.raise_for_status()
+            return r.json()["elements"]
+        except (requests.RequestException, ValueError, KeyError) as e:
+            print(f"  {url.split('/')[2]} failed ({e}); trying next mirror...")
+            last_err = e
+    raise RuntimeError(f"All Overpass mirrors failed; last error: {last_err}")
 
 
 def stitch_and_simplify(elements):
