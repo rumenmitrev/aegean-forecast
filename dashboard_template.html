@@ -1016,7 +1016,7 @@ __COASTLINE_DATA_JSON__
     popup.appendChild(closeBtn);
 
     const h3 = document.createElement("h3");
-    h3.textContent = `${spotLabel} · ${dateLabel(date, false)}`;
+    h3.textContent = `${spotLabel} · ${dateLabel(date, true)}`;
     popup.appendChild(h3);
 
     const badge = document.createElement("div");
@@ -1686,7 +1686,7 @@ __COASTLINE_DATA_JSON__
     const toSel   = makeSelect("To",   "leg-to",   spotOpts);
     if (places.length > 1) toSel.value = places[1];
 
-    const dateOpts = DATA.dates.map((d, i) => [d, dateLabel(d, i===0) + (i===0?"":" "+d.slice(5,7)+"/"+d.slice(8))]);
+    const dateOpts = DATA.dates.map(d => [d, dateLabel(d, true)]);  // "17 Apr" for every option, not "17 04/17"
     const dateSel  = makeSelect("Date", "leg-date", dateOpts);
 
     const hourInp  = makeInput("Depart (UTC+3)", "leg-hour", "number", 8, 0, 23, 1);
@@ -1764,8 +1764,13 @@ __COASTLINE_DATA_JSON__
           // Find the right hour in the time series
           const localH = (depHour + h) % 24;
           const daysAhead = Math.floor((depHour + h) / 24);
-          const targetDate = new Date(depDate + "T00:00:00");
-          targetDate.setDate(targetDate.getDate() + daysAhead);
+          // Pure calendar arithmetic in UTC: Open-Meteo's times are already
+          // trip-local strings, so the browser's own timezone must not enter.
+          // (new Date("...T00:00:00") is browser-local midnight, and
+          // toISOString() of that lands on the PREVIOUS date anywhere east of
+          // UTC -- every lookup missed and the table came out empty.)
+          const targetDate = new Date(depDate + "T00:00:00Z");
+          targetDate.setUTCDate(targetDate.getUTCDate() + daysAhead);
           const targetStr = targetDate.toISOString().slice(0,10) + "T" + String(localH).padStart(2,"0") + ":00";
 
           const tIdx = hData.time.indexOf(targetStr);
@@ -1801,6 +1806,19 @@ __COASTLINE_DATA_JSON__
           });
           tbody.appendChild(row);
         }
+        if (!tbody.rows.length) {
+          // Nothing matched: the date is past the live model's horizon (the
+          // usual case far out), so say so instead of an empty table.
+          const times = wpData[0]?.hourly?.time || [];
+          const last = times.length ? times[times.length - 1].slice(0, 10) : null;
+          const p = document.createElement("p");
+          p.className = "leg-error";
+          p.textContent = `No hourly forecast for ${dateLabel(depDate, true)} yet — the live model reaches ` +
+            (last ? `only to ${dateLabel(last, true)}. ` : `about 15 days ahead. `) +
+            `Try again closer to departure.`;
+          results.appendChild(p);
+          return;
+        }
         tbl.appendChild(tbody);
         scroll.appendChild(tbl);
         results.appendChild(scroll);
@@ -1808,7 +1826,7 @@ __COASTLINE_DATA_JSON__
         const note = document.createElement("p");
         note.className = "leg-summary";
         note.style.marginTop = "8px";
-        note.textContent = "Wind at each waypoint along the rhumb line · GFS hourly · Red >25 kt, amber 18–25 kt";
+        note.textContent = "Wind at each waypoint along the rhumb line · ECMWF IFS hourly · Red >25 kt, amber 18–25 kt";
         results.appendChild(note);
 
       } catch (e) {

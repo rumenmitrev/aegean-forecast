@@ -110,7 +110,7 @@
   // view -- see that script's --pad-lon/--pad-lat, which default to these.
   // A tightly clustered set of spots wants less padding than a spread-out
   // route.
-  "map_pad_lon": 0.3,
+  "map_pad_lon": 0.45,
   "map_pad_lat": 0.3,
 
   // ---- HCMR Poseidon regional forecast (tier 5), optional -------------------
@@ -179,6 +179,6 @@
     {"name": "Kos–Nisyros channel (Kos S-coast lee)", "lat": 36.71, "lon": 27.15, "short": "Kos–Nisyros", "short_mobile": "KNi"},
     {"name": "Nisyros–Tilos strait", "lat": 36.52, "lon": 27.30, "short": "Nisyros–Tilos", "short_mobile": "NTi"},
     {"name": "Symi–Datça channel", "lat": 36.69, "lon": 27.80, "short": "Symi–Datça", "short_mobile": "SyD"},
-    {"name": "Rhodes Strait (N tip)", "lat": 36.52, "lon": 28.22, "short": "Rhodes Str.", "short_mobile": "Rho"}
+    {"name": "Rhodes Strait (N tip)", "lat": 36.52, "lon": 28.22, "short": "Rhodes", "short_mobile": "Rho"}
   ]
 }

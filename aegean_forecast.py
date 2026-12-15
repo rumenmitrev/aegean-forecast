@@ -2084,11 +2084,14 @@ def deploy_dashboard():
         print(result.stdout.strip() or result.stderr.strip(), file=sys.stderr)
         return
 
-    # Confirmed live: --json emits one line with a "url" field. That URL
-    # carries ?eo_token=...&eo_time=... (a signed just-deployed link) --
-    # confirmed live that the bare origin alone (no query string) serves the
-    # same content and is what stays stable across redeploys, so strip the
-    # query string before printing it as *the* link to bookmark/share.
+    # --json emits one line with a "url" field carrying ?eo_token=...&eo_time=...
+    # (a signed, expiring access link). The bare *.edgeone.cool origin used to
+    # serve the page on its own; since Dec 2026 EdgeOne answers it with 401
+    # unless the link is signed, so the bare URL is no longer a working
+    # bookmark -- a custom domain bound in the EdgeOne Makers console is the
+    # stable public URL. So print the signed link every run (nothing on this
+    # site or in this public repo is private -- owner's call), and in GitHub
+    # Actions also put it on the run's summary page so it's one click away.
     line = next((l for l in result.stdout.splitlines() if l.strip().startswith("{")), None)
     url = None
     if line:
@@ -2099,6 +2102,14 @@ def deploy_dashboard():
             pass
     if url:
         print(f"\nPublished to EdgeOne Pages: {url.split('?')[0]}")
+        if "?" in url:
+            print(f"  Signed access link (the bare URL above answers 401 without it; expires): {url}")
+            summary = os.environ.get("GITHUB_STEP_SUMMARY")
+            if summary:
+                with open(summary, "a", encoding="utf-8") as f:
+                    f.write(f"### Dashboard\n\n[Open the dashboard (signed link, expires)]({url})\n\n"
+                            "For a permanent link, bind a custom domain to the project in the "
+                            "EdgeOne Makers console.\n")
     else:
         print(f"\nPublished to EdgeOne Pages (couldn't parse URL from output, full result below):\n{result.stdout.strip()}")
 
