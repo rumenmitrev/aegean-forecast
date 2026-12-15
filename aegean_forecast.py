@@ -1778,10 +1778,18 @@ def generate_chart_summaries(charts_meta):
                 "where the highs/lows/fronts are, the implied wind gradient and direction, and whether "
                 "conditions look settled, transitional, or disturbed for that day."
             )
+            if LOCAL_KNOWLEDGE:
+                # Lets the chart reading name area patterns it can see on the chart
+                # (e.g. a low to the west driving a southerly), per area.json.
+                prompt += ("\n\nLocal context for this route (mention a pattern from it only if this chart "
+                           f"actually shows it):\n{LOCAL_KNOWLEDGE}")
             response = client.messages.create(
                 model=SAILING_SUMMARY_MODEL,
                 output_config={"effort": SAILING_SUMMARY_EFFORT},
-                max_tokens=512,
+                # Opus 5.5 always thinks, and thinking spends from max_tokens: at
+                # 512 some charts came back with no text at all (all budget used
+                # thinking). Only tokens actually used are billed.
+                max_tokens=8000,
                 messages=[{"role": "user", "content": [
                     {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": img_b64}},
                     {"type": "text", "text": prompt},
@@ -1792,6 +1800,9 @@ def generate_chart_summaries(charts_meta):
                 summaries[key] = text
                 cache[chart_url] = text
                 print(f"  Chart summary {c['date']} {c['product']}: {text[:80]}...")
+            else:
+                print(f"  Chart summary {c['date']} {c['product']} empty (stop_reason={response.stop_reason})",
+                      file=sys.stderr)
         except Exception as e:
             print(f"  Chart summary {c['date']} {c['product']} skipped: {e}", file=sys.stderr)
 
