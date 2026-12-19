@@ -130,6 +130,65 @@
   // cover other seas, so this tier would just fail every run for one.
   "poseidon_enabled": true,
 
+  // ---- Weather routing (planned; not read by the pipeline yet) --------------
+  // The router plans the fastest sea-only course through the spots below, in
+  // order (each spot is a waypoint, passed within waypoint_radius_nm), on
+  // the most-probable hourly wind grid. Two routes are computed side by
+  // side: sail only, and motor-sailing (engine on whenever sailing would be
+  // slower than motor_when_sail_below_kn). Advisory only -- not a
+  // navigation tool: small rocks/islets below the coastline's resolution
+  // are not known to it.
+  "routing": {
+    "boat": {
+      // Generic 45 ft cruising monohull (e.g. a typical charter 45-footer),
+      // APPROXIMATE values -- not a specific builder's polar. Replace
+      // `polar` with your boat's own table when you have it (same layout).
+      "name": "Generic 45 ft cruising monohull",
+      "loa_ft": 45,
+      // Boat speed in kn. Rows = true wind angle (deg off the bow), columns
+      // = true wind speed (kn). Angles below the first row are the no-go
+      // zone (speed 0); values between rows/columns are interpolated.
+      "polar": {
+        "twa": [40, 52, 60, 75, 90, 110, 120, 135, 150, 165, 180],
+        "tws": [4, 6, 8, 10, 12, 14, 16, 20, 25],
+        "speed": [
+          [2.4, 4.0, 5.0, 5.7, 6.1, 6.3, 6.4, 6.5, 6.3],
+          [3.2, 5.0, 6.1, 6.8, 7.1, 7.3, 7.4, 7.5, 7.4],
+          [3.5, 5.3, 6.4, 7.1, 7.4, 7.6, 7.7, 7.8, 7.8],
+          [3.8, 5.6, 6.7, 7.4, 7.7, 7.9, 8.0, 8.2, 8.3],
+          [3.9, 5.7, 6.8, 7.5, 7.9, 8.1, 8.3, 8.6, 8.8],
+          [3.8, 5.6, 6.8, 7.5, 7.9, 8.3, 8.6, 9.0, 9.4],
+          [3.5, 5.3, 6.6, 7.4, 7.9, 8.3, 8.6, 9.2, 9.7],
+          [3.0, 4.7, 6.0, 7.0, 7.6, 8.0, 8.4, 9.0, 9.8],
+          [2.6, 4.0, 5.2, 6.3, 7.0, 7.6, 8.0, 8.7, 9.4],
+          [2.3, 3.5, 4.6, 5.7, 6.5, 7.1, 7.6, 8.4, 9.0],
+          [2.2, 3.3, 4.3, 5.4, 6.3, 6.9, 7.4, 8.2, 8.8]
+        ]
+      },
+      // Multiplier on the polar for real cruising trim (loaded boat, furling
+      // sails, cautious reefing, short-handed crew). 1.0 = polar as written.
+      "polar_efficiency": 0.85,
+      // Time lost per tack or gybe, minutes.
+      "manoeuvre_penalty_min": 2,
+      // Engine speed in flat water, kn; the motor-sailing route switches the
+      // engine on whenever sailing would be slower than the threshold.
+      "motor_speed_kn": 6.5,
+      "motor_when_sail_below_kn": 4.5,
+      // Sea-state slowdown when heading into the waves (true wind angle
+      // under upwind_twa_max): boat speed x (1 - per_m_hs x Hs in metres).
+      "wave_penalty": {"upwind_twa_max": 70, "per_m_hs": 0.08}
+    },
+    // Comfort/safety limits for this boat and crew: legs or hours above them
+    // are marked "wait or reconsider" -- the router still draws the route.
+    "limits": {"max_wind_kn": 25, "max_gust_kn": 33, "max_hs_m": 2.5},
+    // Router settings: stay this far off any coast, count a spot as passed
+    // within this radius, isochrone time step and heading resolution.
+    "land_clearance_nm": 0.5,
+    "waypoint_radius_nm": 1.0,
+    "time_step_min": 30,
+    "heading_step_deg": 5
+  },
+
   // ---- AI sailing summary context, optional ---------------------------------
   // A paragraph of area-specific sailing effects (channel funneling, gap
   // winds, which spots are sheltered) fed to the Claude prompt. Leave this
