@@ -174,8 +174,16 @@ How to read it:
 
 Use: from the second run on, the AI sailing summary gets the table and adds a "Most probable
 forecast" paragraph per trip day (how confident, why, which days are drifting or flip-flopping),
-and the dashboard data (`payload.trend`) carries the same values plus a short value history for
-each cell, ready for a dashboard card. The console prints one `History:` and one `Trend:` line.
+and the dashboard shows the **Most probable forecast** card right below the AI summary. The console
+prints one `History:` and one `Trend:` line.
+
+**Most probable forecast card.** Pick Wind, Wind max, Gust, Direction or Waves. Each cell shows the
+blended value and a stability sign: `=` steady, `↗` drifting up (for direction: veering), `↘`
+drifting down (backing), `⇅` flip-flopping, nothing for a single run. Confidence is shown by the
+type: **bold** = high, plain = medium, grey italic with a dotted underline = low. Hover or tap a
+cell for a small chart of how that value moved across the runs, plus spread, change since the
+last run and how many runs it rests on; the (i) button explains the method. Until there is
+history the card says it builds up from the second run onward.
 
 Tune it in `area.json`'s optional `"trend"` block (every key has a default):
 
