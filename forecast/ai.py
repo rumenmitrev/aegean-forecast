@@ -262,8 +262,8 @@ def trend_prompt_section(trend):
 
 MOST PROBABLE VALUES ACROSS THE LAST {trend['runs']} FORECAST RUNS (same trip and spots). Each \
 value is a weighted blend of the runs, newer runs and the better source counting more; wind and \
-gust in kt, wave in m. 'stability' says how the forecast moved between runs (steady, drifting \
-up/down, flip-flopping); 'conf' is the confidence in the blended value; 'runs' is how many runs \
+gust in kt, wave in m. 'wind stability' says how the mean-wind forecast moved between runs (steady, drifting \
+up/down, flip-flopping); 'wind conf' is the confidence in the blended wind value; 'runs' is how many runs \
 it rests on.
 {table}
 

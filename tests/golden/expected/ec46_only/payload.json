@@ -4762,5 +4762,6925 @@
     ]
   },
   "timezone": "Europe/Athens",
-  "cardSummaries": {}
+  "cardSummaries": {},
+  "trend": {
+    "runs": 1,
+    "runStamps": [
+      "2026-12-20T09:30+02:00"
+    ],
+    "fields": {
+      "wind_mean": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          {
+            "value": 4.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.2
+            ]
+          },
+          {
+            "value": 5.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.2
+            ]
+          },
+          {
+            "value": 5.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.9
+            ]
+          },
+          {
+            "value": 5.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.5
+            ]
+          },
+          {
+            "value": 5.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.7
+            ]
+          },
+          {
+            "value": 6.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.1
+            ]
+          },
+          {
+            "value": 4.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.4
+            ]
+          },
+          {
+            "value": 5.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.0
+            ]
+          }
+        ],
+        "Kythnos–Syros (open water)": [
+          {
+            "value": 4.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.9
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 7.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.5
+            ]
+          },
+          {
+            "value": 6.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.5
+            ]
+          },
+          {
+            "value": 7.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.2
+            ]
+          },
+          {
+            "value": 8.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              8.1
+            ]
+          },
+          {
+            "value": 6.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.0
+            ]
+          },
+          {
+            "value": 6.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.0
+            ]
+          }
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          {
+            "value": 4.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.8
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 7.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.3
+            ]
+          },
+          {
+            "value": 6.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.5
+            ]
+          },
+          {
+            "value": 7.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.2
+            ]
+          },
+          {
+            "value": 8.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              8.2
+            ]
+          },
+          {
+            "value": 6.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.7
+            ]
+          },
+          {
+            "value": 6.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.0
+            ]
+          }
+        ],
+        "Tinos–Mykonos strait": [
+          {
+            "value": 4.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.3
+            ]
+          },
+          {
+            "value": 5.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.6
+            ]
+          },
+          {
+            "value": 6.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.1
+            ]
+          },
+          {
+            "value": 5.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.5
+            ]
+          },
+          {
+            "value": 6.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.2
+            ]
+          },
+          {
+            "value": 7.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.2
+            ]
+          },
+          {
+            "value": 6.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.1
+            ]
+          },
+          {
+            "value": 5.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.0
+            ]
+          }
+        ],
+        "Paros–Naxos channel": [
+          {
+            "value": 5.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.1
+            ]
+          },
+          {
+            "value": 5.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.9
+            ]
+          },
+          {
+            "value": 6.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.6
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 7.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.1
+            ]
+          },
+          {
+            "value": 7.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.5
+            ]
+          },
+          {
+            "value": 6.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.9
+            ]
+          },
+          {
+            "value": 5.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.6
+            ]
+          }
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          {
+            "value": 5.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.2
+            ]
+          },
+          {
+            "value": 6.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.0
+            ]
+          },
+          {
+            "value": 6.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.3
+            ]
+          },
+          {
+            "value": 6.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.1
+            ]
+          },
+          {
+            "value": 6.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.8
+            ]
+          },
+          {
+            "value": 7.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.4
+            ]
+          },
+          {
+            "value": 7.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.1
+            ]
+          },
+          {
+            "value": 5.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.6
+            ]
+          }
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          {
+            "value": 5.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.0
+            ]
+          },
+          {
+            "value": 5.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.7
+            ]
+          },
+          {
+            "value": 6.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.1
+            ]
+          },
+          {
+            "value": 5.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.8
+            ]
+          },
+          {
+            "value": 6.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.2
+            ]
+          },
+          {
+            "value": 7.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.1
+            ]
+          },
+          {
+            "value": 7.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.1
+            ]
+          },
+          {
+            "value": 5.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.5
+            ]
+          }
+        ],
+        "Astypalaia (W approach)": [
+          {
+            "value": 4.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.9
+            ]
+          },
+          {
+            "value": 5.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.4
+            ]
+          },
+          {
+            "value": 5.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.8
+            ]
+          },
+          {
+            "value": 5.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.6
+            ]
+          },
+          {
+            "value": 5.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.6
+            ]
+          },
+          {
+            "value": 7.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.1
+            ]
+          },
+          {
+            "value": 6.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.8
+            ]
+          },
+          {
+            "value": 5.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.5
+            ]
+          }
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          {
+            "value": 4.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.7
+            ]
+          },
+          {
+            "value": 5.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.2
+            ]
+          },
+          {
+            "value": 5.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.8
+            ]
+          },
+          {
+            "value": 5.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.1
+            ]
+          },
+          {
+            "value": 5.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.4
+            ]
+          },
+          {
+            "value": 6.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.9
+            ]
+          },
+          {
+            "value": 6.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.5
+            ]
+          },
+          {
+            "value": 5.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.1
+            ]
+          }
+        ],
+        "Kos W (off Kefalos)": [
+          {
+            "value": 3.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.8
+            ]
+          },
+          {
+            "value": 4.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.4
+            ]
+          },
+          {
+            "value": 4.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.5
+            ]
+          },
+          {
+            "value": 3.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.7
+            ]
+          },
+          {
+            "value": 4.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.4
+            ]
+          },
+          {
+            "value": 6.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.0
+            ]
+          },
+          {
+            "value": 5.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.6
+            ]
+          },
+          {
+            "value": 4.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.4
+            ]
+          }
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          {
+            "value": 2.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.6
+            ]
+          },
+          {
+            "value": 3.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.4
+            ]
+          },
+          {
+            "value": 2.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.5
+            ]
+          },
+          {
+            "value": 1.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.9
+            ]
+          },
+          {
+            "value": 3.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.1
+            ]
+          },
+          {
+            "value": 4.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.7
+            ]
+          },
+          {
+            "value": 4.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.1
+            ]
+          },
+          {
+            "value": 3.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.4
+            ]
+          }
+        ],
+        "Nisyros–Tilos strait": [
+          {
+            "value": 4.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.0
+            ]
+          },
+          {
+            "value": 4.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.6
+            ]
+          },
+          {
+            "value": 4.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.1
+            ]
+          },
+          {
+            "value": 3.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.6
+            ]
+          },
+          {
+            "value": 4.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.5
+            ]
+          },
+          {
+            "value": 6.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.5
+            ]
+          },
+          {
+            "value": 6.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.0
+            ]
+          },
+          {
+            "value": 5.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.0
+            ]
+          }
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          {
+            "value": 2.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.5
+            ]
+          },
+          {
+            "value": 3.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.3
+            ]
+          },
+          {
+            "value": 2.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.5
+            ]
+          },
+          {
+            "value": 1.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.8
+            ]
+          },
+          {
+            "value": 2.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.8
+            ]
+          },
+          {
+            "value": 4.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.8
+            ]
+          },
+          {
+            "value": 4.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.2
+            ]
+          },
+          {
+            "value": 3.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.6
+            ]
+          }
+        ],
+        "Symi E (Gialos approach)": [
+          {
+            "value": 1.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.3
+            ]
+          },
+          {
+            "value": 1.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.7
+            ]
+          },
+          {
+            "value": 1.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.4
+            ]
+          },
+          {
+            "value": 1.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.1
+            ]
+          },
+          {
+            "value": 1.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.5
+            ]
+          },
+          {
+            "value": 2.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.7
+            ]
+          },
+          {
+            "value": 2.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.2
+            ]
+          },
+          {
+            "value": 1.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.8
+            ]
+          }
+        ],
+        "Rhodes Strait (N tip)": [
+          {
+            "value": 1.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.3
+            ]
+          },
+          {
+            "value": 1.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.5
+            ]
+          },
+          {
+            "value": 1.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.4
+            ]
+          },
+          {
+            "value": 1.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.1
+            ]
+          },
+          {
+            "value": 1.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.5
+            ]
+          },
+          {
+            "value": 2.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.5
+            ]
+          },
+          {
+            "value": 2.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.0
+            ]
+          },
+          {
+            "value": 1.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.6
+            ]
+          }
+        ]
+      },
+      "wind_max": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          {
+            "value": 5.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.0
+            ]
+          },
+          {
+            "value": 5.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.9
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 7.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.1
+            ]
+          },
+          {
+            "value": 5.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.1
+            ]
+          },
+          {
+            "value": 6.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.2
+            ]
+          }
+        ],
+        "Kythnos–Syros (open water)": [
+          {
+            "value": 5.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.5
+            ]
+          },
+          {
+            "value": 7.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.4
+            ]
+          },
+          {
+            "value": 7.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.8
+            ]
+          },
+          {
+            "value": 7.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.1
+            ]
+          },
+          {
+            "value": 8.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              8.0
+            ]
+          },
+          {
+            "value": 9.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              9.5
+            ]
+          },
+          {
+            "value": 6.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.3
+            ]
+          },
+          {
+            "value": 7.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.1
+            ]
+          }
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          {
+            "value": 5.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.8
+            ]
+          },
+          {
+            "value": 7.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.8
+            ]
+          },
+          {
+            "value": 7.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.4
+            ]
+          },
+          {
+            "value": 6.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.9
+            ]
+          },
+          {
+            "value": 8.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              8.1
+            ]
+          },
+          {
+            "value": 9.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              9.5
+            ]
+          },
+          {
+            "value": 7.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.0
+            ]
+          },
+          {
+            "value": 7.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.2
+            ]
+          }
+        ],
+        "Tinos–Mykonos strait": [
+          {
+            "value": 5.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.1
+            ]
+          },
+          {
+            "value": 7.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.0
+            ]
+          },
+          {
+            "value": 6.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.2
+            ]
+          },
+          {
+            "value": 5.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.8
+            ]
+          },
+          {
+            "value": 7.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.4
+            ]
+          },
+          {
+            "value": 7.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.7
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          }
+        ],
+        "Paros–Naxos channel": [
+          {
+            "value": 5.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.3
+            ]
+          },
+          {
+            "value": 6.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.7
+            ]
+          },
+          {
+            "value": 6.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.7
+            ]
+          },
+          {
+            "value": 7.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.0
+            ]
+          },
+          {
+            "value": 7.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.9
+            ]
+          },
+          {
+            "value": 8.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              8.1
+            ]
+          },
+          {
+            "value": 7.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.2
+            ]
+          },
+          {
+            "value": 6.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.9
+            ]
+          }
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          {
+            "value": 5.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.7
+            ]
+          },
+          {
+            "value": 6.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.6
+            ]
+          },
+          {
+            "value": 6.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.5
+            ]
+          },
+          {
+            "value": 6.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.6
+            ]
+          },
+          {
+            "value": 7.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.6
+            ]
+          },
+          {
+            "value": 7.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.8
+            ]
+          },
+          {
+            "value": 7.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.7
+            ]
+          },
+          {
+            "value": 6.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.7
+            ]
+          }
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          {
+            "value": 5.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.7
+            ]
+          },
+          {
+            "value": 6.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.3
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 6.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.1
+            ]
+          },
+          {
+            "value": 7.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.2
+            ]
+          },
+          {
+            "value": 7.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.8
+            ]
+          },
+          {
+            "value": 7.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.8
+            ]
+          },
+          {
+            "value": 6.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.5
+            ]
+          }
+        ],
+        "Astypalaia (W approach)": [
+          {
+            "value": 5.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.5
+            ]
+          },
+          {
+            "value": 6.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.0
+            ]
+          },
+          {
+            "value": 6.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.2
+            ]
+          },
+          {
+            "value": 5.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.8
+            ]
+          },
+          {
+            "value": 6.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.7
+            ]
+          },
+          {
+            "value": 7.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.7
+            ]
+          },
+          {
+            "value": 7.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.7
+            ]
+          },
+          {
+            "value": 6.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.6
+            ]
+          }
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          {
+            "value": 5.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.4
+            ]
+          },
+          {
+            "value": 6.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.1
+            ]
+          },
+          {
+            "value": 6.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.3
+            ]
+          },
+          {
+            "value": 5.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.3
+            ]
+          },
+          {
+            "value": 6.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.5
+            ]
+          },
+          {
+            "value": 7.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.6
+            ]
+          },
+          {
+            "value": 7.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.4
+            ]
+          },
+          {
+            "value": 5.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.9
+            ]
+          }
+        ],
+        "Kos W (off Kefalos)": [
+          {
+            "value": 4.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.7
+            ]
+          },
+          {
+            "value": 5.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.1
+            ]
+          },
+          {
+            "value": 5.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.1
+            ]
+          },
+          {
+            "value": 4.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.1
+            ]
+          },
+          {
+            "value": 5.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.9
+            ]
+          },
+          {
+            "value": 7.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.0
+            ]
+          },
+          {
+            "value": 6.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.8
+            ]
+          },
+          {
+            "value": 5.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.4
+            ]
+          }
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          {
+            "value": 3.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.7
+            ]
+          },
+          {
+            "value": 3.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.7
+            ]
+          },
+          {
+            "value": 3.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.3
+            ]
+          },
+          {
+            "value": 2.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.7
+            ]
+          },
+          {
+            "value": 5.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.0
+            ]
+          },
+          {
+            "value": 6.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.0
+            ]
+          },
+          {
+            "value": 5.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.2
+            ]
+          },
+          {
+            "value": 4.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.2
+            ]
+          }
+        ],
+        "Nisyros–Tilos strait": [
+          {
+            "value": 5.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.0
+            ]
+          },
+          {
+            "value": 4.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.9
+            ]
+          },
+          {
+            "value": 4.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.8
+            ]
+          },
+          {
+            "value": 4.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.2
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 7.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.8
+            ]
+          },
+          {
+            "value": 7.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.1
+            ]
+          },
+          {
+            "value": 6.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.1
+            ]
+          }
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          {
+            "value": 3.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.7
+            ]
+          },
+          {
+            "value": 3.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.6
+            ]
+          },
+          {
+            "value": 3.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.1
+            ]
+          },
+          {
+            "value": 2.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.6
+            ]
+          },
+          {
+            "value": 4.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.9
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 5.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.2
+            ]
+          },
+          {
+            "value": 4.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.7
+            ]
+          }
+        ],
+        "Symi E (Gialos approach)": [
+          {
+            "value": 2.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.0
+            ]
+          },
+          {
+            "value": 2.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.3
+            ]
+          },
+          {
+            "value": 1.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.9
+            ]
+          },
+          {
+            "value": 2.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.2
+            ]
+          },
+          {
+            "value": 3.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.5
+            ]
+          },
+          {
+            "value": 4.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.1
+            ]
+          },
+          {
+            "value": 2.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.8
+            ]
+          },
+          {
+            "value": 2.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.4
+            ]
+          }
+        ],
+        "Rhodes Strait (N tip)": [
+          {
+            "value": 2.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.0
+            ]
+          },
+          {
+            "value": 2.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.2
+            ]
+          },
+          {
+            "value": 1.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.8
+            ]
+          },
+          {
+            "value": 2.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.0
+            ]
+          },
+          {
+            "value": 3.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.4
+            ]
+          },
+          {
+            "value": 4.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.1
+            ]
+          },
+          {
+            "value": 2.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.6
+            ]
+          },
+          {
+            "value": 2.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.4
+            ]
+          }
+        ]
+      },
+      "gust": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          {
+            "value": 21.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              21.6
+            ]
+          },
+          {
+            "value": 22.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.7
+            ]
+          },
+          {
+            "value": 23.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.1
+            ]
+          },
+          {
+            "value": 21.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              21.6
+            ]
+          },
+          {
+            "value": 22.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.4
+            ]
+          },
+          {
+            "value": 22.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.2
+            ]
+          },
+          {
+            "value": 22.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.0
+            ]
+          },
+          {
+            "value": 22.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.0
+            ]
+          }
+        ],
+        "Kythnos–Syros (open water)": [
+          {
+            "value": 26.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.2
+            ]
+          },
+          {
+            "value": 27.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              27.6
+            ]
+          },
+          {
+            "value": 28.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              28.4
+            ]
+          },
+          {
+            "value": 26.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.0
+            ]
+          },
+          {
+            "value": 26.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.4
+            ]
+          },
+          {
+            "value": 26.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.4
+            ]
+          },
+          {
+            "value": 26.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.4
+            ]
+          },
+          {
+            "value": 27.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              27.0
+            ]
+          }
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          {
+            "value": 26.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.0
+            ]
+          },
+          {
+            "value": 27.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              27.0
+            ]
+          },
+          {
+            "value": 27.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              27.6
+            ]
+          },
+          {
+            "value": 25.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.7
+            ]
+          },
+          {
+            "value": 26.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.2
+            ]
+          },
+          {
+            "value": 26.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.0
+            ]
+          },
+          {
+            "value": 26.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.6
+            ]
+          },
+          {
+            "value": 27.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              27.2
+            ]
+          }
+        ],
+        "Tinos–Mykonos strait": [
+          {
+            "value": 24.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.3
+            ]
+          },
+          {
+            "value": 25.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.1
+            ]
+          },
+          {
+            "value": 25.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.3
+            ]
+          },
+          {
+            "value": 23.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.3
+            ]
+          },
+          {
+            "value": 24.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.1
+            ]
+          },
+          {
+            "value": 23.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.9
+            ]
+          },
+          {
+            "value": 24.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.5
+            ]
+          },
+          {
+            "value": 25.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.1
+            ]
+          }
+        ],
+        "Paros–Naxos channel": [
+          {
+            "value": 25.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.9
+            ]
+          },
+          {
+            "value": 26.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.4
+            ]
+          },
+          {
+            "value": 26.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.8
+            ]
+          },
+          {
+            "value": 25.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.1
+            ]
+          },
+          {
+            "value": 25.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.7
+            ]
+          },
+          {
+            "value": 25.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.7
+            ]
+          },
+          {
+            "value": 26.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.6
+            ]
+          },
+          {
+            "value": 27.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              27.6
+            ]
+          }
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          {
+            "value": 25.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.5
+            ]
+          },
+          {
+            "value": 26.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.2
+            ]
+          },
+          {
+            "value": 26.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.6
+            ]
+          },
+          {
+            "value": 24.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.7
+            ]
+          },
+          {
+            "value": 25.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.5
+            ]
+          },
+          {
+            "value": 25.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.7
+            ]
+          },
+          {
+            "value": 26.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.6
+            ]
+          },
+          {
+            "value": 27.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              27.4
+            ]
+          }
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          {
+            "value": 24.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.5
+            ]
+          },
+          {
+            "value": 25.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.7
+            ]
+          },
+          {
+            "value": 25.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.9
+            ]
+          },
+          {
+            "value": 24.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.1
+            ]
+          },
+          {
+            "value": 24.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.9
+            ]
+          },
+          {
+            "value": 25.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.3
+            ]
+          },
+          {
+            "value": 25.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.9
+            ]
+          },
+          {
+            "value": 26.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.8
+            ]
+          }
+        ],
+        "Astypalaia (W approach)": [
+          {
+            "value": 23.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.3
+            ]
+          },
+          {
+            "value": 24.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.3
+            ]
+          },
+          {
+            "value": 24.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.5
+            ]
+          },
+          {
+            "value": 22.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.9
+            ]
+          },
+          {
+            "value": 24.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.1
+            ]
+          },
+          {
+            "value": 24.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.3
+            ]
+          },
+          {
+            "value": 24.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.7
+            ]
+          },
+          {
+            "value": 25.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.7
+            ]
+          }
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          {
+            "value": 24.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.3
+            ]
+          },
+          {
+            "value": 25.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.3
+            ]
+          },
+          {
+            "value": 25.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.3
+            ]
+          },
+          {
+            "value": 23.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.5
+            ]
+          },
+          {
+            "value": 24.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.5
+            ]
+          },
+          {
+            "value": 24.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.9
+            ]
+          },
+          {
+            "value": 25.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.7
+            ]
+          },
+          {
+            "value": 26.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              26.8
+            ]
+          }
+        ],
+        "Kos W (off Kefalos)": [
+          {
+            "value": 24.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.5
+            ]
+          },
+          {
+            "value": 24.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.9
+            ]
+          },
+          {
+            "value": 24.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.9
+            ]
+          },
+          {
+            "value": 23.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.5
+            ]
+          },
+          {
+            "value": 24.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.1
+            ]
+          },
+          {
+            "value": 24.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.9
+            ]
+          },
+          {
+            "value": 25.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.7
+            ]
+          },
+          {
+            "value": 27.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              27.2
+            ]
+          }
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          {
+            "value": 23.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.5
+            ]
+          },
+          {
+            "value": 23.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.7
+            ]
+          },
+          {
+            "value": 22.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.7
+            ]
+          },
+          {
+            "value": 22.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.0
+            ]
+          },
+          {
+            "value": 22.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.4
+            ]
+          },
+          {
+            "value": 23.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.3
+            ]
+          },
+          {
+            "value": 24.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.5
+            ]
+          },
+          {
+            "value": 25.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.3
+            ]
+          }
+        ],
+        "Nisyros–Tilos strait": [
+          {
+            "value": 23.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.5
+            ]
+          },
+          {
+            "value": 23.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.7
+            ]
+          },
+          {
+            "value": 22.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.9
+            ]
+          },
+          {
+            "value": 22.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.0
+            ]
+          },
+          {
+            "value": 23.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.1
+            ]
+          },
+          {
+            "value": 23.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              23.7
+            ]
+          },
+          {
+            "value": 24.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              24.5
+            ]
+          },
+          {
+            "value": 25.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              25.9
+            ]
+          }
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          {
+            "value": 20.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              20.8
+            ]
+          },
+          {
+            "value": 20.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              20.8
+            ]
+          },
+          {
+            "value": 19.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              19.8
+            ]
+          },
+          {
+            "value": 19.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              19.4
+            ]
+          },
+          {
+            "value": 20.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              20.0
+            ]
+          },
+          {
+            "value": 21.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              21.0
+            ]
+          },
+          {
+            "value": 22.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.4
+            ]
+          },
+          {
+            "value": 22.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.9
+            ]
+          }
+        ],
+        "Symi E (Gialos approach)": [
+          {
+            "value": 20.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              20.0
+            ]
+          },
+          {
+            "value": 20.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              20.0
+            ]
+          },
+          {
+            "value": 19.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              19.6
+            ]
+          },
+          {
+            "value": 19.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              19.2
+            ]
+          },
+          {
+            "value": 19.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              19.0
+            ]
+          },
+          {
+            "value": 20.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              20.0
+            ]
+          },
+          {
+            "value": 21.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              21.6
+            ]
+          },
+          {
+            "value": 22.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              22.5
+            ]
+          }
+        ],
+        "Rhodes Strait (N tip)": [
+          {
+            "value": 17.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              17.7
+            ]
+          },
+          {
+            "value": 17.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              17.5
+            ]
+          },
+          {
+            "value": 17.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              17.1
+            ]
+          },
+          {
+            "value": 17.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              17.1
+            ]
+          },
+          {
+            "value": 16.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              16.5
+            ]
+          },
+          {
+            "value": 18.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              18.1
+            ]
+          },
+          {
+            "value": 19.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              19.4
+            ]
+          },
+          {
+            "value": 20.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              20.4
+            ]
+          }
+        ]
+      },
+      "dir": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          {
+            "value": 349,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              349
+            ]
+          },
+          {
+            "value": 354,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              354
+            ]
+          },
+          {
+            "value": 355,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              355
+            ]
+          },
+          {
+            "value": 346,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              346
+            ]
+          },
+          {
+            "value": 337,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              337
+            ]
+          },
+          {
+            "value": 348,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              348
+            ]
+          },
+          {
+            "value": 346,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              346
+            ]
+          },
+          {
+            "value": 342,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              342
+            ]
+          }
+        ],
+        "Kythnos–Syros (open water)": [
+          {
+            "value": 349,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              349
+            ]
+          },
+          {
+            "value": 357,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              357
+            ]
+          },
+          {
+            "value": 359,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              359
+            ]
+          },
+          {
+            "value": 351,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              351
+            ]
+          },
+          {
+            "value": 344,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              344
+            ]
+          },
+          {
+            "value": 353,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              353
+            ]
+          },
+          {
+            "value": 347,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              347
+            ]
+          },
+          {
+            "value": 343,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              343
+            ]
+          }
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          {
+            "value": 347,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              347
+            ]
+          },
+          {
+            "value": 355,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              355
+            ]
+          },
+          {
+            "value": 358,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              358
+            ]
+          },
+          {
+            "value": 350,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              350
+            ]
+          },
+          {
+            "value": 344,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              344
+            ]
+          },
+          {
+            "value": 352,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              352
+            ]
+          },
+          {
+            "value": 346,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              346
+            ]
+          },
+          {
+            "value": 340,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              340
+            ]
+          }
+        ],
+        "Tinos–Mykonos strait": [
+          {
+            "value": 339,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              339
+            ]
+          },
+          {
+            "value": 347,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              347
+            ]
+          },
+          {
+            "value": 356,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              356
+            ]
+          },
+          {
+            "value": 345,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              345
+            ]
+          },
+          {
+            "value": 340,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              340
+            ]
+          },
+          {
+            "value": 347,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              347
+            ]
+          },
+          {
+            "value": 340,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              340
+            ]
+          },
+          {
+            "value": 334,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              334
+            ]
+          }
+        ],
+        "Paros–Naxos channel": [
+          {
+            "value": 333,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              333
+            ]
+          },
+          {
+            "value": 339,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              339
+            ]
+          },
+          {
+            "value": 349,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              349
+            ]
+          },
+          {
+            "value": 335,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              335
+            ]
+          },
+          {
+            "value": 331,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              331
+            ]
+          },
+          {
+            "value": 339,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              339
+            ]
+          },
+          {
+            "value": 326,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              326
+            ]
+          },
+          {
+            "value": 323,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              323
+            ]
+          }
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          {
+            "value": 329,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              329
+            ]
+          },
+          {
+            "value": 331,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              331
+            ]
+          },
+          {
+            "value": 343,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              343
+            ]
+          },
+          {
+            "value": 330,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              330
+            ]
+          },
+          {
+            "value": 325,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              325
+            ]
+          },
+          {
+            "value": 330,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              330
+            ]
+          },
+          {
+            "value": 319,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              319
+            ]
+          },
+          {
+            "value": 316,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              316
+            ]
+          }
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          {
+            "value": 324,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              324
+            ]
+          },
+          {
+            "value": 326,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              326
+            ]
+          },
+          {
+            "value": 340,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              340
+            ]
+          },
+          {
+            "value": 326,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              326
+            ]
+          },
+          {
+            "value": 319,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              319
+            ]
+          },
+          {
+            "value": 320,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              320
+            ]
+          },
+          {
+            "value": 313,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              313
+            ]
+          },
+          {
+            "value": 308,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              308
+            ]
+          }
+        ],
+        "Astypalaia (W approach)": [
+          {
+            "value": 319,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              319
+            ]
+          },
+          {
+            "value": 320,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              320
+            ]
+          },
+          {
+            "value": 336,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              336
+            ]
+          },
+          {
+            "value": 320,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              320
+            ]
+          },
+          {
+            "value": 312,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              312
+            ]
+          },
+          {
+            "value": 310,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              310
+            ]
+          },
+          {
+            "value": 311,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              311
+            ]
+          },
+          {
+            "value": 302,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              302
+            ]
+          }
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          {
+            "value": 321,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              321
+            ]
+          },
+          {
+            "value": 322,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              322
+            ]
+          },
+          {
+            "value": 339,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              339
+            ]
+          },
+          {
+            "value": 326,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              326
+            ]
+          },
+          {
+            "value": 314,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              314
+            ]
+          },
+          {
+            "value": 316,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              316
+            ]
+          },
+          {
+            "value": 313,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              313
+            ]
+          },
+          {
+            "value": 307,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              307
+            ]
+          }
+        ],
+        "Kos W (off Kefalos)": [
+          {
+            "value": 311,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              311
+            ]
+          },
+          {
+            "value": 311,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              311
+            ]
+          },
+          {
+            "value": 331,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              331
+            ]
+          },
+          {
+            "value": 318,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              318
+            ]
+          },
+          {
+            "value": 297,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              297
+            ]
+          },
+          {
+            "value": 307,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              307
+            ]
+          },
+          {
+            "value": 308,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              308
+            ]
+          },
+          {
+            "value": 296,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              296
+            ]
+          }
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          {
+            "value": 300,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              300
+            ]
+          },
+          {
+            "value": 298,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              298
+            ]
+          },
+          {
+            "value": 321,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              321
+            ]
+          },
+          {
+            "value": 309,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              309
+            ]
+          },
+          {
+            "value": 273,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              273
+            ]
+          },
+          {
+            "value": 297,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              297
+            ]
+          },
+          {
+            "value": 302,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              302
+            ]
+          },
+          {
+            "value": 285,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              285
+            ]
+          }
+        ],
+        "Nisyros–Tilos strait": [
+          {
+            "value": 303,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              303
+            ]
+          },
+          {
+            "value": 299,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              299
+            ]
+          },
+          {
+            "value": 314,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              314
+            ]
+          },
+          {
+            "value": 303,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              303
+            ]
+          },
+          {
+            "value": 285,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              285
+            ]
+          },
+          {
+            "value": 299,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              299
+            ]
+          },
+          {
+            "value": 302,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              302
+            ]
+          },
+          {
+            "value": 286,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              286
+            ]
+          }
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          {
+            "value": 303,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              303
+            ]
+          },
+          {
+            "value": 294,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              294
+            ]
+          },
+          {
+            "value": 308,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              308
+            ]
+          },
+          {
+            "value": 306,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              306
+            ]
+          },
+          {
+            "value": 269,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              269
+            ]
+          },
+          {
+            "value": 293,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              293
+            ]
+          },
+          {
+            "value": 299,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              299
+            ]
+          },
+          {
+            "value": 279,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              279
+            ]
+          }
+        ],
+        "Symi E (Gialos approach)": [
+          {
+            "value": 324,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              324
+            ]
+          },
+          {
+            "value": 296,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              296
+            ]
+          },
+          {
+            "value": 0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              0
+            ]
+          },
+          {
+            "value": 41,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              41
+            ]
+          },
+          {
+            "value": 228,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              228
+            ]
+          },
+          {
+            "value": 292,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              292
+            ]
+          },
+          {
+            "value": 309,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              309
+            ]
+          },
+          {
+            "value": 277,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              277
+            ]
+          }
+        ],
+        "Rhodes Strait (N tip)": [
+          {
+            "value": 344,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              344
+            ]
+          },
+          {
+            "value": 283,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              283
+            ]
+          },
+          {
+            "value": 330,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              330
+            ]
+          },
+          {
+            "value": 63,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              63
+            ]
+          },
+          {
+            "value": 220,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              220
+            ]
+          },
+          {
+            "value": 284,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              284
+            ]
+          },
+          {
+            "value": 298,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              298
+            ]
+          },
+          {
+            "value": 257,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": -0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              257
+            ]
+          }
+        ]
+      },
+      "wave": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "rain": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          {
+            "value": 3.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.1
+            ]
+          },
+          {
+            "value": 2.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.6
+            ]
+          },
+          {
+            "value": 3.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.0
+            ]
+          },
+          {
+            "value": 1.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.8
+            ]
+          },
+          {
+            "value": 1.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.1
+            ]
+          },
+          {
+            "value": 2.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.6
+            ]
+          },
+          {
+            "value": 2.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.7
+            ]
+          },
+          {
+            "value": 3.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.7
+            ]
+          }
+        ],
+        "Kythnos–Syros (open water)": [
+          {
+            "value": 2.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.4
+            ]
+          },
+          {
+            "value": 1.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.9
+            ]
+          },
+          {
+            "value": 2.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.8
+            ]
+          },
+          {
+            "value": 2.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.1
+            ]
+          },
+          {
+            "value": 1.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.4
+            ]
+          },
+          {
+            "value": 2.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.4
+            ]
+          },
+          {
+            "value": 2.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.2
+            ]
+          },
+          {
+            "value": 4.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.2
+            ]
+          }
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          {
+            "value": 2.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.4
+            ]
+          },
+          {
+            "value": 1.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.7
+            ]
+          },
+          {
+            "value": 2.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.6
+            ]
+          },
+          {
+            "value": 2.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.4
+            ]
+          },
+          {
+            "value": 1.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.4
+            ]
+          },
+          {
+            "value": 2.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.8
+            ]
+          },
+          {
+            "value": 2.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.0
+            ]
+          },
+          {
+            "value": 3.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.9
+            ]
+          }
+        ],
+        "Tinos–Mykonos strait": [
+          {
+            "value": 2.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.3
+            ]
+          },
+          {
+            "value": 1.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.9
+            ]
+          },
+          {
+            "value": 2.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.6
+            ]
+          },
+          {
+            "value": 2.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.2
+            ]
+          },
+          {
+            "value": 1.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.7
+            ]
+          },
+          {
+            "value": 3.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.1
+            ]
+          },
+          {
+            "value": 2.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.0
+            ]
+          },
+          {
+            "value": 3.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.8
+            ]
+          }
+        ],
+        "Paros–Naxos channel": [
+          {
+            "value": 2.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.0
+            ]
+          },
+          {
+            "value": 1.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.8
+            ]
+          },
+          {
+            "value": 3.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.0
+            ]
+          },
+          {
+            "value": 2.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.1
+            ]
+          },
+          {
+            "value": 2.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.1
+            ]
+          },
+          {
+            "value": 3.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.6
+            ]
+          },
+          {
+            "value": 1.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.8
+            ]
+          },
+          {
+            "value": 4.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.3
+            ]
+          }
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          {
+            "value": 2.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.1
+            ]
+          },
+          {
+            "value": 1.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.8
+            ]
+          },
+          {
+            "value": 2.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.4
+            ]
+          },
+          {
+            "value": 2.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.4
+            ]
+          },
+          {
+            "value": 2.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.5
+            ]
+          },
+          {
+            "value": 3.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.5
+            ]
+          },
+          {
+            "value": 1.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.9
+            ]
+          },
+          {
+            "value": 4.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.0
+            ]
+          }
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          {
+            "value": 2.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.0
+            ]
+          },
+          {
+            "value": 2.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.6
+            ]
+          },
+          {
+            "value": 2.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.6
+            ]
+          },
+          {
+            "value": 2.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.3
+            ]
+          },
+          {
+            "value": 2.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.8
+            ]
+          },
+          {
+            "value": 2.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.9
+            ]
+          },
+          {
+            "value": 2.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.0
+            ]
+          },
+          {
+            "value": 3.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.7
+            ]
+          }
+        ],
+        "Astypalaia (W approach)": [
+          {
+            "value": 1.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.8
+            ]
+          },
+          {
+            "value": 2.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.5
+            ]
+          },
+          {
+            "value": 2.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.9
+            ]
+          },
+          {
+            "value": 2.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.0
+            ]
+          },
+          {
+            "value": 1.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.9
+            ]
+          },
+          {
+            "value": 2.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.6
+            ]
+          },
+          {
+            "value": 1.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.8
+            ]
+          },
+          {
+            "value": 3.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.0
+            ]
+          }
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          {
+            "value": 1.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              1.9
+            ]
+          },
+          {
+            "value": 2.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.9
+            ]
+          },
+          {
+            "value": 3.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.0
+            ]
+          },
+          {
+            "value": 2.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.5
+            ]
+          },
+          {
+            "value": 2.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.3
+            ]
+          },
+          {
+            "value": 3.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.0
+            ]
+          },
+          {
+            "value": 2.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.4
+            ]
+          },
+          {
+            "value": 4.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.0
+            ]
+          }
+        ],
+        "Kos W (off Kefalos)": [
+          {
+            "value": 2.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.8
+            ]
+          },
+          {
+            "value": 3.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.3
+            ]
+          },
+          {
+            "value": 3.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.7
+            ]
+          },
+          {
+            "value": 3.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.5
+            ]
+          },
+          {
+            "value": 2.9,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.9
+            ]
+          },
+          {
+            "value": 3.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.1
+            ]
+          },
+          {
+            "value": 2.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.7
+            ]
+          },
+          {
+            "value": 5.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.0
+            ]
+          }
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          {
+            "value": 4.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.5
+            ]
+          },
+          {
+            "value": 5.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.1
+            ]
+          },
+          {
+            "value": 4.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.8
+            ]
+          },
+          {
+            "value": 4.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.7
+            ]
+          },
+          {
+            "value": 4.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.7
+            ]
+          },
+          {
+            "value": 4.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.3
+            ]
+          },
+          {
+            "value": 4.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.6
+            ]
+          },
+          {
+            "value": 6.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.5
+            ]
+          }
+        ],
+        "Nisyros–Tilos strait": [
+          {
+            "value": 2.8,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              2.8
+            ]
+          },
+          {
+            "value": 3.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.0
+            ]
+          },
+          {
+            "value": 3.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.1
+            ]
+          },
+          {
+            "value": 3.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.7
+            ]
+          },
+          {
+            "value": 3.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.2
+            ]
+          },
+          {
+            "value": 3.6,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.6
+            ]
+          },
+          {
+            "value": 3.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.1
+            ]
+          },
+          {
+            "value": 4.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.4
+            ]
+          }
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          {
+            "value": 4.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.5
+            ]
+          },
+          {
+            "value": 4.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.3
+            ]
+          },
+          {
+            "value": 4.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.3
+            ]
+          },
+          {
+            "value": 5.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.0
+            ]
+          },
+          {
+            "value": 4.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.4
+            ]
+          },
+          {
+            "value": 4.3,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.3
+            ]
+          },
+          {
+            "value": 4.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.4
+            ]
+          },
+          {
+            "value": 5.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.4
+            ]
+          }
+        ],
+        "Symi E (Gialos approach)": [
+          {
+            "value": 6.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.7
+            ]
+          },
+          {
+            "value": 7.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.1
+            ]
+          },
+          {
+            "value": 6.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.5
+            ]
+          },
+          {
+            "value": 6.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.5
+            ]
+          },
+          {
+            "value": 7.2,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              7.2
+            ]
+          },
+          {
+            "value": 6.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              6.4
+            ]
+          },
+          {
+            "value": 8.0,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              8.0
+            ]
+          },
+          {
+            "value": 8.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              8.5
+            ]
+          }
+        ],
+        "Rhodes Strait (N tip)": [
+          {
+            "value": 4.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.5
+            ]
+          },
+          {
+            "value": 3.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.7
+            ]
+          },
+          {
+            "value": 3.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              3.7
+            ]
+          },
+          {
+            "value": 4.4,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.4
+            ]
+          },
+          {
+            "value": 5.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.1
+            ]
+          },
+          {
+            "value": 4.1,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.1
+            ]
+          },
+          {
+            "value": 5.7,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              5.7
+            ]
+          },
+          {
+            "value": 4.5,
+            "stability": "single run",
+            "confidence": "low",
+            "spread": 0.0,
+            "deltaLast": null,
+            "nRuns": 1,
+            "hist": [
+              4.5
+            ]
+          }
+        ]
+      }
+    }
+  }
 }

@@ -215,7 +215,7 @@ def trend_table_text(trends, spots, dates):
     """Compact table for a Claude prompt: one line per spot/date."""
     short = {sp: SPOT_LABELS.get(sp, {}).get("short") or sp for sp in spots}
     w = max((len(v) for v in short.values()), default=4)
-    lines = ["spot | date | wind(max) gust dir | wave | stability | conf | runs"]
+    lines = ["spot | date | wind(max) gust dir | wave | wind stability | wind conf | runs"]
     for spot in spots:
         for d in dates:
             d = d.isoformat() if hasattr(d, "isoformat") else str(d)

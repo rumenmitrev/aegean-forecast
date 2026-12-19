@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Placeholder only -- write_dashboard() replaces this exact line with the
+     real <title> plus description/Open Graph tags from area.json (JS also
+     sets document.title = DATA.pageTitle). -->
+<title>Lavrion → Rhodes Forecast</title>
+<meta name="description" content="Cyclades &amp; Dodecanese · sailing forecast 16-23 Apr -- Lavrion · Syros · Naxos · Amorgos · Astypalaia · Kos · Symi · Rhodes. Wind, sea state and model-consensus forecast for 23 Dec - 30 Dec 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lavrion → Rhodes Forecast">
+<meta property="og:description" content="Cyclades &amp; Dodecanese · sailing forecast 16-23 Apr -- Lavrion · Syros · Naxos · Amorgos · Astypalaia · Kos · Symi · Rhodes. Wind, sea state and model-consensus forecast for 23 Dec - 30 Dec 2026.">
+<meta property="og:url" content="https://rumenmitrev.github.io/aegean-forecast/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --surface-page:   #d7d5cf;
+    --surface-card:   #e8e6e0;
+    --ink-primary:    #0b0b0b;
+    --ink-secondary:  #4a4943;
+    --ink-muted:      #78766f;
+    --gridline:       #cecbc3;
+    --axis:           #b3b1a5;
+    --border:         rgba(11,11,11,0.14);
+    --accent:         #2a78d6;
+    --accent-wash:    rgba(42,120,214,0.10);
+    --status-good:    #0ca30c;
+    --map-sea:        #c2d4d8;
+    --map-land:       #ebe4d3;
+    /* --place-N (N = 1..however many spots there are) are set by JS
+       (applyPlacePalette(), from PALETTE_LIGHT/PALETTE_DARK below), not
+       hardcoded here -- so adding a spot needs no CSS edit, up to the
+       palette's length (21 by default). They still live as real custom
+       properties (not inline hex), so they stay reactive to a live
+       prefers-color-scheme change the same way every other var here is. */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface-page:   #0d0d0d;
+      --surface-card:   #1a1a19;
+      --ink-primary:    #ffffff;
+      --ink-secondary:  #c3c2b7;
+      --ink-muted:      #898781;
+      --gridline:       #2c2c2a;
+      --axis:           #383835;
+      --border:         rgba(255,255,255,0.10);
+      --accent:         #3987e5;
+      --accent-wash:    rgba(57,135,229,0.14);
+      --status-good:    #0ca30c;
+      --map-sea:        #12232b;
+      --map-land:       #2b2a25;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-page:   #0d0d0d;
+    --surface-card:   #1a1a19;
+    --ink-primary:    #ffffff;
+    --ink-secondary:  #c3c2b7;
+    --ink-muted:      #898781;
+    --gridline:       #2c2c2a;
+    --axis:           #383835;
+    --border:         rgba(255,255,255,0.10);
+    --accent:         #3987e5;
+    --accent-wash:    rgba(57,135,229,0.14);
+    --status-good:    #0ca30c;
+    --map-sea:        #12232b;
+    --map-land:       #2b2a25;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .page { max-width: 980px; margin: 0 auto; padding: 28px 20px 56px; }
+
+  h1, h2, .display {
+    font-family: "Barlow Condensed", system-ui, sans-serif;
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+  }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+  header.top {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 12px 24px;
+    padding-bottom: 18px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    font-family: "Public Sans", sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 4px;
+  }
+  h1 { font-size: 40px; font-weight: 700; line-height: 1; margin: 0; }
+  .route { color: var(--ink-secondary); font-size: 16px; margin: 6px 0 0; }
+  .run-badge { text-align: right; font-size: 13px; color: var(--ink-muted); }
+  .run-badge .stamp { color: var(--ink-secondary); font-weight: 500; }
+
+  .map-card {
+    background: var(--surface-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px; margin-bottom: 18px; overflow: hidden;
+  }
+
+  .summary-card {
+    background: var(--surface-card); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;
+  }
+  .summary-card .summary-label {
+    font-family: "Public Sans", sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px;
+  }
+  .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-primary); }
+  .summary-card p + p { margin-top: 10px; }
+  .map-card svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+  .map-sea { fill: var(--map-sea); cursor: crosshair; }
+  .map-land { fill: var(--map-land); stroke: none; cursor: crosshair; }
+  .map-scale line { stroke: var(--ink-secondary); stroke-width: 1.2; }
+  .map-scale text { fill: var(--ink-secondary); font: 600 8px "Public Sans", sans-serif;
+                    paint-order: stroke; stroke: var(--surface-card); stroke-width: 2.2; }
+  .map-measure-line { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 4 3; pointer-events: none; }
+  .map-measure-pt { fill: var(--accent); stroke: var(--surface-card); stroke-width: 0.8; pointer-events: none; }
+  .map-measure-text { fill: var(--accent); font: 700 8px "Public Sans", sans-serif; pointer-events: none;
+                      paint-order: stroke; stroke: var(--surface-card); stroke-width: 2.2; }
+  .map-readout { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+                 margin-top: 6px; font-size: 12.5px; color: var(--ink-secondary); }
+  .map-readout b { color: var(--ink-primary); font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; }
+  .map-readout button { font: inherit; font-size: 12px; padding: 2px 10px; border-radius: 6px; cursor: pointer;
+                        border: 1px solid var(--border); background: var(--surface-card); color: var(--ink-secondary); }
+  @media (max-width: 480px) {
+    .map-scale text, .map-measure-text { font-size: 15px; stroke-width: 4; }
+  }
+  .map-coast { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-linejoin: round; }
+  .map-pin { stroke: var(--surface-card); stroke-width: 0.75; }
+  /* Sizes are SVG user units: the map scales with its width (640 units ~
+     900px on desktop, ~300px on a phone), so labels are small on wide
+     screens and larger in units on phones (3-letter codes, ~7px on screen). */
+  .map-pin-label {
+    font-family: "Public Sans", sans-serif; font-size: 8px; font-weight: 600;
+    fill: var(--ink-primary); paint-order: stroke; stroke: var(--surface-card); stroke-width: 2.2;
+  }
+  @media (max-width: 480px) {
+    .map-pin-label { font-size: 15px; stroke-width: 4; }
+  }
+
+  .status-strip {
+    /* auto-fit rather than a fixed 4 columns -- area.json's poseidon_enabled
+       (or a future area with more/fewer tiers) can change the tier count
+       without this needing a matching edit. */
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;
+    margin-bottom: 28px;
+  }
+  .status-chip {
+    background: var(--surface-card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; font-size: 13px;
+  }
+  .status-chip .dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    margin-right: 6px; vertical-align: middle;
+  }
+  .status-chip.live .dot { background: var(--status-good); }
+  .status-chip.pending .dot { border: 1.5px solid var(--ink-muted); background: transparent; }
+  .status-chip .tier-name { font-weight: 600; color: var(--ink-primary); }
+  .status-chip .tier-state { display: block; color: var(--ink-muted); margin-top: 3px; margin-left: 14px; }
+
+  main { display: flex; flex-direction: column; gap: 18px; }
+  .card {
+    background: var(--surface-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px 18px;
+  }
+  .card-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card-title { font-size: 22px; font-weight: 700; line-height: 1.1; margin: 0; }
+  .card-unit { color: var(--ink-muted); font-size: 13px; margin-top: 2px; }
+  .card-title-row { display: flex; align-items: baseline; gap: 7px; }
+  .info-btn {
+    flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%;
+    background: none; border: 1.5px solid var(--ink-muted); cursor: pointer;
+    font-size: 10px; font-weight: 700; color: var(--ink-muted); line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "Public Sans", sans-serif; padding: 0; transition: border-color 80ms, color 80ms;
+  }
+  .info-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .info-popup-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.3);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .info-popup {
+    background: var(--surface-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px; max-width: 440px; width: 100%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.20); position: relative;
+  }
+  .info-popup h3 {
+    font-family: "Barlow Condensed", sans-serif; font-size: 17px; font-weight: 700;
+    margin: 0 28px 10px 0; color: var(--ink-primary);
+  }
+  .info-popup p {
+    font-size: 13.5px; color: var(--ink-secondary); line-height: 1.6; margin: 0;
+  }
+  .info-popup p + p { margin-top: 8px; }
+  .info-popup .ip-close {
+    position: absolute; top: 12px; right: 14px;
+    background: none; border: none; cursor: pointer;
+    font-size: 18px; color: var(--ink-muted); line-height: 1;
+  }
+  .info-popup .ip-close:hover { color: var(--ink-primary); }
+  .view-toggle { display: flex; gap: 4px; flex-shrink: 0; }
+  .view-toggle button {
+    width: 30px; height: 30px; display: grid; place-items: center;
+    background: transparent; border: 1px solid var(--border); border-radius: 6px;
+    color: var(--ink-muted); cursor: pointer; padding: 0;
+  }
+  .view-toggle button:hover { color: var(--ink-primary); }
+  .view-toggle button[aria-pressed="true"] {
+    border-color: var(--accent); color: var(--accent); background: var(--accent-wash);
+  }
+  .view-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .view-toggle svg { width: 16px; height: 16px; }
+
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .table-scroll { overflow-x: auto; }
+  table.data-table th, table.data-table td {
+    padding: 6px 8px; text-align: right; white-space: nowrap;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums;
+  }
+  table.data-table th:first-child, table.data-table td:first-child {
+    text-align: left; font-family: "Public Sans", sans-serif; color: var(--ink-secondary);
+  }
+  table.data-table thead th {
+    color: var(--ink-muted); font-weight: 500; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.04em; border-bottom: 1px solid var(--gridline);
+  }
+  table.data-table tbody tr:not(:last-child) td { border-bottom: 1px solid var(--gridline); }
+  table.data-table tbody tr:last-child td {
+    font-weight: 600; color: var(--ink-primary); border-top: 1px solid var(--axis); padding-top: 8px;
+  }
+  table.data-table tbody tr:last-child td:first-child { color: var(--ink-primary); }
+
+  .range-caption { margin-top: 10px; font-size: 13px; color: var(--ink-secondary); }
+  .range-caption b { color: var(--ink-primary); font-weight: 600; }
+  .card-ai-summary {
+    margin-top: 10px; font-size: 13px; color: var(--ink-secondary);
+    line-height: 1.55; padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  .card-ai-summary::before {
+    content: "AI \2014 ";
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--accent); margin-right: 1px;
+  }
+
+  .chart-wrap { position: relative; }
+  svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+  .gridline { stroke: var(--gridline); stroke-width: 1; }
+  .axis-label { fill: var(--ink-muted); font: 11px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .series-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .end-dot { stroke: var(--surface-card); stroke-width: 2; }
+  .crosshair { stroke: var(--axis); stroke-width: 1; opacity: 0; pointer-events: none; }
+  .hover-rect { fill: transparent; cursor: crosshair; touch-action: none; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid var(--gridline); font-size: 12.5px; color: var(--ink-secondary);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .legend-key { width: 14px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+  .legend-item .val { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--ink-primary); font-weight: 500; }
+
+  .tooltip {
+    position: absolute; pointer-events: none; opacity: 0; transition: opacity 60ms linear;
+    background: var(--surface-card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    min-width: 160px; z-index: 5;
+  }
+  .tooltip .t-date { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+  .tooltip .t-row { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+  .tooltip .t-row + .t-row { margin-top: 3px; }
+  .tooltip .t-key { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-secondary); }
+  .tooltip .t-swatch { width: 10px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+  .tooltip .t-val { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; color: var(--ink-primary); }
+
+  /* Passage planner card */
+  .leg-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 12px; }
+  .leg-controls label { display: flex; flex-direction: column; gap: 3px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-muted); font-weight: 600; }
+  .leg-controls select, .leg-controls input[type=number] {
+    background: var(--surface-page); border: 1px solid var(--border); border-radius: 6px;
+    color: var(--ink-primary); font-size: 13px; padding: 5px 8px; min-width: 80px; }
+  .leg-controls select { min-width: 140px; }
+  .leg-plan-btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 6px;
+    padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: "Public Sans", sans-serif; white-space: nowrap; align-self: flex-end;
+  }
+  .leg-plan-btn:hover { opacity: .88; }
+  .leg-plan-btn:disabled { opacity: .45; cursor: default; }
+  .leg-summary { font-size: 13px; color: var(--ink-secondary); margin-bottom: 10px; }
+  .leg-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .leg-table th { text-align: left; color: var(--ink-muted); font-weight: 500; font-size: 11px;
+    text-transform: uppercase; letter-spacing: .04em; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--border); }
+  .leg-table td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--gridline); color: var(--ink-primary); }
+  .leg-table td.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  .leg-sail-beat  { color: #c0391a; font-weight: 600; }
+  .leg-sail-reach { color: var(--status-good); }
+  .leg-sail-run   { color: var(--ink-secondary); }
+  .leg-warn       { background: rgba(230,126,34,0.10); }
+  .leg-bad        { background: rgba(192,57,26,0.10); }
+  .leg-error      { color: var(--ink-muted); font-size: 13px; padding: 12px 0; }
+
+  /* Convection / instability card */
+  .conv-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .conv-table th { text-align: left; color: var(--ink-muted); font-weight: 500; font-size: 11px;
+    text-transform: uppercase; letter-spacing: .04em; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--border); }
+  .conv-table td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--gridline); color: var(--ink-primary);
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; }
+  .conv-table td:first-child { font-family: inherit; color: var(--ink-secondary); }
+  .conv-flag { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 600;
+    background: rgba(230,126,34,0.14); color: #c0631a; border: 1px solid rgba(230,126,34,0.3);
+    border-radius: 4px; padding: 1px 5px; vertical-align: middle; }
+  .conv-note { font-size: 12px; color: var(--ink-muted); margin-top: 8px; line-height: 1.5; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .conv-flag { color: #e8a162; background: rgba(230,126,34,0.10); }
+  }
+  :root[data-theme="dark"] .conv-flag { color: #e8a162; background: rgba(230,126,34,0.10); }
+
+  /* Synoptic charts card */
+  .chart-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chart-tabs button {
+    background: none; border: 1px solid var(--border); border-radius: 6px;
+    padding: 3px 10px; font-size: 12px; cursor: pointer; color: var(--ink-secondary);
+    font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .03em;
+    transition: background 80ms, color 80ms;
+  }
+  .chart-tabs button[aria-pressed="true"] {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .chart-type-toggle { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .chart-type-toggle button {
+    background: none; border: 1px solid var(--border); border-radius: 6px;
+    padding: 3px 10px; font-size: 11.5px; cursor: pointer; color: var(--ink-secondary);
+    transition: background 80ms, color 80ms;
+  }
+  .chart-type-toggle button[aria-pressed="true"] {
+    background: var(--accent-wash); border-color: var(--accent); color: var(--accent);
+    font-weight: 600;
+  }
+  .chart-img-wrap { border-radius: 6px; overflow: hidden; background: #000; }
+  .chart-img-wrap img { width: 100%; display: block; }
+  .chart-summary {
+    font-size: 13px; color: var(--ink-secondary); line-height: 1.55;
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  .chart-summary-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--ink-muted); font-weight: 600; margin-bottom: 4px;
+  }
+  .chart-pending {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 4px; color: var(--ink-muted); font-size: 13.5px;
+    border: 1px dashed var(--border); border-radius: 8px;
+  }
+  .chart-pending .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink-muted); flex-shrink: 0; }
+
+  /* Model-disagreement popup */
+  .disagree-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.35);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .disagree-popup {
+    background: var(--surface-card); border: 1px solid var(--border);
+    border-left: 3px solid #e67e22;
+    border-radius: 10px; padding: 16px 18px;
+    max-width: 420px; width: 100%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+    position: relative;
+  }
+  .disagree-popup .dp-close {
+    position: absolute; top: 10px; right: 12px;
+    background: none; border: none; cursor: pointer;
+    font-size: 18px; color: var(--ink-muted); line-height: 1;
+  }
+  .disagree-popup .dp-close:hover { color: var(--ink-primary); }
+  .disagree-popup h3 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 16px; font-weight: 700; margin: 0 24px 10px 0;
+    color: var(--ink-primary);
+  }
+  .disagree-popup .dp-badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    background: rgba(230,126,34,0.15); color: #c0631a;
+    border: 1px solid rgba(230,126,34,0.35);
+    border-radius: 4px; padding: 1px 6px; margin-bottom: 10px;
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .disagree-popup table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .disagree-popup th {
+    text-align: left; color: var(--ink-muted); font-weight: 500;
+    padding: 3px 6px 3px 0; border-bottom: 1px solid var(--border);
+    font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+  }
+  .disagree-popup td {
+    padding: 4px 6px 4px 0; color: var(--ink-primary);
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .disagree-popup td:first-child { font-family: inherit; color: var(--ink-secondary); font-size: 12.5px; }
+  .disagree-popup .dp-spread {
+    font-size: 12px; color: var(--ink-secondary);
+    margin: 10px 0 0; line-height: 1.5;
+  }
+  .disagree-popup .dp-note {
+    font-size: 13px; color: var(--ink-primary);
+    margin: 10px 0 0; line-height: 1.55;
+    padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  .disagree-popup .dp-note-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--ink-muted); font-weight: 600; margin-bottom: 4px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .disagree-popup .dp-badge { color: #e8a162; background: rgba(230,126,34,0.12); }
+  }
+  :root[data-theme="dark"] .disagree-popup .dp-badge { color: #e8a162; background: rgba(230,126,34,0.12); }
+
+  .warn-flag { color: #e67e22; font-size: .85em; cursor: pointer; }
+  .fill-mark { opacity: .6; font-size: .85em; cursor: help; }
+
+  .placeholder-body {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 4px; color: var(--ink-muted); font-size: 13.5px;
+    border: 1px dashed var(--border); border-radius: 8px;
+  }
+  .placeholder-body .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink-muted); flex-shrink: 0; }
+
+  footer.foot {
+    margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--ink-muted); line-height: 1.6;
+  }
+  footer.foot b { color: var(--ink-secondary); }
+  footer.foot a { color: var(--accent); text-decoration: none; }
+  footer.foot a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 30px; }
+    .status-strip { grid-template-columns: 1fr 1fr; }
+    header.top { flex-direction: column; }
+    .run-badge { text-align: left; }
+  }
+
+  /* Phone portrait is the tightest real layout: six place columns plus a
+     date column need to fit without horizontal scroll, since a table the
+     reader has to scroll sideways to read defeats the point on a boat. */
+  @media (max-width: 480px) {
+    .card { padding: 12px 8px 14px; }
+    table.data-table { font-size: 11px; }
+    table.data-table th, table.data-table td { padding: 4px 5px; }
+    .warn-flag { font-size: 1.1em; }
+    /* Info popup: full-width on phones */
+    .info-popup { padding: 14px 14px; }
+    /* Passage planner: stack controls vertically */
+    .leg-controls { flex-direction: column; align-items: stretch; }
+    .leg-controls label { flex-direction: row; align-items: center; justify-content: space-between; }
+    .leg-controls select, .leg-controls input[type=number] { width: auto; }
+    .leg-plan-btn { width: 100%; }
+    /* Convection table: smaller */
+    .conv-table { font-size: 11.5px; }
+    /* Leg table: smaller */
+    .leg-table { font-size: 11.5px; }
+    .leg-table th, .leg-table td { padding: 4px 5px 4px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Empty here on purpose -- buildHeader() fills eyebrow/h1 from
+       DATA.eyebrow/DATA.heading (area.json's eyebrow/heading), and builds
+       the route line from DATA.dates + each place's short label. -->
+  <header class="top">
+    <div>
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="heading"></h1>
+      <p class="route" id="route"></p>
+    </div>
+    <div class="run-badge">
+      data captured<br><span class="stamp mono" id="run-stamp">&mdash;</span>
+    </div>
+  </header>
+
+  <!-- Real coastline, built once by fetch_coastline.py (not regenerated
+       per forecast run) -- rerun that script after area.json's spots
+       change. Renders nothing if coastline.json doesn't exist yet. -->
+  <section class="map-card" id="map-card" hidden></section>
+
+  <section class="status-strip" id="status-strip"></section>
+
+  <!-- Claude-generated narrative synthesis of the data below -- null
+       (hidden) if ANTHROPIC_API_KEY wasn't set or the call failed this run. -->
+  <!-- Official sources rendered by buildFooter() from DATA.officialSources;
+       placed here (above the AI summary) so it's seen before the AI text. -->
+  <div id="official-sources-bar" hidden style="
+    font-size:12.5px; color:var(--ink-secondary); margin-bottom:10px;
+    padding:8px 14px; border-radius:8px; border:1px solid var(--border);
+    background:var(--surface-card); line-height:1.7;
+  ">
+    <strong>Before you go:</strong> <span id="official-sources-list"></span>
+    <span style="color:var(--ink-muted);"> — these decide whether you depart; the AI summary below is interpretation only.</span>
+  </div>
+
+  <section class="summary-card" id="summary-card" hidden></section>
+
+  <main id="cards"></main>
+
+  <!-- Otherwise area-agnostic -- only touch this if you also rename the
+       script file itself away from aegean_forecast.py. Model names/labels
+       and the disagreement thresholds are filled from DATA (area.json's
+       medium_models/spread_wind_kt/spread_dir_deg/dir_flag_min_wind_kt) by
+       buildHeader() -- see the .mm-label/.sw/.sd/.dw spans below. -->
+  <footer class="foot">
+    <p><b>Sources:</b> ECMWF EC46 sub-seasonal ensemble mean, medium-range consensus of
+    <span class="mm-label"></span>, sea state from Open-Meteo Marine, and synoptic charts from
+    charts.ecmwf.int &mdash; all via <b>aegean_forecast.py</b>. Each place uses its nearest sea grid
+    cell, not land.</p>
+
+    <p><b>How the medium-range wind numbers are calculated:</b> each of the configured
+    models (<span class="mm-label"></span>) is sampled over a 3&times;3 grid of points around every place
+    &mdash; roughly 30&times;25&nbsp;km, not a single GPS pin &mdash; because a boat sailing that spot
+    experiences the whole patch of sea around it, not one exact point. Wind speed, direction, temperature,
+    and rain are the <b>mean</b> across those 9 points per model, which smooths out single-cell grid noise.
+    Gust and wind max are taken as the <b>max</b> across those 9 points &mdash; both are worst-case figures
+    where averaging would hide a real local peak. The models are then combined the same way on top:
+    mean for wind/temp/rain/direction, max for gust &mdash; so the gust shown is the strongest plausible
+    gust anywhere in that patch, across all models, a safety margin by design.
+    <b>Wind (max)</b> is the daily maximum mean wind (the highest hourly average in the day), useful as a
+    comparator for gusts: a gust/wind-max ratio of 1.3&ndash;1.5 is normal for open sea. A ratio well
+    above that, or a gust much larger than wind-max, is worth noting.</p>
+
+    <p><b>Model disagreement:</b> a place/day is flagged (&#9888;) when the models' wind speeds spread by
+    more than <span class="sw"></span>, or their directions by more than <span class="sd"></span> while
+    wind is at least <span class="dw"></span>. On a flagged wind cell, the cell shows the actual
+    min&ndash;max span (e.g. 10&ndash;17&nbsp;kt) instead of one blended number. On a flagged direction cell,
+    it shows the per-model bearings (e.g. NE&nbsp;/&nbsp;SW) instead of the circular mean; if the model
+    directions cancel completely, the cell shows <b>VAR</b>. Clicking any &#9888; cell opens a popup with
+    the full per-model table, the numeric spread, and an AI note explaining what the disagreement means
+    for that day. The per-model breakdown also goes into <b>runs.csv</b> and the AI sailing summary.</p>
+
+    <p><b>Sea state</b> (wave height, period, direction) uses the same 3&times;3 kernel as wind, since a
+    boat crossing a patch of sea can meet its roughest cell, not just the exact point: wave height is the
+    <b>kernel max</b> (same worst-case reasoning as gust), period and direction are the kernel mean. Sea
+    state is a single model (Open-Meteo Marine), so there's no further multi-model combine on top like
+    wind has &mdash; the kernel is the only combining step here. <b>Wave height is significant wave height
+    (Hs)</b>, the average of the highest third of waves; the occasional largest wave is roughly
+    1.5&ndash;2&times; that. Cells highlighted in amber are <b>steep seas</b> (wave steepness
+    Hs&nbsp;/&nbsp;1.56T²&nbsp;&gt;&nbsp;0.04 &mdash; roughly 1.0&nbsp;m at 4&nbsp;s, 1.6&nbsp;m
+    at 5&nbsp;s, 2.3&nbsp;m at 6&nbsp;s), which are uncomfortable and potentially dangerous
+    regardless of height alone.</p>
+
+    <p>Ensemble/consensus wind smooths out individual fronts &mdash; read it as the week's regime, not a
+    day-by-day forecast. EC46 (the coarsest, farthest-out tier: a single 51-member ensemble mean at
+    &sim;36&nbsp;km resolution) is the one tier still read at a single point, with no kernel or per-model
+    combine &mdash; it's already someone else's finished ensemble mean. EC46 also fills the back half of
+    the trip when the medium-range horizon hasn't reached those dates yet (the source column in the raw
+    data distinguishes which rows are which). A low EC46 mean late in the week signals uncertainty and
+    ensemble smoothing, not a guaranteed calm. Rows show the region's actual spread (sheltered
+    vs.&nbsp;exposed spots), never a single averaged number, since this route crosses both. This page
+    regenerates on every run.</p>
+
+    <!-- Hidden by buildFooter() when area.json's poseidon_enabled is false
+         -- see the "poseidon" id below. -->
+    <p id="poseidon-footer"><b>Poseidon regional forecast (independent, additive):</b> a second, unofficial
+    opinion from HCMR's (Hellenic Centre for Marine Research) own short-range Greek-seas model, shown
+    alongside the ECMWF chart above &mdash; not a replacement for the tiers above it, and not folded into
+    their kernel/consensus logic. Own model, own single point per place (no 3&times;3 kernel). Wind max is
+    the day's highest 3-hourly sample, not a true gust &mdash; HCMR's model doesn't provide a separate gust
+    figure, and its wave model gives no period either. This is not part of any documented, versioned public
+    API (found by reading the public Poseidon map's own client code, the same request a browser makes)
+    &mdash; it can change or vanish without notice, unlike every other source described above, and some coastal
+    spots simply have no wave data (a masked/land grid cell in HCMR's model, shown as &ldquo;&ndash;&rdquo;
+    rather than a real reading).</p>
+
+  </footer>
+
+</div>
+
+<script id="dashboard-data" type="application/json">
+sha256:40b937bafcd879a877d47daf72b63425eb813af61fed6e6c1ad5b8262f6f9316
+</script>
+
+<!-- Null until fetch_coastline.py has been run for this area's spots --
+     see that script's docstring. -->
+<script id="coastline-data" type="application/json">
+sha256:1df8dd3299783494630a6aabc2b8c60528a63fb23ccde7eab1e9547fdc862157
+</script>
+
+<script>
+(function () {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("dashboard-data").textContent);
+  const COASTLINE = JSON.parse(document.getElementById("coastline-data").textContent);
+  const PLACES = DATA.places;
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const MONTHS_FULL = ["January","February","March","April","May","June","July",
+                        "August","September","October","November","December"];
+  const PARAM_ORDER = [
+    "wind_mean", "wind_dir", "wind_max", "gust", "rain", "temp_lo", "temp_hi", "wave", "wave_dir", "period",
+    // Tier 5, independent/additive -- absent from DATA.params entirely (not
+    // even as a pending placeholder) when area.json's poseidon_enabled is
+    // false, so these five keys are simply skipped below in that case.
+    "poseidon_wind", "poseidon_wind_dir", "poseidon_wind_max", "poseidon_rain",
+    "poseidon_temp_lo", "poseidon_temp_hi", "poseidon_wave", "poseidon_wave_dir",
+  ];
+
+  // Short forms for table headers / legend / tooltip -- full names (with
+  // parentheticals) don't fit multi-place-wide without forcing a scroll
+  // every card. Sourced from DATA.labels (area.json's per-spot short/
+  // short_mobile), never auto-abbreviated -- collision-prone, and silently
+  // wrong for odd names (nothing would catch two spots both landing on the
+  // same 3 letters). Full names stay in each place's title attribute.
+  const SHORT = {}, SHORT_MOBILE = {};
+  PLACES.forEach(p => {
+    SHORT[p] = DATA.labels[p].short;
+    SHORT_MOBILE[p] = DATA.labels[p].shortMobile;
+  });
+  // Phone portrait (<=480px): even the SHORT labels above don't fit
+  // multi-place-wide without forced mid-word wrapping ("SAMOTH-RACE"),
+  // which reads as broken rather than tight. Fixed short_mobile codes never
+  // need to wrap at all.
+  const LABELS = window.matchMedia("(max-width: 480px)").matches ? SHORT_MOBILE : SHORT;
+  // Map pin radius in SVG units: the map scales with its width, so phones
+  // need more units for a pin to stay visible (~2px vs ~3.5px radius on screen).
+  const PIN_R = window.matchMedia("(max-width: 480px)").matches ? 4 : 2.5;
+
+  // Hand-tuned palette (21 entries -- extend both arrays together if an
+  // area ever needs more; places beyond this count cycle color reuse
+  // rather than erroring). Applied to --place-N as real CSS custom
+  // properties (not inline hex) so they stay reactive to a live
+  // prefers-color-scheme change the same way every other var here is.
+  const PALETTE_LIGHT = ["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300",
+                          "#8659c9","#c0392b","#16a3b3","#8e7a3f","#5a67d8","#c2185b",
+                          "#0b6e99","#9a3412","#4d7c0f","#b5179e","#0f766e","#7a5c00",
+                          "#6d28d9","#be123c","#475569"];
+  const PALETTE_DARK  = ["#3987e5","#d95926","#199e70","#c98500","#d55181","#008300",
+                          "#a67ee0","#e05a4d","#33b8c9","#a3894f","#7c86e8","#e0498a",
+                          "#38a3d1","#e07a4a","#7cb342","#d94fc0","#2bb3a3","#b38a1a",
+                          "#9f7aea","#f0607f","#94a3b8"];
+  function applyPlacePalette() {
+    const explicit = document.documentElement.getAttribute("data-theme");
+    const dark = explicit === "dark" || (explicit !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const palette = dark ? PALETTE_DARK : PALETTE_LIGHT;
+    PLACES.forEach((p, i) => {
+      document.documentElement.style.setProperty(`--place-${i + 1}`, palette[i % palette.length]);
+    });
+  }
+  applyPlacePalette();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyPlacePalette);
+
+  const PLACE_VAR = {};
+  PLACES.forEach((p, i) => { PLACE_VAR[p] = `var(--place-${i + 1})`; });
+
+  function dateLabel(iso, first) {
+    const parts = iso.split("-").map(Number);
+    const d = parts[2], m = parts[1];
+    return first ? `${d} ${MONTHS[m - 1]}` : String(d);
+  }
+  function fmtStamp(iso) {
+    const [datePart, timePart] = iso.split("T");
+    const [y, m, d] = datePart.split("-").map(Number);
+    const hm = timePart.slice(0, 5);
+    return `${d} ${MONTHS[m - 1]} ${y}, ${hm} local time`;
+  }
+  function dateRangeLabel(startIso, endIso) {
+    const [sy, sm, sd] = startIso.split("-").map(Number);
+    const [ey, em, ed] = endIso.split("-").map(Number);
+    if (sy === ey && sm === em) return `${sd}–${ed} ${MONTHS_FULL[sm - 1]} ${sy}`;
+    if (sy === ey) return `${sd} ${MONTHS_FULL[sm - 1]} – ${ed} ${MONTHS_FULL[em - 1]} ${sy}`;
+    return `${sd} ${MONTHS_FULL[sm - 1]} ${sy} – ${ed} ${MONTHS_FULL[em - 1]} ${ey}`;
+  }
+  // Terse form for card subtitles ("3–10 Oct", no year -- these already sit
+  // next to a run stamp that has the year).
+  function shortDateRangeLabel(startIso, endIso) {
+    const [, sm, sd] = startIso.split("-").map(Number);
+    const [, em, ed] = endIso.split("-").map(Number);
+    return sm === em ? `${sd}–${ed} ${MONTHS[sm - 1]}` : `${sd} ${MONTHS[sm - 1]} – ${ed} ${MONTHS[em - 1]}`;
+  }
+  function niceScale(min, max) {
+    if (min === max) { min -= 1; max += 1; }
+    const range = max - min;
+    const roughStep = range / 4;
+    const mag = Math.pow(10, Math.floor(Math.log10(roughStep)));
+    const norm = roughStep / mag;
+    const step = (norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10) * mag;
+    const niceMin = Math.floor(min / step) * step;
+    let niceMax = Math.ceil(max / step) * step;
+    if (niceMax === niceMin) niceMax += step;
+    const ticks = [];
+    for (let t = niceMin; t <= niceMax + 1e-9; t += step) ticks.push(Math.round(t * 100) / 100);
+    return { niceMin, niceMax, ticks, step };
+  }
+  function fmt(v, decimals) {
+    return v === null || v === undefined ? "–" : v.toFixed(decimals);
+  }
+  function extremeWords(key) {
+    if (key === "rain") return ["least", "most"];
+    if (key === "wave") return ["calmest", "biggest"];
+    if (key === "period") return ["shortest", "longest"];
+    if (key.indexOf("temp") === 0) return ["coolest", "warmest"];
+    if (key === "gust") return ["calmest", "gustiest"];
+    return ["calmest", "windiest"];
+  }
+
+  const SVGNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function buildHeader() {
+    document.title = DATA.pageTitle;
+    document.getElementById("eyebrow").textContent = DATA.eyebrow;
+    document.getElementById("heading").textContent = DATA.heading;
+    // Full names (via SHORT, not the responsive/mobile LABELS) so the route
+    // line reads as a place list regardless of viewport width.
+    const places = PLACES.map(p => SHORT[p]).join(", ");
+    const range = dateRangeLabel(DATA.dates[0], DATA.dates[DATA.dates.length - 1]);
+    document.getElementById("route").textContent = `${range} · ${places}`;
+  }
+
+  function buildFooter() {
+    document.querySelectorAll(".mm-label").forEach(el => { el.textContent = DATA.mediumModelsLabel; });
+    document.querySelector(".sw").textContent = `${DATA.spreadWindKt}kt`;
+    document.querySelector(".sd").textContent = `${DATA.spreadDirDeg}°`;
+    document.querySelector(".dw").textContent = `${DATA.dirFlagMinWindKt}kt`;
+    document.getElementById("poseidon-footer").hidden = !DATA.params.poseidon_wind;
+    // Official sources from area.json -- rendered dynamically so the template
+    // stays area-agnostic.
+    const sources = DATA.officialSources || [];
+    if (sources.length) {
+      const list = document.getElementById("official-sources-list");
+      sources.forEach((s, i) => {
+        if (i) { const sep = document.createTextNode(" · "); list.appendChild(sep); }
+        if (s.url) {
+          const a = document.createElement("a");
+          a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+          a.textContent = s.label;
+          list.appendChild(a);
+        } else {
+          list.appendChild(document.createTextNode(s.label));
+        }
+      });
+      document.getElementById("official-sources-bar").hidden = false;
+    }
+  }
+
+  function buildSummary() {
+    const card = document.getElementById("summary-card");
+    if (!DATA.sailingSummary) return; // stays hidden -- no key/API error this run
+
+    const label = document.createElement("p");
+    label.className = "summary-label";
+    label.textContent = "AI sailing summary · interpretation only — verify with official forecasts before departing";
+    card.appendChild(label);
+    // Multiple paragraphs requested from the model -- render each on its
+    // own <p> instead of one dense block.
+    DATA.sailingSummary.split(/\n\s*\n/).forEach(para => {
+      if (!para.trim()) return;
+      const p = document.createElement("p");
+      p.textContent = para.trim();
+      card.appendChild(p);
+    });
+    card.hidden = false;
+  }
+
+  function buildMap() {
+    const card = document.getElementById("map-card");
+    if (!COASTLINE) return; // stays hidden -- new area, fetch_coastline.py not run yet
+
+    const [minlon, minlat, maxlon, maxlat] = COASTLINE.bbox;
+    const W = 640;
+    const H = W * (maxlat - minlat) / ((maxlon - minlon) * Math.cos((minlat + maxlat) / 2 * Math.PI / 180));
+    const x = lon => (lon - minlon) / (maxlon - minlon) * W;
+    const y = lat => H - (lat - minlat) / (maxlat - minlat) * H;
+
+    const svg = el("svg", { viewBox: `0 0 ${W.toFixed(0)} ${H.toFixed(0)}`, role: "img", "aria-label": "Map of the trip area" });
+    svg.appendChild(el("rect", { x: 0, y: 0, width: W, height: H, class: "map-sea" }));
+    // Land fill (fetch_coastline.py classifies it from OSM's coastline
+    // direction); absent/empty in older coastline.json -> outline-only map.
+    (COASTLINE.land || []).forEach(rings => {
+      const d = rings.map(r => r.map((pt, i) => (i ? "L" : "M") + x(pt[0]).toFixed(1) + " " + y(pt[1]).toFixed(1)).join(" ") + "Z").join(" ");
+      svg.appendChild(el("path", { d, class: "map-land", "fill-rule": "evenodd" }));
+    });
+    COASTLINE.lines.forEach(line => {
+      const d = line.map((pt, i) => (i ? "L" : "M") + x(pt[0]).toFixed(1) + " " + y(pt[1]).toFixed(1)).join(" ");
+      svg.appendChild(el("path", { d, class: "map-coast" }));
+    });
+    const placed = [];                                         // {place, cx, cy}
+    PLACES.forEach(place => {
+      const pin = COASTLINE.pins[place];
+      if (!pin) return; // place added to SPOTS since fetch_coastline.py last ran
+      const [lat, lon] = pin;
+      const cx = x(lon), cy = y(lat);
+      svg.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: PIN_R, class: "map-pin", fill: PLACE_VAR[place] }));
+      placed.push({ place, cx, cy });
+    });
+
+    // Labels: area-agnostic greedy placement -- try right, left, above,
+    // below, then the diagonals of the pin and take the first spot that stays inside the map and
+    // clears every other pin and already-placed label (else the least-bad).
+    // getBBox needs the SVG in a rendered container, hence attaching here.
+    card.hidden = false;
+    card.appendChild(svg);
+    const PAD = 1;                                             // breathing room, SVG units
+    const labels = placed.map(p => {
+      const label = el("text", { class: "map-pin-label" });
+      label.textContent = LABELS[p.place];
+      svg.appendChild(label);
+      return label;
+    });
+    function placeLabels() {
+      const boxes = [];
+      // Overlap score of a label box: area shared with other labels and pins
+      // (padded), plus a large penalty for leaving the map. 0 = clear.
+      const ov = (b, x0, y0, x1, y1) =>
+        Math.max(0, Math.min(b.x + b.width + PAD, x1) - Math.max(b.x - PAD, x0)) *
+        Math.max(0, Math.min(b.y + b.height + PAD, y1) - Math.max(b.y - PAD, y0));
+      const score = (b, own) =>
+        (b.x < 0 || b.y < 0 || b.x + b.width > W || b.y + b.height > H ? 1e6 : 0) +
+        boxes.reduce((s, o) => s + ov(b, o.x, o.y, o.x + o.width, o.y + o.height), 0) +
+        placed.reduce((s, p) => p === own ? s :
+          s + ov(b, p.cx - PIN_R, p.cy - PIN_R, p.cx + PIN_R, p.cy + PIN_R), 0);
+      placed.forEach((p, i) => {
+        const label = labels[i], g = PIN_R + 2;
+        const spots = [
+          { x: p.cx + g, y: p.cy, anchor: "start",  base: "central" },
+          { x: p.cx - g, y: p.cy, anchor: "end",    base: "central" },
+          { x: p.cx, y: p.cy - g, anchor: "middle", base: "auto" },
+          { x: p.cx, y: p.cy + g, anchor: "middle", base: "hanging" },
+          { x: p.cx + PIN_R, y: p.cy - PIN_R, anchor: "start", base: "auto" },     // diagonals
+          { x: p.cx + PIN_R, y: p.cy + PIN_R, anchor: "start", base: "hanging" },
+          { x: p.cx - PIN_R, y: p.cy - PIN_R, anchor: "end",   base: "auto" },
+          { x: p.cx - PIN_R, y: p.cy + PIN_R, anchor: "end",   base: "hanging" },
+        ];
+        const put = s => {
+          label.setAttribute("x", s.x.toFixed(1)); label.setAttribute("y", s.y.toFixed(1));
+          label.setAttribute("text-anchor", s.anchor); label.setAttribute("dominant-baseline", s.base);
+        };
+        // First spot that's fully clear; if none is, the least-overlapping one.
+        let best = null, bestScore = Infinity;
+        for (const s of spots) {
+          put(s);
+          const sc = score(label.getBBox(), p);
+          if (sc < bestScore) { best = s; bestScore = sc; }
+          if (sc === 0) break;
+        }
+        put(best);
+        boxes.push(label.getBBox());
+      });
+    }
+    placeLabels();
+    // Text is measured with whatever font is loaded right now; the web font
+    // (Public Sans) arrives later with different widths, so redo it then.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLabels);
+
+    // ── Scale bar (nm), sized from the map's own extent -- area-agnostic ──
+    const midLat = (minlat + maxlat) / 2;
+    const nmPerUnit = (maxlon - minlon) * 60 * Math.cos(midLat * Math.PI / 180) / W;
+    const target = W * 0.18 * nmPerUnit;                       // ~18% of map width
+    const nice = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].reduce((b, v) => v <= target ? v : b, 1);
+    const barW = nice / nmPerUnit, sx = 12, sy = H - 12;
+    const scale = el("g", { class: "map-scale" });
+    scale.appendChild(el("line", { x1: sx, y1: sy, x2: sx + barW, y2: sy }));
+    scale.appendChild(el("line", { x1: sx, y1: sy - 3, x2: sx, y2: sy + 3 }));
+    scale.appendChild(el("line", { x1: sx + barW, y1: sy - 3, x2: sx + barW, y2: sy + 3 }));
+    const st = el("text", { x: sx + barW / 2, y: sy - 5, "text-anchor": "middle" });
+    st.textContent = `${nice} nm`;
+    scale.appendChild(st);
+    svg.appendChild(scale);
+
+    // ── Distance tool: click to add points (snaps to a nearby pin), shows
+    // each leg's nm + rhumb-line bearing and the running total. ──
+    const measureLayer = el("g", {});
+    svg.appendChild(measureLayer);
+    const pts = [];                                            // [{lat, lon}]
+    const readout = document.createElement("div");
+    readout.className = "map-readout";
+    const info = document.createElement("span");
+    const clear = document.createElement("button");
+    clear.type = "button"; clear.textContent = "Clear"; clear.hidden = true;
+    readout.append(info, clear);
+    const pinXY = PLACES.filter(p => COASTLINE.pins[p]).map(p => {
+      const [lat, lon] = COASTLINE.pins[p]; return { lat, lon, px: x(lon), py: y(lat) };
+    });
+    const unitLon = u => minlon + u / W * (maxlon - minlon);
+    const unitLat = u => minlat + (H - u) / H * (maxlat - minlat);
+
+    function drawMeasure() {
+      measureLayer.replaceChildren();
+      let total = 0, last = null;
+      if (pts.length > 1) {
+        measureLayer.appendChild(el("polyline", { class: "map-measure-line",
+          points: pts.map(p => `${x(p.lon).toFixed(1)},${y(p.lat).toFixed(1)}`).join(" ") }));
+      }
+      pts.forEach((p, i) => {
+        const cx = x(p.lon), cy = y(p.lat);
+        measureLayer.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: PIN_R * 0.8, class: "map-measure-pt" }));
+        if (i === 0) return;
+        const a = pts[i - 1];
+        const d = haversineNm(a.lat, a.lon, p.lat, p.lon);
+        total += d;
+        last = { d, brg: rhumbBearing(a.lat, a.lon, p.lat, p.lon) };
+        const t = el("text", { x: ((x(a.lon) + cx) / 2).toFixed(1), y: ((y(a.lat) + cy) / 2 - 4).toFixed(1),
+                               "text-anchor": "middle", class: "map-measure-text" });
+        t.textContent = `${d.toFixed(1)} nm`;
+        measureLayer.appendChild(t);
+      });
+      clear.hidden = pts.length === 0;
+      if (!pts.length) {
+        info.textContent = "Click the map to measure distances (points snap to the spots).";
+      } else if (pts.length === 1) {
+        info.textContent = "Click the next point…";
+      } else {
+        info.innerHTML = `Total <b>${total.toFixed(1)} nm</b> · last leg <b>${last.d.toFixed(1)} nm</b> ` +
+          `on <b>${Math.round(last.brg).toString().padStart(3, "0")}°</b>` +
+          (pts.length > 2 ? ` · ${pts.length - 1} legs` : "");
+      }
+    }
+
+    svg.addEventListener("click", ev => {
+      const m = svg.getScreenCTM();
+      if (!m) return;
+      const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
+      const snapR = PIN_R * 3;                                 // generous target on phones too
+      const near = pinXY.find(p => Math.hypot(p.px - pt.x, p.py - pt.y) <= snapR);
+      pts.push(near ? { lat: near.lat, lon: near.lon } : { lat: unitLat(pt.y), lon: unitLon(pt.x) });
+      drawMeasure();
+    });
+    clear.addEventListener("click", () => { pts.length = 0; drawMeasure(); });
+    drawMeasure();
+
+    card.appendChild(svg);
+    card.appendChild(readout);
+    card.hidden = false;
+  }
+
+  function buildStatusStrip() {
+    const strip = document.getElementById("status-strip");
+    (DATA.tiers || []).forEach(t => {
+      const chip = document.createElement("div");
+      chip.className = "status-chip " + (t.state === "live" ? "live" : "pending");
+      const name = document.createElement("span");
+      name.className = "tier-name";
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      name.appendChild(dot);
+      name.appendChild(document.createTextNode(t.name));
+      chip.appendChild(name);
+      const state = document.createElement("span");
+      state.className = "tier-state";
+      state.textContent = t.note;
+      chip.appendChild(state);
+      strip.appendChild(chip);
+    });
+  }
+
+  // ─── Card help text ────────────────────────────────────────────────────────
+  const CARD_HELP = {
+    wind_mean: {
+      title: "Wind (mean)",
+      paras: [
+        "24-hour mean wind speed averaged across a 30×25 km grid of sea cells and then across the three models. It reflects the day's typical regime, not peak conditions — light nights and calmer mornings pull it down.",
+        "A flagged cell (⚠) means models disagree by more than the configured threshold. The cell shows the actual model spread (e.g. 10–17 kt) instead of the blended mean, which would misrepresent both. Click the cell or the ⚠ for the per-model breakdown and an AI note.",
+        "Read alongside Wind (max) and Gust. A low mean with a high gust often means a gusty but intermittent regime rather than a steady breeze."
+      ]
+    },
+    wind_dir: {
+      title: "Wind direction",
+      paras: [
+        "Dominant wind direction — circular mean across the grid and models for each day.",
+        "A flagged cell (⚠) means models disagree by more than 45° while wind is above the threshold. The cell shows per-model bearings (e.g. NE / SW). VAR means model directions cancel out and no single bearing is meaningful.",
+        "The Predominant row at the bottom is the week-wide circular mean per spot — useful for planning an overall sail plan. Individual days can differ substantially."
+      ]
+    },
+    wind_max: {
+      title: "Wind (max)",
+      paras: [
+        "Daily peak hourly mean wind — the highest 1-hour averaged wind speed in the day. This is not a 3-second gust; it is the strongest sustained period of the day.",
+        "Use this to interpret the gust column. A gust-to-wind-max ratio of 1.3–1.5 is normal for open sea. A ratio much above 1.5 suggests a gusty, convective regime rather than steady gradient wind.",
+        "Wind (mean) averages 24 hours. Wind (max) picks the peak. Gust picks the worst 3-second spike from the worst cell across all models.",
+        "On days the models disagree on wind (⚠ in Wind (mean)), the cell shows the range of each model's daily max instead of their average."
+      ]
+    },
+    gust: {
+      title: "Gust (max)",
+      paras: [
+        "Worst-case 3-second peak gust, from the worst moment, in the worst grid cell, from the most aggressive model. A deliberate safety ceiling — it will usually be higher than what you actually experience.",
+        "Compare to Wind (max), not Wind (mean). Gust ÷ Wind (max) ≈ 1.3–1.5 is normal open-sea gustiness. A ratio much higher points to convective or terrain-driven gusts rather than gradient wind.",
+        "Near high, steep islands, sea cells close to the terrain can show elevated gusts from orographic and downslope effects, mostly on the lee side. The grid already uses sea cells only (cell_selection=sea), but lee turbulence still affects nearby cells."
+      ]
+    },
+    rain: {
+      title: "Rain",
+      paras: [
+        "Daily total rainfall in mm — kernel mean across the grid cells and models.",
+        "Small amounts (< 1 mm) are typical sea spray / model drizzle and rarely meaningful. Values above 5–10 mm on a given day are worth noting as they usually indicate a front or convective activity."
+      ]
+    },
+    temp_lo: {
+      title: "Temp (low)",
+      paras: [
+        "Daily minimum 2-metre air temperature — kernel mean.",
+        "Relevant for passage planning (night watches, clothing layers) and as a rough proxy for how cool the air mass is relative to the sea surface."
+      ]
+    },
+    temp_hi: {
+      title: "Temp (high)",
+      paras: [
+        "Daily maximum 2-metre air temperature — kernel mean.",
+        "Relevant for crew comfort and for assessing the sea-surface/air temperature difference. When the air turns sharply colder than the sea (e.g. behind a cold front), convective instability can develop — see the Convection card."
+      ]
+    },
+    wave: {
+      title: "Wave height (Hs)",
+      paras: [
+        "Significant wave height (Hs) — the average of the highest one-third of waves, kernel maximum across the 30×25 km grid. The occasional largest individual wave is roughly 1.5–2× Hs.",
+        "Cells highlighted in amber are steep seas (wave steepness Hs ÷ 1.56T² > 0.04, equivalent to about 1.0 m at 4 s, 1.6 m at 5 s, 2.3 m at 6 s). Steep seas are uncomfortable and potentially dangerous regardless of height alone.",
+        "Single model (Open-Meteo Marine). No multi-model consensus — unlike wind, there is no per-model disagreement flag for sea state.",
+        "Cells marked * are beyond the default wave model's ~9-10 day horizon and come from ECMWF WAM instead — a different model, so a jump at that boundary may be the model change rather than the weather."
+      ]
+    },
+    wave_dir: {
+      title: "Wave direction",
+      paras: [
+        "Direction waves come FROM — circular mean across the kernel. When wave direction and wind direction differ significantly, you have cross-seas (swell from a different source), which can be more uncomfortable than a single sea state at the same height.",
+        "Single model (Open-Meteo Marine)."
+      ]
+    },
+    period: {
+      title: "Wave period",
+      paras: [
+        "Dominant wave period in seconds — the period of the most energetic wave component.",
+        "Short periods (3–5 s) at any significant height produce steep, choppy seas. Aegean wind seas typically run 3–6 s, so check the Wave height (Hs) card for the amber steep-sea indicator which combines height and period.",
+        "Long-period swell (8 s+) is associated with distant storms and produces a rolling, more manageable motion even at larger heights."
+      ]
+    },
+    poseidon_wind: {
+      title: "Poseidon Wind (mean)",
+      paras: [
+        "HCMR Poseidon regional model — a short-range (≈5-6 day) wind forecast specific to Greek seas. Single point per spot (no 3×3 kernel). Independent of the medium-range consensus above.",
+        "Useful as a second opinion close to the trip, especially for local channel effects in Greek waters that global models miss.",
+        "Unofficial, undocumented API — can change without notice. No gust field available."
+      ]
+    },
+    poseidon_wind_dir: {
+      title: "Poseidon Wind direction",
+      paras: [
+        "Wind direction from the HCMR Poseidon regional model. Single point, short horizon (≈5-6 days).",
+        "Compare to the medium-range Wind direction card for consistency. Disagreement between Poseidon and the consensus often reflects local channelling effects."
+      ]
+    },
+    poseidon_wind_max: {
+      title: "Poseidon Wind (max)",
+      paras: [
+        "Daily maximum 3-hourly wind sample from Poseidon — the closest available equivalent to Wind (max). Not a 3-second gust; Poseidon does not provide a gust field.",
+        "Use as an independent check on the medium-range Wind (max). Single point, short horizon."
+      ]
+    },
+    poseidon_rain: {
+      title: "Poseidon Rain",
+      paras: [
+        "Daily rainfall total from HCMR Poseidon. Single point, short horizon (≈5-6 days)."
+      ]
+    },
+    poseidon_wave: {
+      title: "Poseidon Wave height",
+      paras: [
+        "Daily maximum wave height from HCMR's WW3 wave model — short-range, single point. No period field is available from this source.",
+        "Some coastal spots return no data (masked cell in HCMR's wave grid, shown as –). The code tries nearby offsets automatically before reporting a gap."
+      ]
+    },
+    poseidon_wave_dir: {
+      title: "Poseidon Wave direction",
+      paras: [
+        "Wave direction (FROM) from HCMR's WW3 model. Short-range, single point per spot."
+      ]
+    },
+    leg: {
+      title: "Passage planner",
+      paras: [
+        "Hourly ECMWF IFS 0.25° wind along the rhumb line between two spots — fetched live from Open-Meteo. Pick departure date, local time (UTC+3) and boat speed in knots.",
+        "The table shows conditions at each hour: how far along the track you are, wind speed and direction, the angle between the wind and your course (0° = dead headwind, 90° = beam, 180° = downwind), the point of sail, and gusts.",
+        "Wind angle and point of sail assume you are heading directly from A to B at a constant speed. Red rows = wind ≥ 25 kt, amber = 18–25 kt. ECMWF IFS covers approximately the next 10 days."
+      ]
+    },
+    convection: {
+      title: "Convection / squall risk",
+      paras: [
+        "Daily indicators for squalls, thunderstorms and waterspouts — worst values across all spots, not a single central point.",
+        "CAPE (Convective Available Potential Energy): > 500 J/kg = moderate convective potential, > 1000 J/kg = significant. Low skill beyond about 5 days — treat it as a rough signal only inside that window.",
+        "SST − T850 is sea surface temperature minus the day's minimum 850 hPa temperature. Above 13 °C means cool air sits over a warm sea — the standard Mediterranean indicator for convective instability, squalls and waterspouts. SST marked † is carried forward past the marine model horizon; SST changes only slowly over a few days, so the extrapolation is reasonable."
+      ]
+    },
+    charts: {
+      title: "Synoptic charts",
+      paras: [
+        "Official ECMWF pressure charts — MSLP + 850 hPa wind (surface pattern, fronts, lows) and 500 hPa geopotential + 850 hPa temperature (upper-level steering flow). Available from about 9-10 days out.",
+        "Read the pressure contours: tight spacing = strong gradient = stronger wind. A trough extending south into the Aegean drives NE winds; a ridge blocks and calms them. The 500 hPa chart shows whether the upper flow is amplified (strong ridge/trough) or zonal (flat westerlies).",
+        "The AI interpretation below each chart is a starting point. Always read the actual chart yourself before making a departure decision."
+      ]
+    }
+  };
+
+  function showInfoPopup(key) {
+    const help = CARD_HELP[key];
+    if (!help) return;
+
+    const overlay = document.createElement("div");
+    overlay.className = "info-popup-overlay";
+    overlay.addEventListener("click", () => overlay.remove());
+
+    const popup = document.createElement("div");
+    popup.className = "info-popup";
+    popup.addEventListener("click", e => e.stopPropagation());
+
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "ip-close"; closeBtn.textContent = "×";
+    closeBtn.setAttribute("aria-label", "Close");
+    closeBtn.addEventListener("click", () => overlay.remove());
+    popup.appendChild(closeBtn);
+
+    const h3 = document.createElement("h3");
+    h3.textContent = help.title;
+    popup.appendChild(h3);
+
+    help.paras.forEach(text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      popup.appendChild(p);
+    });
+
+    overlay.appendChild(popup);
+    document.body.appendChild(overlay);
+
+    const onKey = e => { if (e.key === "Escape") { overlay.remove(); document.removeEventListener("keydown", onKey); } };
+    document.addEventListener("keydown", onKey);
+  }
+
+  function makeInfoBtn(key) {
+    const btn = document.createElement("button");
+    btn.className = "info-btn";
+    btn.textContent = "i";
+    btn.setAttribute("aria-label", "What does this card show?");
+    btn.addEventListener("click", e => { e.stopPropagation(); showInfoPopup(key); });
+    return btn;
+  }
+
+  function showDisagreementPopup(param, spot, dateIdx, date) {
+    const flag = (param.flags[spot][dateIdx] || "").split("+").filter(Boolean);
+    const windSpan = param.windSpan && param.windSpan[spot] && param.windSpan[spot][dateIdx];
+    const gustSpan = param.gustSpan && param.gustSpan[spot] && param.gustSpan[spot][dateIdx];
+    const dirSpread = param.dirSpread && param.dirSpread[spot] && param.dirSpread[spot][dateIdx];
+    const perModel = param.perModel && param.perModel[spot] && param.perModel[spot][dateIdx];
+    const noteKey = spot + "|||" + date;
+    const note = param.disagreeNotes && param.disagreeNotes[noteKey];
+    const spotLabel = LABELS[spot] || spot;
+
+    const overlay = document.createElement("div");
+    overlay.className = "disagree-overlay";
+    overlay.addEventListener("click", () => overlay.remove());
+
+    const popup = document.createElement("div");
+    popup.className = "disagree-popup";
+    popup.addEventListener("click", e => e.stopPropagation());
+
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "dp-close";
+    closeBtn.textContent = "×";
+    closeBtn.setAttribute("aria-label", "Close");
+    closeBtn.addEventListener("click", () => overlay.remove());
+    popup.appendChild(closeBtn);
+
+    const h3 = document.createElement("h3");
+    h3.textContent = `${spotLabel} · ${dateLabel(date, true)}`;
+    popup.appendChild(h3);
+
+    const badge = document.createElement("div");
+    badge.className = "dp-badge";
+    const flagLabels = {"wind": "wind speed", "dir": "direction"};
+    badge.textContent = "⚠ Model disagreement: " + flag.map(f => flagLabels[f] || f).join(" + ");
+    popup.appendChild(badge);
+
+    if (perModel) {
+      const tbl = document.createElement("table");
+      const thead = document.createElement("thead");
+      const hrow = document.createElement("tr");
+      ["Model", "Wind (kt)", "Dir", "Gust (kt)"].forEach(h => {
+        const th = document.createElement("th"); th.textContent = h; hrow.appendChild(th);
+      });
+      thead.appendChild(hrow); tbl.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      Object.entries(perModel).forEach(([model, vals]) => {
+        const row = document.createElement("tr");
+        [model, vals.wind ?? "–", vals.dir ?? "–", vals.gust ?? "–"].forEach(v => {
+          const td = document.createElement("td"); td.textContent = v; row.appendChild(td);
+        });
+        tbody.appendChild(row);
+      });
+      tbl.appendChild(tbody);
+      popup.appendChild(tbl);
+    }
+
+    const spreadLines = [];
+    if (windSpan) {
+      const spread = Math.round(windSpan[1] - windSpan[0]);
+      spreadLines.push(`Wind spread: ${Math.round(windSpan[0])}–${Math.round(windSpan[1])} kt (${spread} kt spread, threshold ${DATA.spreadWindKt} kt)`);
+    }
+    if (flag.includes("dir") && dirSpread != null) {
+      spreadLines.push(`Direction spread: ${dirSpread}° between models (threshold ${DATA.spreadDirDeg}°)`);
+    }
+    if (gustSpan) {
+      const gs = Math.round(gustSpan[1] - gustSpan[0]);
+      spreadLines.push(`Gust spread: ${Math.round(gustSpan[0])}–${Math.round(gustSpan[1])} kt (${gs} kt)`);
+    }
+    if (spreadLines.length) {
+      const sp = document.createElement("div");
+      sp.className = "dp-spread";
+      sp.innerHTML = spreadLines.map(l => `<div>${l}</div>`).join("");
+      popup.appendChild(sp);
+    }
+
+    if (note) {
+      const noteDiv = document.createElement("div");
+      noteDiv.className = "dp-note";
+      const lbl = document.createElement("div");
+      lbl.className = "dp-note-label";
+      lbl.textContent = "What this means";
+      const txt = document.createElement("div");
+      txt.textContent = note;
+      noteDiv.appendChild(lbl);
+      noteDiv.appendChild(txt);
+      popup.appendChild(noteDiv);
+    }
+
+    overlay.appendChild(popup);
+    document.body.appendChild(overlay);
+
+    const onKey = e => { if (e.key === "Escape") { overlay.remove(); document.removeEventListener("keydown", onKey); } };
+    document.addEventListener("keydown", onKey);
+  }
+
+  // "*" on cells whose value comes from a fill-in source (EC46 behind the
+  // medium-range consensus, ECMWF WAM behind the default wave model).
+  function appendFillMark(td, param, p, i) {
+    const note = param.cellNotes && param.cellNotes[p] && param.cellNotes[p][i];
+    if (!note || param.series[p][i] === null) return;
+    const mark = document.createElement("span");
+    mark.textContent = "*";
+    mark.className = "fill-mark";
+    mark.title = note;
+    td.appendChild(mark);
+  }
+
+  function buildTable(param) {
+    const table = document.createElement("table");
+    table.className = "data-table";
+    const thead = document.createElement("thead");
+    const hr = document.createElement("tr");
+    const hDate = document.createElement("th");
+    hDate.textContent = "Date";
+    hr.appendChild(hDate);
+    PLACES.forEach(p => {
+      const th = document.createElement("th");
+      th.textContent = LABELS[p];
+      th.title = p;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    DATA.dates.forEach((date, i) => {
+      const tr = document.createElement("tr");
+      const tdDate = document.createElement("td");
+      tdDate.textContent = dateLabel(date, i === 0);
+      tr.appendChild(tdDate);
+      PLACES.forEach(p => {
+        const td = document.createElement("td");
+        const flag = param.flags && param.flags[p] && param.flags[p][i];
+        const windSpan = param.windSpan && param.windSpan[p] && param.windSpan[p][i];
+        // valueSpan: the card's own per-model span on wind-flagged days
+        // (Wind (max)), shown like wind_mean's span but without the popup.
+        const valueSpan = param.valueSpan && param.valueSpan[p] && param.valueSpan[p][i];
+        if (flag && flag.includes("wind") && windSpan) {
+          td.textContent = `${fmt(windSpan[0], 0)}–${fmt(windSpan[1], 0)}`;
+        } else if (valueSpan) {
+          td.textContent = `${fmt(valueSpan[0], param.decimals)}–${fmt(valueSpan[1], param.decimals)}`;
+          td.title = "Models disagree on wind this day — range of each model's daily max";
+          td.style.fontWeight = "600";
+        } else {
+          td.textContent = fmt(param.series[p][i], param.decimals);
+        }
+        appendFillMark(td, param, p, i);
+        if (flag) {
+          const warn = document.createElement("span");
+          warn.textContent = " ⚠";
+          warn.className = "warn-flag";
+          warn.setAttribute("aria-label", "Show model disagreement details");
+          warn.addEventListener("click", e => {
+            e.stopPropagation();
+            showDisagreementPopup(param, p, i, date);
+          });
+          td.appendChild(warn);
+          td.style.fontWeight = "600";
+          td.style.cursor = "pointer";
+          td.addEventListener("click", () => showDisagreementPopup(param, p, i, date));
+        }
+        // Steep sea warning (steepness Hs/1.56T² > 0.04)
+        if (param.shortPeriodWarn && param.shortPeriodWarn[p] && param.shortPeriodWarn[p][i]) {
+          td.title = "Steep sea (Hs/1.56T² > 0.04) — uncomfortable regardless of height alone";
+          td.style.background = "rgba(230,126,34,0.12)";
+          td.style.fontWeight = "600";
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    // One cell per PLACE (column) -- that place's own min-max across the
+    // week. (The grid's rows already show the day-to-day spread across
+    // places; this row instead shows each place's own week-to-week spread.)
+    const rangeRow = document.createElement("tr");
+    const rangeLabel = document.createElement("td");
+    rangeLabel.textContent = "Range";
+    rangeRow.appendChild(rangeLabel);
+    PLACES.forEach(p => {
+      const pair = param.placeRange[p];
+      const td = document.createElement("td");
+      td.textContent = pair ? `${fmt(pair[0], param.decimals)}–${fmt(pair[1], param.decimals)}` : "–";
+      rangeRow.appendChild(td);
+    });
+    tbody.appendChild(rangeRow);
+    table.appendChild(tbody);
+
+    const scroll = document.createElement("div");
+    scroll.className = "table-scroll";
+    scroll.appendChild(table);
+    return scroll;
+  }
+
+  function buildChart(param, tooltipEl) {
+    const W = 720, H = 260, padL = 34, padR = 14, padT = 14, padB = 26;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const n = DATA.dates.length;
+    const xStep = n > 1 ? plotW / (n - 1) : 0;
+    const x = i => padL + i * xStep;
+
+    let allVals = [];
+    PLACES.forEach(p => param.series[p].forEach(v => { if (v !== null && v !== undefined) allVals.push(v); }));
+    const { niceMin, niceMax, ticks } = niceScale(Math.min(...allVals), Math.max(...allVals));
+    const y = v => padT + plotH - ((v - niceMin) / (niceMax - niceMin)) * plotH;
+
+    const svg = el("svg", { class: "chart", viewBox: `0 0 ${W} ${H}`, role: "img" });
+
+    ticks.forEach(t => {
+      const yy = y(t);
+      svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: yy.toFixed(1), y2: yy.toFixed(1), class: "gridline" }));
+      const label = el("text", { x: padL - 6, y: (yy + 3.5).toFixed(1), class: "axis-label", "text-anchor": "end" });
+      label.textContent = String(t);
+      svg.appendChild(label);
+    });
+
+    DATA.dates.forEach((d, i) => {
+      const label = el("text", {
+        x: x(i).toFixed(1), y: H - 6, class: "axis-label",
+        "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle",
+      });
+      label.textContent = dateLabel(d, i === 0);
+      svg.appendChild(label);
+    });
+
+    const dots = {};
+    PLACES.forEach(place => {
+      const vals = param.series[place];
+      let d = "";
+      vals.forEach((v, i) => {
+        if (v === null || v === undefined) return;
+        d += (d ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1) + " ";
+      });
+      const path = el("path", { d: d.trim(), class: "series-line", stroke: PLACE_VAR[place] });
+      svg.appendChild(path);
+
+      const rowDots = [];
+      vals.forEach((v, i) => {
+        if (v === null || v === undefined) return;
+        const isLast = i === n - 1;
+        const c = el("circle", {
+          cx: x(i).toFixed(1), cy: y(v).toFixed(1), r: isLast ? 4.5 : 3, class: "end-dot",
+          fill: PLACE_VAR[place], opacity: isLast ? "1" : "0",
+        });
+        svg.appendChild(c);
+        rowDots[i] = c;
+      });
+      dots[place] = rowDots;
+    });
+
+    const crosshair = el("line", { x1: 0, x2: 0, y1: padT, y2: H - padB, class: "crosshair" });
+    svg.appendChild(crosshair);
+
+    const hoverRect = el("rect", { x: padL, y: padT, width: plotW, height: plotH, class: "hover-rect" });
+    svg.appendChild(hoverRect);
+
+    function showAt(idx) {
+      const cx = x(idx);
+      crosshair.setAttribute("x1", cx.toFixed(1));
+      crosshair.setAttribute("x2", cx.toFixed(1));
+      crosshair.style.opacity = "1";
+      PLACES.forEach(place => {
+        (dots[place] || []).forEach((c, i) => { if (c) c.setAttribute("opacity", i === idx ? "1" : "0"); });
+      });
+
+      tooltipEl.innerHTML = "";
+      const dateRow = document.createElement("div");
+      dateRow.className = "t-date";
+      dateRow.textContent = dateLabel(DATA.dates[idx], true);
+      tooltipEl.appendChild(dateRow);
+
+      const ranked = PLACES
+        .map(p => ({ place: p, val: param.series[p][idx] }))
+        .filter(r => r.val !== null && r.val !== undefined)
+        .sort((a, b) => b.val - a.val);
+      ranked.forEach(r => {
+        const row = document.createElement("div");
+        row.className = "t-row";
+        const key = document.createElement("span");
+        key.className = "t-key";
+        const sw = document.createElement("span");
+        sw.className = "t-swatch";
+        sw.style.background = PLACE_VAR[r.place];
+        key.appendChild(sw);
+        const name = document.createElement("span");
+        name.textContent = LABELS[r.place];
+        key.appendChild(name);
+        row.appendChild(key);
+        const val = document.createElement("span");
+        val.className = "t-val";
+        val.textContent = fmt(r.val, param.decimals) + " " + param.unit;
+        row.appendChild(val);
+        tooltipEl.appendChild(row);
+      });
+
+      const wrap = svg.closest(".chart-wrap");
+      const rect = svg.getBoundingClientRect();
+      const wrapRect = wrap.getBoundingClientRect();
+      const px = rect.left - wrapRect.left + (cx / W) * rect.width;
+      tooltipEl.style.opacity = "1";
+      tooltipEl.style.left = Math.min(Math.max(px - 80, 0), wrapRect.width - 180) + "px";
+      tooltipEl.style.top = "4px";
+    }
+    function hide() {
+      crosshair.style.opacity = "0";
+      PLACES.forEach(place => (dots[place] || []).forEach((c, i) => { if (c) c.setAttribute("opacity", i === n - 1 ? "1" : "0"); }));
+      tooltipEl.style.opacity = "0";
+    }
+    function onMove(evt) {
+      const rect = svg.getBoundingClientRect();
+      const relX = ((evt.clientX - rect.left) / rect.width) * W;
+      let idx = Math.round((relX - padL) / (xStep || 1));
+      idx = Math.max(0, Math.min(n - 1, idx));
+      showAt(idx);
+    }
+    hoverRect.addEventListener("pointermove", onMove);
+    hoverRect.addEventListener("pointerleave", hide);
+    hoverRect.addEventListener("pointerdown", onMove);
+
+    return svg;
+  }
+
+  function buildLegend(param) {
+    const legend = document.createElement("div");
+    legend.className = "legend";
+    PLACES.forEach(place => {
+      const vals = param.series[place];
+      const last = vals[vals.length - 1];
+      const item = document.createElement("span");
+      item.className = "legend-item";
+      item.title = place;
+      const key = document.createElement("span");
+      key.className = "legend-key";
+      key.style.background = PLACE_VAR[place];
+      item.appendChild(key);
+      const name = document.createElement("span");
+      name.textContent = LABELS[place];
+      item.appendChild(name);
+      const val = document.createElement("span");
+      val.className = "val";
+      val.textContent = fmt(last, param.decimals) + " " + param.unit;
+      item.appendChild(val);
+      legend.appendChild(item);
+    });
+    return legend;
+  }
+
+  function tableIcon() {
+    return `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="11" rx="1.2"/><line x1="1.5" y1="6.3" x2="14.5" y2="6.3"/><line x1="1.5" y1="10" x2="14.5" y2="10"/><line x1="6.2" y1="2.5" x2="6.2" y2="13.5"/></svg>`;
+  }
+  function chartIcon() {
+    return `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5L6 7l3 2.5L14 3.5"/><circle cx="14" cy="3.5" r="1.1" fill="currentColor" stroke="none"/></svg>`;
+  }
+
+  function buildCard(key, param) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const head = document.createElement("div");
+    head.className = "card-head";
+    const titleWrap = document.createElement("div");
+    const titleRow = document.createElement("div");
+    titleRow.className = "card-title-row";
+    const title = document.createElement("h2");
+    title.className = "card-title";
+    title.textContent = param.label;
+    titleRow.appendChild(title);
+    titleRow.appendChild(makeInfoBtn(key));
+    titleWrap.appendChild(titleRow);
+    const unit = document.createElement("div");
+    unit.className = "card-unit";
+    unit.textContent = param.unit + " · " + param.sourceLabel + ", " + shortDateRangeLabel(DATA.dates[0], DATA.dates[DATA.dates.length - 1]);
+    titleWrap.appendChild(unit);
+    head.appendChild(titleWrap);
+
+    const toggle = document.createElement("div");
+    toggle.className = "view-toggle";
+    const btnTable = document.createElement("button");
+    btnTable.setAttribute("aria-pressed", "true");
+    btnTable.setAttribute("aria-label", "Table view");
+    btnTable.innerHTML = tableIcon();
+    const btnChart = document.createElement("button");
+    btnChart.setAttribute("aria-pressed", "false");
+    btnChart.setAttribute("aria-label", "Chart view");
+    btnChart.innerHTML = chartIcon();
+    toggle.appendChild(btnTable);
+    toggle.appendChild(btnChart);
+    head.appendChild(toggle);
+    card.appendChild(head);
+
+    const tableView = buildTable(param);
+    card.appendChild(tableView);
+
+    const chartView = document.createElement("div");
+    chartView.className = "chart-wrap";
+    chartView.hidden = true;
+    const tooltip = document.createElement("div");
+    tooltip.className = "tooltip";
+    const svg = buildChart(param, tooltip);
+    chartView.appendChild(svg);
+    chartView.appendChild(tooltip);
+    chartView.appendChild(buildLegend(param));
+    card.appendChild(chartView);
+
+    btnTable.addEventListener("click", () => {
+      btnTable.setAttribute("aria-pressed", "true");
+      btnChart.setAttribute("aria-pressed", "false");
+      tableView.hidden = false;
+      chartView.hidden = true;
+    });
+    btnChart.addEventListener("click", () => {
+      btnTable.setAttribute("aria-pressed", "false");
+      btnChart.setAttribute("aria-pressed", "true");
+      tableView.hidden = true;
+      chartView.hidden = false;
+    });
+
+    const caption = document.createElement("p");
+    caption.className = "range-caption";
+    const ext = param.tripExtremes;
+    const [lowWord, highWord] = extremeWords(key);
+    if (ext) {
+      caption.innerHTML = `Over the week: <b>${ext.lowPlace}</b> ${lowWord} at <b>${fmt(ext.lowValue, param.decimals)} ${param.unit}</b> &nbsp;&ndash;&nbsp; <b>${ext.highPlace}</b> ${highWord} at <b>${fmt(ext.highValue, param.decimals)} ${param.unit}</b>.`;
+      card.appendChild(caption);
+    }
+
+    // Per-card AI summary
+    const cs = (DATA.cardSummaries || {})[key];
+    if (cs) {
+      const sum = document.createElement("p");
+      sum.className = "card-ai-summary";
+      sum.textContent = cs;
+      card.appendChild(sum);
+    }
+
+    return card;
+  }
+
+  function buildDirectionCard(param) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    // Derive help key from label / source
+    const dirHelpKey = param.sourceLabel && param.sourceLabel.includes("Poseidon")
+      ? (param.label.includes("Wave") ? "poseidon_wave_dir" : "poseidon_wind_dir")
+      : (param.label.includes("Wave") ? "wave_dir" : "wind_dir");
+
+    const head = document.createElement("div");
+    head.className = "card-head";
+    const titleWrap = document.createElement("div");
+    const titleRow = document.createElement("div");
+    titleRow.className = "card-title-row";
+    const title = document.createElement("h2");
+    title.className = "card-title";
+    title.textContent = param.label;
+    titleRow.appendChild(title);
+    titleRow.appendChild(makeInfoBtn(dirHelpKey));
+    titleWrap.appendChild(titleRow);
+    const unit = document.createElement("div");
+    unit.className = "card-unit";
+    unit.textContent = param.sourceLabel + ", " + shortDateRangeLabel(DATA.dates[0], DATA.dates[DATA.dates.length - 1]);
+    titleWrap.appendChild(unit);
+    head.appendChild(titleWrap);
+    card.appendChild(head);
+
+    const table = document.createElement("table");
+    table.className = "data-table";
+    const thead = document.createElement("thead");
+    const hr = document.createElement("tr");
+    const hDate = document.createElement("th");
+    hDate.textContent = "Date";
+    hr.appendChild(hDate);
+    PLACES.forEach(p => {
+      const th = document.createElement("th");
+      th.textContent = LABELS[p];
+      th.title = p;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    DATA.dates.forEach((date, i) => {
+      const tr = document.createElement("tr");
+      const tdDate = document.createElement("td");
+      tdDate.textContent = dateLabel(date, i === 0);
+      tr.appendChild(tdDate);
+      PLACES.forEach(p => {
+        const td = document.createElement("td");
+        const flag = param.flags && param.flags[p] && param.flags[p][i];
+        const dirPM = param.dirPerModel && param.dirPerModel[p] && param.dirPerModel[p][i];
+        const cellVal = param.series[p][i];
+        // On a direction-flagged day show per-model directions instead of the
+        // circular mean. If the mean was undefined (VAR), show that as-is.
+        td.textContent = (flag && flag.includes("dir") && dirPM && cellVal !== "VAR")
+          ? dirPM : (cellVal || "–");
+        appendFillMark(td, param, p, i);
+        if (flag && flag.includes("dir")) {
+          const warn = document.createElement("span");
+          warn.textContent = " ⚠";
+          warn.className = "warn-flag";
+          warn.setAttribute("aria-label", "Show direction disagreement details");
+          warn.addEventListener("click", e => {
+            e.stopPropagation();
+            showDisagreementPopup(param, p, i, date);
+          });
+          td.appendChild(warn);
+          td.style.fontWeight = "600";
+          td.style.cursor = "pointer";
+          td.addEventListener("click", () => showDisagreementPopup(param, p, i, date));
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    // Compass bearings don't min-max the way a magnitude does -- the
+    // week-to-week summary is each place's own circular-mean predominant
+    // direction, precomputed in Python and shipped as plain text.
+    const predRow = document.createElement("tr");
+    const predLabel = document.createElement("td");
+    predLabel.textContent = "Predominant";
+    predRow.appendChild(predLabel);
+    PLACES.forEach(p => {
+      const td = document.createElement("td");
+      td.textContent = param.predominant[p] || "–";
+      predRow.appendChild(td);
+    });
+    tbody.appendChild(predRow);
+    table.appendChild(tbody);
+
+    const scroll = document.createElement("div");
+    scroll.className = "table-scroll";
+    scroll.appendChild(table);
+    card.appendChild(scroll);
+    return card;
+  }
+
+  function buildPlaceholder(param) {
+    const card = document.createElement("div");
+    card.className = "card";
+    const head = document.createElement("div");
+    head.className = "card-head";
+    const titleWrap = document.createElement("div");
+    const title = document.createElement("h2");
+    title.className = "card-title";
+    title.textContent = param.label;
+    titleWrap.appendChild(title);
+    const unit = document.createElement("div");
+    unit.className = "card-unit";
+    unit.textContent = param.unit;
+    titleWrap.appendChild(unit);
+    head.appendChild(titleWrap);
+    card.appendChild(head);
+
+    const body = document.createElement("div");
+    body.className = "placeholder-body";
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    body.appendChild(dot);
+    const text = document.createElement("span");
+    text.textContent = param.opensNote;
+    body.appendChild(text);
+    card.appendChild(body);
+    return card;
+  }
+
+  // ─── Passage planner ───────────────────────────────────────────────────────
+
+  function haversineNm(lat1, lon1, lat2, lon2) {
+    const R = 3440.065;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+
+  function rhumbBearing(lat1, lon1, lat2, lon2) {
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const dPhi = Math.log(Math.tan((lat2*Math.PI/180)/2 + Math.PI/4) /
+                          Math.tan((lat1*Math.PI/180)/2 + Math.PI/4));
+    const q = Math.abs(dPhi) > 1e-10 ? dLon/dPhi : Math.cos(lat1*Math.PI/180);
+    return (Math.atan2(dLon, dPhi) * 180/Math.PI + 360) % 360;
+  }
+
+  function interpolatePt(lat1, lon1, lat2, lon2, frac) {
+    return [lat1 + (lat2-lat1)*frac, lon1 + (lon2-lon1)*frac];
+  }
+
+  function windAngleDeg(windFrom, heading) {
+    const diff = ((windFrom - heading) + 360) % 360;
+    return Math.round(Math.min(diff, 360-diff));
+  }
+
+  function windSide(windFrom, heading) {
+    return ((windFrom - heading + 360) % 360) < 180 ? "P" : "S";
+  }
+
+  function pointOfSail(angle) {
+    if (angle < 40)  return { label: "Close-hauled", cls: "leg-sail-beat" };
+    if (angle < 70)  return { label: "Close reach",  cls: "leg-sail-beat" };
+    if (angle < 110) return { label: "Beam reach",   cls: "leg-sail-reach" };
+    if (angle < 150) return { label: "Broad reach",  cls: "leg-sail-reach" };
+    return               { label: "Run",             cls: "leg-sail-run" };
+  }
+
+  function rowClass(speed) {
+    if (speed >= 25) return "leg-bad";
+    if (speed >= 18) return "leg-warn";
+    return "";
+  }
+
+  async function fetchLegWind(waypoints, timezone) {
+    const lats = waypoints.map(w => w[0].toFixed(4)).join(",");
+    const lons = waypoints.map(w => w[1].toFixed(4)).join(",");
+    const url = new URL("https://api.open-meteo.com/v1/forecast");
+    url.searchParams.set("latitude", lats);
+    url.searchParams.set("longitude", lons);
+    url.searchParams.set("hourly", "windspeed_10m,winddirection_10m,windgusts_10m");
+    url.searchParams.set("models", "ecmwf_ifs025");
+    url.searchParams.set("wind_speed_unit", "kn");
+    url.searchParams.set("forecast_days", "16");
+    url.searchParams.set("timezone", timezone);
+    url.searchParams.set("cell_selection", "sea");
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`Open-Meteo ${r.status}`);
+    const d = await r.json();
+    // Normalise: single location returns object, multi returns array
+    return Array.isArray(d) ? d : [d];
+  }
+
+  function buildLegCard() {
+    const places = DATA.places;
+    const labels = DATA.labels;
+    const spotCoords = {}; // populated below from DATA -- need coords
+    // Coords are embedded via a helper; we borrow from the map's spot list
+    // which JS already has. We'll re-fetch from Open-Meteo using spot names.
+    // Coord lookup: stored in DATA.spotCoords (added to payload).
+    const coords = DATA.spotCoords || {};
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const head = document.createElement("div");
+    head.className = "card-head";
+    const titleWrap = document.createElement("div");
+    const titleRowLeg = document.createElement("div");
+    titleRowLeg.className = "card-title-row";
+    const h2 = document.createElement("h2");
+    h2.className = "card-title";
+    h2.textContent = "Passage planner";
+    titleRowLeg.appendChild(h2);
+    titleRowLeg.appendChild(makeInfoBtn("leg"));
+    titleWrap.appendChild(titleRowLeg);
+    const sub = document.createElement("div");
+    sub.className = "card-unit";
+    sub.textContent = "ECMWF IFS hourly · fetched live";
+    titleWrap.appendChild(sub);
+    head.appendChild(titleWrap);
+    card.appendChild(head);
+
+    // Controls
+    const ctrl = document.createElement("div");
+    ctrl.className = "leg-controls";
+
+    function makeSelect(labelText, id, opts) {
+      const lbl = document.createElement("label");
+      lbl.setAttribute("for", id);
+      lbl.textContent = labelText;
+      const sel = document.createElement("select");
+      sel.id = id;
+      opts.forEach(([val, text]) => {
+        const o = document.createElement("option"); o.value = val; o.textContent = text; sel.appendChild(o);
+      });
+      lbl.appendChild(sel);
+      ctrl.appendChild(lbl);
+      return sel;
+    }
+
+    function makeInput(labelText, id, type, val, min, max, step) {
+      const lbl = document.createElement("label");
+      lbl.setAttribute("for", id);
+      lbl.textContent = labelText;
+      const inp = document.createElement("input");
+      inp.type = type; inp.id = id; inp.value = val;
+      if (min !== undefined) inp.min = min;
+      if (max !== undefined) inp.max = max;
+      if (step !== undefined) inp.step = step;
+      inp.style.width = "72px";
+      lbl.appendChild(inp);
+      ctrl.appendChild(lbl);
+      return inp;
+    }
+
+    const spotOpts = places.map(p => [p, labels[p]?.short || p]);
+    const fromSel = makeSelect("From", "leg-from", spotOpts);
+    const toSel   = makeSelect("To",   "leg-to",   spotOpts);
+    if (places.length > 1) toSel.value = places[1];
+
+    const dateOpts = DATA.dates.map(d => [d, dateLabel(d, true)]);  // "17 Apr" for every option, not "17 04/17"
+    const dateSel  = makeSelect("Date", "leg-date", dateOpts);
+
+    const hourInp  = makeInput("Depart (UTC+3)", "leg-hour", "number", 8, 0, 23, 1);
+    const speedInp = makeInput("Speed (kt)", "leg-speed", "number", 5, 1, 20, 0.5);
+
+    const btn = document.createElement("button");
+    btn.className = "leg-plan-btn";
+    btn.textContent = "Plan passage";
+    ctrl.appendChild(btn);
+    card.appendChild(ctrl);
+
+    // Results area
+    const results = document.createElement("div");
+    card.appendChild(results);
+
+    btn.addEventListener("click", async () => {
+      const fromSpot = fromSel.value;
+      const toSpot   = toSel.value;
+      if (fromSpot === toSpot) { results.innerHTML = '<p class="leg-error">Select two different spots.</p>'; return; }
+      const c1 = coords[fromSpot], c2 = coords[toSpot];
+      if (!c1 || !c2) { results.innerHTML = '<p class="leg-error">Coordinates unavailable.</p>'; return; }
+
+      btn.disabled = true;
+      btn.textContent = "Fetching…";
+      results.innerHTML = "";
+
+      try {
+        const [lat1, lon1] = c1, [lat2, lon2] = c2;
+        const distNm  = haversineNm(lat1, lon1, lat2, lon2);
+        const bearing = rhumbBearing(lat1, lon1, lat2, lon2);
+        const speed   = parseFloat(speedInp.value) || 5;
+        const etaH    = distNm / speed;
+        const depHour = parseInt(hourInp.value) || 8;
+        const depDate = dateSel.value;
+
+        // Waypoints: from + 5 intermediate + to
+        const N = 7;
+        const waypoints = Array.from({length: N}, (_, i) => interpolatePt(lat1, lon1, lat2, lon2, i/(N-1)));
+
+        const wpData = await fetchLegWind(waypoints, DATA.timezone || "Europe/Athens");
+
+        // Build per-hour table
+        const summaryDiv = document.createElement("div");
+        summaryDiv.className = "leg-summary";
+        summaryDiv.textContent =
+          `${labels[fromSpot]?.short || fromSpot} → ${labels[toSpot]?.short || toSpot} · ` +
+          `${Math.round(distNm)} nm · bearing ${Math.round(bearing)}° · ETA ~${etaH.toFixed(1)} h`;
+        results.appendChild(summaryDiv);
+
+        const scroll = document.createElement("div");
+        scroll.className = "table-scroll";
+        const tbl = document.createElement("table");
+        tbl.className = "leg-table";
+
+        const thead = document.createElement("thead");
+        const hr = document.createElement("tr");
+        ["Time", "Pos (nm)", "Wind (kt)", "Dir", "vs hdg", "Point of sail", "Gust (kt)"].forEach(h => {
+          const th = document.createElement("th"); th.textContent = h; hr.appendChild(th);
+        });
+        thead.appendChild(hr); tbl.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+        const totalHours = Math.ceil(etaH) + 1;
+
+        // Build time index for the departure date
+        const depDateStr = depDate + "T" + String(depHour).padStart(2,"0") + ":00";
+
+        for (let h = 0; h <= Math.ceil(etaH); h++) {
+          const distCovered = Math.min(speed * h, distNm);
+          const frac = distNm > 0 ? distCovered / distNm : 0;
+          const wpIdx = Math.round(frac * (N-1));
+          const hData = wpData[wpIdx]?.hourly;
+          if (!hData) continue;
+
+          // Find the right hour in the time series
+          const localH = (depHour + h) % 24;
+          const daysAhead = Math.floor((depHour + h) / 24);
+          // Pure calendar arithmetic in UTC: Open-Meteo's times are already
+          // trip-local strings, so the browser's own timezone must not enter.
+          // (new Date("...T00:00:00") is browser-local midnight, and
+          // toISOString() of that lands on the PREVIOUS date anywhere east of
+          // UTC -- every lookup missed and the table came out empty.)
+          const targetDate = new Date(depDate + "T00:00:00Z");
+          targetDate.setUTCDate(targetDate.getUTCDate() + daysAhead);
+          const targetStr = targetDate.toISOString().slice(0,10) + "T" + String(localH).padStart(2,"0") + ":00";
+
+          const tIdx = hData.time.indexOf(targetStr);
+          if (tIdx === -1) continue;
+
+          const wspd = hData.windspeed_10m[tIdx];
+          const wdir = hData.winddirection_10m[tIdx];
+          const gust = hData.windgusts_10m[tIdx];
+
+          const angle  = windAngleDeg(wdir, bearing);
+          const side   = windSide(wdir, bearing);
+          const pos    = pointOfSail(angle);
+          const timeStr = String(localH).padStart(2,"0") + ":00";
+          const distStr = Math.round(distCovered) + " nm";
+
+          const row = document.createElement("tr");
+          if (wspd !== null) row.className = rowClass(wspd);
+
+          const cells = [
+            {text: timeStr},
+            {text: distStr},
+            {text: wspd !== null ? Math.round(wspd) : "–", cls: "mono"},
+            {text: wdir !== null ? deg_to_compass_js(wdir) : "–"},
+            {text: angle + "° " + side, cls: "mono"},
+            {text: pos.label, cls: pos.cls},
+            {text: gust !== null ? Math.round(gust) : "–", cls: "mono"},
+          ];
+          cells.forEach(({text, cls}) => {
+            const td = document.createElement("td");
+            td.textContent = text;
+            if (cls) td.className = cls;
+            row.appendChild(td);
+          });
+          tbody.appendChild(row);
+        }
+        if (!tbody.rows.length) {
+          // Nothing matched: the date is past the live model's horizon (the
+          // usual case far out), so say so instead of an empty table.
+          const times = wpData[0]?.hourly?.time || [];
+          const last = times.length ? times[times.length - 1].slice(0, 10) : null;
+          const p = document.createElement("p");
+          p.className = "leg-error";
+          p.textContent = `No hourly forecast for ${dateLabel(depDate, true)} yet — the live model reaches ` +
+            (last ? `only to ${dateLabel(last, true)}. ` : `about 15 days ahead. `) +
+            `Try again closer to departure.`;
+          results.appendChild(p);
+          return;
+        }
+        tbl.appendChild(tbody);
+        scroll.appendChild(tbl);
+        results.appendChild(scroll);
+
+        const note = document.createElement("p");
+        note.className = "leg-summary";
+        note.style.marginTop = "8px";
+        note.textContent = "Wind at each waypoint along the rhumb line · ECMWF IFS hourly · Red >25 kt, amber 18–25 kt";
+        results.appendChild(note);
+
+      } catch (e) {
+        results.innerHTML = `<p class="leg-error">Fetch failed: ${e.message}</p>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Plan passage";
+      }
+    });
+
+    return card;
+  }
+
+  // Compass helper for client-side use (mirrors Python's deg_to_compass)
+  function deg_to_compass_js(d) {
+    if (d === null || d === undefined) return "–";
+    return ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(((d%360)+360)%360 / 22.5) % 16];
+  }
+
+  function buildConvectionCard() {
+    const conv = DATA.convection;
+    const dates = DATA.dates.filter(d => conv[d]);
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const head = document.createElement("div");
+    head.className = "card-head";
+    const titleWrap = document.createElement("div");
+    const titleRowConv = document.createElement("div");
+    titleRowConv.className = "card-title-row";
+    const title = document.createElement("h2");
+    title.className = "card-title";
+    title.textContent = "Convection / squall risk";
+    titleRowConv.appendChild(title);
+    titleRowConv.appendChild(makeInfoBtn("convection"));
+    titleWrap.appendChild(titleRowConv);
+    const unit = document.createElement("div");
+    unit.className = "card-unit";
+    unit.textContent = "GFS + Open-Meteo Marine · worst across spots";
+    titleWrap.appendChild(unit);
+    head.appendChild(titleWrap);
+    card.appendChild(head);
+
+    const tbl = document.createElement("table");
+    tbl.className = "conv-table";
+    const thead = document.createElement("thead");
+    const hr = document.createElement("tr");
+    ["Date", "CAPE (J/kg)", "T850 (°C)", "SST (°C)", "SST−T850", ""].forEach(h => {
+      const th = document.createElement("th"); th.textContent = h; hr.appendChild(th);
+    });
+    thead.appendChild(hr); tbl.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    dates.forEach(d => {
+      const c = conv[d];
+      const row = document.createElement("tr");
+      const capeFlag = c.cape !== null && c.cape > 500;
+      const deltaFlag = c.delta !== null && c.delta > 13;
+      const flagEl = (label) => {
+        const s = document.createElement("span");
+        s.className = "conv-flag"; s.textContent = label; return s;
+      };
+
+      const sstStr = c.sst !== null ? String(c.sst) + (c.sstCarriedForward ? " †" : "") : "–";
+      const cells = [
+        dateLabel(d, d === DATA.dates[0]),
+        c.cape !== null ? String(c.cape) : "–",
+        c.t850 !== null ? String(c.t850) : "–",
+        sstStr,
+        c.delta !== null ? String(c.delta) : "–",
+      ];
+      cells.forEach((val, i) => {
+        const td = document.createElement("td"); td.textContent = val; row.appendChild(td);
+      });
+      const flagTd = document.createElement("td");
+      if (capeFlag) flagTd.appendChild(flagEl("CAPE"));
+      if (deltaFlag) flagTd.appendChild(flagEl("SST−T850"));
+      row.appendChild(flagTd);
+      tbody.appendChild(row);
+    });
+    tbl.appendChild(tbody);
+
+    const scroll = document.createElement("div");
+    scroll.className = "table-scroll";
+    scroll.appendChild(tbl);
+    card.appendChild(scroll);
+
+    const note = document.createElement("p");
+    note.className = "conv-note";
+    note.textContent = "CAPE > 500 J/kg = moderate convective potential (squalls, thunderstorms); " +
+      "GFS CAPE has low skill beyond ~5 days — treat it as a rough signal only inside that window. " +
+      "SST − T850 > 13 °C = cool air over warm sea, elevated waterspout and squall risk (standard Med indicator); " +
+      "uses daily-min T850 (coldest air = worst instability) and max CAPE across all spots. " +
+      "SST marked † is carried forward past the marine model horizon — SST changes only slowly over a few days, so this is reasonable.";
+    card.appendChild(note);
+
+    const convCs = (DATA.cardSummaries || {}).convection;
+    if (convCs) {
+      const convSum = document.createElement("p");
+      convSum.className = "card-ai-summary";
+      convSum.textContent = convCs;
+      card.appendChild(convSum);
+    }
+
+    return card;
+  }
+
+  function buildChartsCard() {
+    const charts = DATA.charts || [];
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const head = document.createElement("div");
+    head.className = "card-head";
+    const titleWrap = document.createElement("div");
+    const titleRowCharts = document.createElement("div");
+    titleRowCharts.className = "card-title-row";
+    const title = document.createElement("h2");
+    title.className = "card-title";
+    title.textContent = "Synoptic charts";
+    titleRowCharts.appendChild(title);
+    titleRowCharts.appendChild(makeInfoBtn("charts"));
+    titleWrap.appendChild(titleRowCharts);
+    const unit = document.createElement("div");
+    unit.className = "card-unit";
+    unit.textContent = "ECMWF · charts.ecmwf.int";
+    titleWrap.appendChild(unit);
+    head.appendChild(titleWrap);
+    card.appendChild(head);
+
+    if (!charts.length) {
+      const pend = document.createElement("div");
+      pend.className = "chart-pending";
+      const dot = document.createElement("span"); dot.className = "dot";
+      const txt = document.createElement("span");
+      txt.textContent = "Opens ~9-10 days out — rerun the forecast script closer to the trip";
+      pend.appendChild(dot); pend.appendChild(txt);
+      card.appendChild(pend);
+      return card;
+    }
+
+    // Unique dates and products, preserving order
+    const dates = [...new Set(charts.map(c => c.date))];
+    const products = [...new Map(charts.map(c => [c.product, c.label])).entries()];
+
+    let activeDate = dates[0];
+    let activeProd = products[0][0];
+
+    // Date tabs
+    const dateTabs = document.createElement("div");
+    dateTabs.className = "chart-tabs";
+    const dateButtons = {};
+    dates.forEach(d => {
+      const btn = document.createElement("button");
+      btn.textContent = dateLabel(d, d === dates[0]);
+      btn.setAttribute("aria-pressed", d === activeDate ? "true" : "false");
+      btn.addEventListener("click", () => {
+        activeDate = d;
+        Object.entries(dateButtons).forEach(([k, b]) => b.setAttribute("aria-pressed", k === d ? "true" : "false"));
+        refresh();
+      });
+      dateButtons[d] = btn;
+      dateTabs.appendChild(btn);
+    });
+    card.appendChild(dateTabs);
+
+    // Product type toggle (only when more than one product)
+    const prodButtons = {};
+    if (products.length > 1) {
+      const toggle = document.createElement("div");
+      toggle.className = "chart-type-toggle";
+      products.forEach(([id, label]) => {
+        const btn = document.createElement("button");
+        btn.textContent = label;
+        btn.setAttribute("aria-pressed", id === activeProd ? "true" : "false");
+        btn.addEventListener("click", () => {
+          activeProd = id;
+          Object.entries(prodButtons).forEach(([k, b]) => b.setAttribute("aria-pressed", k === id ? "true" : "false"));
+          refresh();
+        });
+        prodButtons[id] = btn;
+        toggle.appendChild(btn);
+      });
+      card.appendChild(toggle);
+    }
+
+    // Image
+    const imgWrap = document.createElement("div");
+    imgWrap.className = "chart-img-wrap";
+    const img = document.createElement("img");
+    img.alt = "";
+    imgWrap.appendChild(img);
+    card.appendChild(imgWrap);
+
+    // AI summary
+    const summaryDiv = document.createElement("div");
+    summaryDiv.className = "chart-summary";
+    const summaryLabel = document.createElement("div");
+    summaryLabel.className = "chart-summary-label";
+    summaryLabel.textContent = "AI synoptic interpretation";
+    const summaryText = document.createElement("div");
+    summaryDiv.appendChild(summaryLabel);
+    summaryDiv.appendChild(summaryText);
+    card.appendChild(summaryDiv);
+
+    function refresh() {
+      const entry = charts.find(c => c.date === activeDate && c.product === activeProd);
+      if (entry) {
+        img.src = entry.src;
+        img.alt = `${entry.label} · ${activeDate}`;
+        if (entry.summary) {
+          summaryText.textContent = entry.summary;
+          summaryDiv.hidden = false;
+        } else {
+          summaryDiv.hidden = true;
+        }
+      } else {
+        img.src = "";
+        img.alt = "Chart not available for this date";
+        summaryDiv.hidden = true;
+      }
+    }
+    refresh();
+    return card;
+  }
+
+  buildHeader();
+  buildFooter();
+  buildSummary();
+  buildMap();
+  buildStatusStrip();
+
+  const cardsEl = document.getElementById("cards");
+  PARAM_ORDER.forEach(key => {
+    const param = DATA.params[key];
+    if (!param) return;
+    if (!param.available) {
+      cardsEl.appendChild(buildPlaceholder(param));
+    } else if (param.type === "direction") {
+      cardsEl.appendChild(buildDirectionCard(param));
+    } else {
+      cardsEl.appendChild(buildCard(key, param));
+    }
+  });
+
+  cardsEl.appendChild(buildLegCard());
+
+  // Convection card -- shown only when convection data exists
+  if (DATA.convection && Object.keys(DATA.convection).length) {
+    cardsEl.appendChild(buildConvectionCard());
+  }
+
+  cardsEl.appendChild(buildChartsCard());
+
+  document.getElementById("run-stamp").textContent = fmtStamp(DATA.runStamp);
+})();
+</script>
+</body>
+</html>

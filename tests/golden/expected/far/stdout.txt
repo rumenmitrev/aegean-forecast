@@ -11,6 +11,8 @@ ECMWF official synoptic charts open up around 9-10 days out.
 
 HCMR Poseidon regional forecast (unofficial) will start covering the trip from ~2027-04-01 (its actual short horizon may be much narrower -- checked at that point).
 
+History: nothing to save this run (no wind or sea data yet).
+Trend: 0 run(s) used; confidence high 0, medium 0, low 0.
 Generating per-card summaries...
 
 Dashboard written to <TREE>/dashboard.html (publish dir: <TREE>/site/)
