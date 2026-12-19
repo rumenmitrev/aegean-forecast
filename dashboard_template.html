@@ -348,6 +348,34 @@
     background: var(--accent-wash); border-color: var(--accent); color: var(--accent);
     font-weight: 600;
   }
+
+  /* Most probable forecast (trend) card */
+  .trend-head { font-size: 12.5px; color: var(--ink-secondary); margin: 0 0 10px; }
+  .trend-head b { color: var(--ink-primary); font-weight: 600; }
+  table.trend-table tbody tr:last-child td { font-weight: 400; border-top: 0; padding-top: 6px; }
+  table.trend-table tbody tr:last-child td.conf-high { font-weight: 600; }
+  table.trend-table tbody tr:not(:last-child) td { border-bottom: 1px solid var(--gridline); }
+  table.trend-table tbody tr:last-child td:first-child { color: var(--ink-secondary); }
+  .trend-cell { cursor: pointer; }
+  .trend-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .trend-cell .tg { font-size: .85em; color: var(--ink-muted); margin-left: 2px; }
+  .trend-cell.conf-high { color: var(--ink-primary); font-weight: 600; }
+  .trend-cell.conf-medium { color: var(--ink-secondary); }
+  .trend-cell.conf-low { color: var(--ink-muted); font-style: italic;
+    text-decoration: underline dotted; text-underline-offset: 3px; }
+  .trend-legend { margin-top: 10px; font-size: 11.5px; color: var(--ink-muted); line-height: 1.6; }
+  .trend-tip {
+    position: fixed; z-index: 150; display: none; max-width: 240px;
+    background: var(--surface-card); border: 1px solid var(--axis); border-radius: 8px;
+    padding: 8px 10px; font-size: 12px; color: var(--ink-secondary);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18); line-height: 1.5;
+  }
+  .trend-tip .tt-title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 14px; color: var(--ink-primary); margin-bottom: 4px; }
+  .trend-tip .tt-val { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--ink-primary); font-weight: 600; }
+  .trend-tip svg { display: block; margin: 4px 0; overflow: visible; }
+  .trend-tip .sp-line { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  .trend-tip .sp-dot { fill: var(--accent); }
+  .trend-tip .sp-txt { fill: var(--ink-muted); font-size: 9px; font-family: "IBM Plex Mono", ui-monospace, monospace; }
   .chart-img-wrap { border-radius: 6px; overflow: hidden; background: #000; }
   .chart-img-wrap img { width: 100%; display: block; }
   .chart-summary {
@@ -1104,6 +1132,15 @@ __COASTLINE_DATA_JSON__
         "Daily indicators for squalls, thunderstorms and waterspouts — worst values across all spots, not a single central point.",
         "CAPE (Convective Available Potential Energy): > 500 J/kg = moderate convective potential, > 1000 J/kg = significant. Low skill beyond about 5 days — treat it as a rough signal only inside that window.",
         "SST − T850 is sea surface temperature minus the day's minimum 850 hPa temperature. Above 13 °C means cool air sits over a warm sea — the standard Mediterranean indicator for convective instability, squalls and waterspouts. SST marked † is carried forward past the marine model horizon; SST changes only slowly over a few days, so the extrapolation is reasonable."
+      ]
+    },
+    trend: {
+      title: "Most probable forecast",
+      paras: [
+        "Each time the forecast is run, the numbers for every trip day are saved. This card blends the last several runs into one most-probable value per spot and day — a lagged ensemble. It is not a separate weather model, just the same models seen across successive runs.",
+        "Newer runs weigh more (a run's weight halves every 24 hours), and the EC46 extended-range source weighs less than the medium-range models. Direction is blended as a circular mean; “VAR” means the runs point in no consistent direction.",
+        "Stability glyph: = steady, ↗ drifting up (for direction: veering, clockwise), ↘ drifting down (backing), ⇅ flip-flopping from run to run, no glyph = only one run so far.",
+        "Confidence: normal bold text = high (runs agree), plain = medium, grey italic with dotted underline = low (runs disagree or too little data). Hover or tap a cell for the per-run history, spread and change since the last run."
       ]
     },
     charts: {
@@ -2224,6 +2261,221 @@ __COASTLINE_DATA_JSON__
     return card;
   }
 
+  // ---- Most probable forecast (trend) card ------------------------------
+  const TREND_FIELDS = [
+    ["wind_mean", "Wind", "kt", 0], ["wind_max", "Wind max", "kt", 0], ["gust", "Gust", "kt", 0],
+    ["dir", "Direction", "", 0], ["wave", "Waves", "m", 1],
+  ];
+  const TREND_GLYPH = {"steady": "=", "drifting up": "↗", "drifting down": "↘", "flip-flopping": "⇅"};
+  const COMPASS16 = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+  function trendVal(v, field, decimals) {
+    if (v === null || v === undefined) return "–";
+    if (v === "VAR") return "VAR";
+    if (field === "dir") return COMPASS16[Math.round(v / 22.5) % 16];
+    return v.toFixed(decimals);
+  }
+  function trendStamp(iso) {
+    const [d, t] = iso.split("T");
+    const [, m, dd] = d.split("-").map(Number);
+    return `${dd} ${MONTHS[m - 1]} ${t.slice(0, 5)}`;
+  }
+
+  let trendTipEl = null;
+  function hideTrendTip() { if (trendTipEl) trendTipEl.style.display = "none"; }
+  function showTrendTip(td, cell, field, decimals, unit, title) {
+    if (!trendTipEl) {
+      trendTipEl = document.createElement("div");
+      trendTipEl.className = "trend-tip";
+      document.body.appendChild(trendTipEl);
+      document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest(".trend-cell")) hideTrendTip(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") hideTrendTip(); });
+      window.addEventListener("scroll", hideTrendTip, true);
+    }
+    const tip = trendTipEl;
+    tip.textContent = "";
+    const h = document.createElement("div"); h.className = "tt-title"; h.textContent = title; tip.appendChild(h);
+    const hist = cell.hist || [];
+    const stamps = DATA.trend.runStamps.slice(-hist.length);
+    const isDir = field === "dir";
+    const nums = hist.map(v => (typeof v === "number" ? v : null));
+    const valid = nums.filter(v => v !== null);
+    if (hist.length > 1 && valid.length) {
+      const W = 200, H = 48, padX = 8, padY = 12;
+      // direction: unwrap across 0/360 so a 350 -> 10 step doesn't plot as a spike
+      let ys = nums.slice();
+      if (isDir) {
+        let prev = null;
+        ys = nums.map(v => {
+          if (v === null) return null;
+          if (prev !== null) { while (v - prev > 180) v -= 360; while (v - prev < -180) v += 360; }
+          prev = v; return v;
+        });
+      }
+      const vv = ys.filter(v => v !== null);
+      let lo = Math.min(...vv), hi = Math.max(...vv);
+      if (hi === lo) { hi += 1; lo -= 1; }
+      const X = i => padX + (W - 2 * padX) * (hist.length === 1 ? 0.5 : i / (hist.length - 1));
+      const Y = v => padY + (H - 2 * padY) * (1 - (v - lo) / (hi - lo));
+      const svg = el("svg", {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img",
+        "aria-label": "Value per forecast run, oldest to newest"});
+      let d = "", pen = false;
+      ys.forEach((v, i) => {
+        if (v === null) { pen = false; return; }
+        d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1) + " "; pen = true;
+      });
+      svg.appendChild(el("path", {d, class: "sp-line"}));
+      ys.forEach((v, i) => {
+        if (v === null) return;
+        svg.appendChild(el("circle", {cx: X(i).toFixed(1), cy: Y(v).toFixed(1), r: i === ys.length - 1 ? 3 : 2, class: "sp-dot"}));
+        const t = el("text", {x: X(i).toFixed(1), y: (Y(v) - 5).toFixed(1), "text-anchor": "middle", class: "sp-txt"});
+        t.textContent = trendVal(hist[i], field, decimals);
+        if (hist.length <= 6 || i === 0 || i === ys.length - 1) svg.appendChild(t);
+      });
+      tip.appendChild(svg);
+      const ax = document.createElement("div");
+      ax.style.cssText = "display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-muted)";
+      const a = document.createElement("span"); a.textContent = stamps.length ? trendStamp(stamps[0]) : "oldest";
+      const b = document.createElement("span"); b.textContent = stamps.length ? trendStamp(stamps[stamps.length - 1]) : "latest";
+      ax.appendChild(a); ax.appendChild(b); tip.appendChild(ax);
+    }
+    const rows = [];
+    rows.push(["Most probable", trendVal(cell.value, field, decimals) + (unit && cell.value !== "VAR" ? " " + unit : "")]);
+    if (cell.spread !== null && cell.spread !== undefined) rows.push(["Spread (± across runs)", (isDir ? Math.round(cell.spread) + "°" : cell.spread + (unit ? " " + unit : ""))]);
+    if (cell.deltaLast !== null && cell.deltaLast !== undefined) {
+      const dl = cell.deltaLast;
+      rows.push(["Change since last run", (dl > 0 ? "+" : "") + dl + (isDir ? "°" : (unit ? " " + unit : ""))]);
+    }
+    rows.push(["Runs blended", String(cell.nRuns)]);
+    rows.push(["Stability", cell.stability + (TREND_GLYPH[cell.stability] ? " " + TREND_GLYPH[cell.stability] : "")]);
+    rows.push(["Confidence", cell.confidence]);
+    rows.forEach(([k, v]) => {
+      const r = document.createElement("div");
+      r.style.cssText = "display:flex;justify-content:space-between;gap:10px";
+      const kk = document.createElement("span"); kk.textContent = k;
+      const vs = document.createElement("span"); vs.className = "tt-val"; vs.textContent = v;
+      r.appendChild(kk); r.appendChild(vs); tip.appendChild(r);
+    });
+    tip.style.display = "block";
+    const rc = td.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = Math.min(Math.max(8, rc.left + rc.width / 2 - tw / 2), window.innerWidth - tw - 8);
+    let top = rc.bottom + 6;
+    if (top + th > window.innerHeight - 8) top = Math.max(8, rc.top - th - 6);
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+
+  function buildTrendCard() {
+    const trend = DATA.trend;
+    const card = document.createElement("div");
+    card.className = "card";
+    const head = document.createElement("div");
+    head.className = "card-head";
+    const titleWrap = document.createElement("div");
+    const titleRow = document.createElement("div");
+    titleRow.className = "card-title-row";
+    const title = document.createElement("h2");
+    title.className = "card-title";
+    title.textContent = "Most probable forecast";
+    titleRow.appendChild(title);
+    titleRow.appendChild(makeInfoBtn("trend"));
+    titleWrap.appendChild(titleRow);
+    const unitEl = document.createElement("div");
+    unitEl.className = "card-unit";
+    titleWrap.appendChild(unitEl);
+    head.appendChild(titleWrap);
+    card.appendChild(head);
+
+    if (!trend || !trend.runStamps || !trend.runStamps.length) {
+      const pend = document.createElement("div");
+      pend.className = "chart-pending";
+      const dot = document.createElement("span"); dot.className = "dot";
+      const txt = document.createElement("span");
+      txt.textContent = "Builds up from the second forecast run onward";
+      pend.appendChild(dot); pend.appendChild(txt);
+      card.appendChild(pend);
+      return card;
+    }
+
+    const line = document.createElement("p");
+    line.className = "trend-head";
+    const latest = trend.runStamps[trend.runStamps.length - 1];
+    line.innerHTML = `Blended from <b>${trend.runs}</b> forecast run${trend.runs === 1 ? "" : "s"} (latest ${trendStamp(latest)})`;
+    card.appendChild(line);
+
+    let active = TREND_FIELDS[0];
+    const toggle = document.createElement("div");
+    toggle.className = "chart-type-toggle";
+    const btns = {};
+    TREND_FIELDS.forEach(f => {
+      const b = document.createElement("button");
+      b.textContent = f[1];
+      b.setAttribute("aria-pressed", f === active ? "true" : "false");
+      b.addEventListener("click", () => {
+        active = f;
+        Object.entries(btns).forEach(([k, x]) => x.setAttribute("aria-pressed", k === f[0] ? "true" : "false"));
+        hideTrendTip(); render();
+      });
+      btns[f[0]] = b;
+      toggle.appendChild(b);
+    });
+    card.appendChild(toggle);
+
+    const scroll = document.createElement("div");
+    scroll.className = "table-scroll";
+    card.appendChild(scroll);
+    const legend = document.createElement("div");
+    legend.className = "trend-legend";
+    legend.textContent = "= steady · ↗ drifting up (veering) · ↘ drifting down (backing) · ⇅ flip-flopping · bold = high confidence, grey italic dotted = low · hover or tap a cell for history";
+    card.appendChild(legend);
+
+    function render() {
+      const [field, label, unit, decimals] = active;
+      unitEl.textContent = label + (unit ? ", " + unit : "") + " · " + shortDateRangeLabel(DATA.dates[0], DATA.dates[DATA.dates.length - 1]);
+      const byspot = (trend.fields && trend.fields[field]) || {};
+      const table = document.createElement("table");
+      table.className = "data-table trend-table";
+      const thead = document.createElement("thead");
+      const hr = document.createElement("tr");
+      const hDate = document.createElement("th"); hDate.textContent = "Date"; hr.appendChild(hDate);
+      PLACES.forEach(p => {
+        const th = document.createElement("th"); th.textContent = LABELS[p]; th.title = p; hr.appendChild(th);
+      });
+      thead.appendChild(hr); table.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      DATA.dates.forEach((date, i) => {
+        const tr = document.createElement("tr");
+        const tdDate = document.createElement("td"); tdDate.textContent = dateLabel(date, i === 0); tr.appendChild(tdDate);
+        PLACES.forEach(p => {
+          const td = document.createElement("td");
+          const cell = byspot[p] && byspot[p][i];
+          if (!cell) { td.textContent = "–"; tr.appendChild(td); return; }
+          td.className = "trend-cell conf-" + cell.confidence;
+          td.tabIndex = 0;
+          td.appendChild(document.createTextNode(trendVal(cell.value, field, decimals)));
+          const g = TREND_GLYPH[cell.stability];
+          if (g) {
+            const gs = document.createElement("span"); gs.className = "tg"; gs.textContent = g;
+            gs.setAttribute("aria-hidden", "true"); td.appendChild(gs);
+          }
+          td.setAttribute("aria-label", `${LABELS[p]} ${dateLabel(date, false)}: ${trendVal(cell.value, field, decimals)}, ${cell.stability}, ${cell.confidence} confidence`);
+          const ttl = `${LABELS[p]} · ${dateLabel(date, true)}`;
+          const show = () => showTrendTip(td, cell, field, decimals, unit, ttl);
+          td.addEventListener("mouseenter", show);
+          td.addEventListener("mouseleave", hideTrendTip);
+          td.addEventListener("focus", show);
+          td.addEventListener("blur", hideTrendTip);
+          td.addEventListener("click", show);
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      scroll.textContent = "";
+      scroll.appendChild(table);
+    }
+    render();
+    return card;
+  }
+
   buildHeader();
   buildFooter();
   buildSummary();
@@ -2231,6 +2483,8 @@ __COASTLINE_DATA_JSON__
   buildStatusStrip();
 
   const cardsEl = document.getElementById("cards");
+  // Trend card sits first: it is the "most probable" view of the numbers below.
+  cardsEl.appendChild(buildTrendCard());
   PARAM_ORDER.forEach(key => {
     const param = DATA.params[key];
     if (!param) return;
