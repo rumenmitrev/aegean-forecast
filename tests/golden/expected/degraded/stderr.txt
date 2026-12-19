@@ -1,0 +1,23 @@
+Kos W (off Kefalos): failed (500 Server Error: Internal Server Error for url: https://seasonal-api.open-meteo.com/v1/seasonal)
+Kos W (off Kefalos): failed (500 Server Error: Internal Server Error for url: https://api.open-meteo.com/v1/forecast)
+Kos W (off Kefalos): failed (500 Server Error: Internal Server Error for url: https://marine-api.open-meteo.com/v1/marine)
+    2026-12-23: failed (injected connection error for charts.ecmwf.int)
+    2026-12-24: failed (injected connection error for charts.ecmwf.int)
+    2026-12-25: failed (injected connection error for charts.ecmwf.int)
+    2026-12-26: failed (injected connection error for charts.ecmwf.int)
+    2026-12-27: failed (injected connection error for charts.ecmwf.int)
+    2026-12-28: failed (injected connection error for charts.ecmwf.int)
+    2026-12-29: failed (injected connection error for charts.ecmwf.int)
+    2026-12-30: failed (injected connection error for charts.ecmwf.int)
+    2026-12-23: failed (injected connection error for charts.ecmwf.int)
+    2026-12-24: failed (injected connection error for charts.ecmwf.int)
+    2026-12-25: failed (injected connection error for charts.ecmwf.int)
+    2026-12-26: failed (injected connection error for charts.ecmwf.int)
+    2026-12-27: failed (injected connection error for charts.ecmwf.int)
+    2026-12-28: failed (injected connection error for charts.ecmwf.int)
+    2026-12-29: failed (injected connection error for charts.ecmwf.int)
+    2026-12-30: failed (injected connection error for charts.ecmwf.int)
+  Poseidon METEO 36.7/26.81: 500 Server Error: Internal Server Error for url: https://nodejs.hcmr.gr/forB/METEO/36.7000/26.8100 — retrying in 5s (1/2)...
+  Poseidon METEO 36.7/26.81: 500 Server Error: Internal Server Error for url: https://nodejs.hcmr.gr/forB/METEO/36.7000/26.8100 — retrying in 10s (2/2)...
+Kos W (off Kefalos): failed (500 Server Error: Internal Server Error for url: https://nodejs.hcmr.gr/forB/METEO/36.7000/26.8100)
+Convection CAPE/T850 fetch skipped: 500 Server Error: Internal Server Error for url: https://api.open-meteo.com/v1/forecast

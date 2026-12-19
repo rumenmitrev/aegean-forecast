@@ -1,0 +1,4766 @@
+{
+  "dates": [
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21"
+  ],
+  "runStamp": "2026-12-20T09:30+02:00",
+  "places": [
+    "Kea Channel (Lavrion/Makronisos–Kea)",
+    "Kythnos–Syros (open water)",
+    "Central Cyclades (Syros–Mykonos–Paros basin)",
+    "Tinos–Mykonos strait",
+    "Paros–Naxos channel",
+    "Small Cyclades (Koufonisia–Amorgos)",
+    "Amorgos–Astypalaia crossing (open water)",
+    "Astypalaia (W approach)",
+    "Astypalaia–Kos crossing (open water)",
+    "Kos W (off Kefalos)",
+    "Kos–Nisyros channel (Kos S-coast lee)",
+    "Nisyros–Tilos strait",
+    "Tilos–Symi (open water S of Datça)",
+    "Symi E (Gialos approach)",
+    "Rhodes Strait (N tip)"
+  ],
+  "tiers": [
+    {
+      "name": "EC46 extended range",
+      "state": "live",
+      "note": "51-member ensemble mean"
+    },
+    {
+      "name": "Medium-range consensus",
+      "state": "pending",
+      "note": "opens ~2026-12-30"
+    },
+    {
+      "name": "Sea state",
+      "state": "pending",
+      "note": "opens ~2026-12-30"
+    },
+    {
+      "name": "ECMWF synoptic charts",
+      "state": "pending",
+      "note": "opens ~9-10 days out"
+    },
+    {
+      "name": "Poseidon regional (unofficial)",
+      "state": "pending",
+      "note": "horizon ~5-6 days — rerun closer to the trip"
+    }
+  ],
+  "params": {
+    "wind_mean": {
+      "available": true,
+      "label": "Wind (mean)",
+      "unit": "kt",
+      "decimals": 0,
+      "series": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          4.2,
+          5.2,
+          5.9,
+          5.5,
+          5.7,
+          6.1,
+          4.4,
+          5.0
+        ],
+        "Kythnos–Syros (open water)": [
+          4.9,
+          6.4,
+          7.5,
+          6.5,
+          7.2,
+          8.1,
+          6.0,
+          6.0
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          4.8,
+          6.4,
+          7.3,
+          6.5,
+          7.2,
+          8.2,
+          6.7,
+          6.0
+        ],
+        "Tinos–Mykonos strait": [
+          4.3,
+          5.6,
+          6.1,
+          5.5,
+          6.2,
+          7.2,
+          6.1,
+          5.0
+        ],
+        "Paros–Naxos channel": [
+          5.1,
+          5.9,
+          6.6,
+          6.4,
+          7.1,
+          7.5,
+          6.9,
+          5.6
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          5.2,
+          6.0,
+          6.3,
+          6.1,
+          6.8,
+          7.4,
+          7.1,
+          5.6
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          5.0,
+          5.7,
+          6.1,
+          5.8,
+          6.2,
+          7.1,
+          7.1,
+          5.5
+        ],
+        "Astypalaia (W approach)": [
+          4.9,
+          5.4,
+          5.8,
+          5.6,
+          5.6,
+          7.1,
+          6.8,
+          5.5
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          4.7,
+          5.2,
+          5.8,
+          5.1,
+          5.4,
+          6.9,
+          6.5,
+          5.1
+        ],
+        "Kos W (off Kefalos)": [
+          3.8,
+          4.4,
+          4.5,
+          3.7,
+          4.4,
+          6.0,
+          5.6,
+          4.4
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          2.6,
+          3.4,
+          2.5,
+          1.9,
+          3.1,
+          4.7,
+          4.1,
+          3.4
+        ],
+        "Nisyros–Tilos strait": [
+          4.0,
+          4.6,
+          4.1,
+          3.6,
+          4.5,
+          6.5,
+          6.0,
+          5.0
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          2.5,
+          3.3,
+          2.5,
+          1.8,
+          2.8,
+          4.8,
+          4.2,
+          3.6
+        ],
+        "Symi E (Gialos approach)": [
+          1.3,
+          1.7,
+          1.4,
+          1.1,
+          1.5,
+          2.7,
+          2.2,
+          1.8
+        ],
+        "Rhodes Strait (N tip)": [
+          1.3,
+          1.5,
+          1.4,
+          1.1,
+          1.5,
+          2.5,
+          2.0,
+          1.6
+        ]
+      },
+      "tripExtremes": {
+        "lowValue": 1.1,
+        "lowPlace": "Symi E (Gialos approach)",
+        "highValue": 8.2,
+        "highPlace": "Central Cyclades (Syros–Mykonos–Paros basin)"
+      },
+      "placeRange": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          4.2,
+          6.1
+        ],
+        "Kythnos–Syros (open water)": [
+          4.9,
+          8.1
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          4.8,
+          8.2
+        ],
+        "Tinos–Mykonos strait": [
+          4.3,
+          7.2
+        ],
+        "Paros–Naxos channel": [
+          5.1,
+          7.5
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          5.2,
+          7.4
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          5.0,
+          7.1
+        ],
+        "Astypalaia (W approach)": [
+          4.9,
+          7.1
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          4.7,
+          6.9
+        ],
+        "Kos W (off Kefalos)": [
+          3.7,
+          6.0
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          1.9,
+          4.7
+        ],
+        "Nisyros–Tilos strait": [
+          3.6,
+          6.5
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          1.8,
+          4.8
+        ],
+        "Symi E (Gialos approach)": [
+          1.1,
+          2.7
+        ],
+        "Rhodes Strait (N tip)": [
+          1.1,
+          2.5
+        ]
+      },
+      "sourceLabel": "EC46 ensemble mean",
+      "cellNotes": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kythnos–Syros (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tinos–Mykonos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Paros–Naxos channel": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia (W approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos W (off Kefalos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Nisyros–Tilos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Symi E (Gialos approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Rhodes Strait (N tip)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ]
+      },
+      "flags": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Kythnos–Syros (open water)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Tinos–Mykonos strait": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Paros–Naxos channel": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Astypalaia (W approach)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Kos W (off Kefalos)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Nisyros–Tilos strait": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Symi E (Gialos approach)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Rhodes Strait (N tip)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "windSpan": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "gustSpan": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "dirSpread": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "perModel": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "disagreeNotes": {}
+    },
+    "wind_max": {
+      "available": true,
+      "label": "Wind (max)",
+      "unit": "kt",
+      "decimals": 0,
+      "series": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          5.0,
+          5.9,
+          6.4,
+          6.4,
+          6.4,
+          7.1,
+          5.1,
+          6.2
+        ],
+        "Kythnos–Syros (open water)": [
+          5.5,
+          7.4,
+          7.8,
+          7.1,
+          8.0,
+          9.5,
+          6.3,
+          7.1
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          5.8,
+          7.8,
+          7.4,
+          6.9,
+          8.1,
+          9.5,
+          7.0,
+          7.2
+        ],
+        "Tinos–Mykonos strait": [
+          5.1,
+          7.0,
+          6.2,
+          5.8,
+          7.4,
+          7.7,
+          6.4,
+          6.4
+        ],
+        "Paros–Naxos channel": [
+          5.3,
+          6.7,
+          6.7,
+          7.0,
+          7.9,
+          8.1,
+          7.2,
+          6.9
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          5.7,
+          6.6,
+          6.5,
+          6.6,
+          7.6,
+          7.8,
+          7.7,
+          6.7
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          5.7,
+          6.3,
+          6.4,
+          6.1,
+          7.2,
+          7.8,
+          7.8,
+          6.5
+        ],
+        "Astypalaia (W approach)": [
+          5.5,
+          6.0,
+          6.2,
+          5.8,
+          6.7,
+          7.7,
+          7.7,
+          6.6
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          5.4,
+          6.1,
+          6.3,
+          5.3,
+          6.5,
+          7.6,
+          7.4,
+          5.9
+        ],
+        "Kos W (off Kefalos)": [
+          4.7,
+          5.1,
+          5.1,
+          4.1,
+          5.9,
+          7.0,
+          6.8,
+          5.4
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          3.7,
+          3.7,
+          3.3,
+          2.7,
+          5.0,
+          6.0,
+          5.2,
+          4.2
+        ],
+        "Nisyros–Tilos strait": [
+          5.0,
+          4.9,
+          4.8,
+          4.2,
+          6.4,
+          7.8,
+          7.1,
+          6.1
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          3.7,
+          3.6,
+          3.1,
+          2.6,
+          4.9,
+          6.4,
+          5.2,
+          4.7
+        ],
+        "Symi E (Gialos approach)": [
+          2.0,
+          2.3,
+          1.9,
+          2.2,
+          3.5,
+          4.1,
+          2.8,
+          2.4
+        ],
+        "Rhodes Strait (N tip)": [
+          2.0,
+          2.2,
+          1.8,
+          2.0,
+          3.4,
+          4.1,
+          2.6,
+          2.4
+        ]
+      },
+      "tripExtremes": {
+        "lowValue": 1.8,
+        "lowPlace": "Rhodes Strait (N tip)",
+        "highValue": 9.5,
+        "highPlace": "Kythnos–Syros (open water)"
+      },
+      "placeRange": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          5.0,
+          7.1
+        ],
+        "Kythnos–Syros (open water)": [
+          5.5,
+          9.5
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          5.8,
+          9.5
+        ],
+        "Tinos–Mykonos strait": [
+          5.1,
+          7.7
+        ],
+        "Paros–Naxos channel": [
+          5.3,
+          8.1
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          5.7,
+          7.8
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          5.7,
+          7.8
+        ],
+        "Astypalaia (W approach)": [
+          5.5,
+          7.7
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          5.3,
+          7.6
+        ],
+        "Kos W (off Kefalos)": [
+          4.1,
+          7.0
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          2.7,
+          6.0
+        ],
+        "Nisyros–Tilos strait": [
+          4.2,
+          7.8
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          2.6,
+          6.4
+        ],
+        "Symi E (Gialos approach)": [
+          1.9,
+          4.1
+        ],
+        "Rhodes Strait (N tip)": [
+          1.8,
+          4.1
+        ]
+      },
+      "sourceLabel": "EC46 ensemble mean",
+      "cellNotes": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kythnos–Syros (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tinos–Mykonos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Paros–Naxos channel": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia (W approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos W (off Kefalos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Nisyros–Tilos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Symi E (Gialos approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Rhodes Strait (N tip)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ]
+      },
+      "valueSpan": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "gust": {
+      "available": true,
+      "label": "Gust (max)",
+      "unit": "kt",
+      "decimals": 0,
+      "series": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          21.6,
+          22.7,
+          23.1,
+          21.6,
+          22.4,
+          22.2,
+          22.0,
+          22.0
+        ],
+        "Kythnos–Syros (open water)": [
+          26.2,
+          27.6,
+          28.4,
+          26.0,
+          26.4,
+          26.4,
+          26.4,
+          27.0
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          26.0,
+          27.0,
+          27.6,
+          25.7,
+          26.2,
+          26.0,
+          26.6,
+          27.2
+        ],
+        "Tinos–Mykonos strait": [
+          24.3,
+          25.1,
+          25.3,
+          23.3,
+          24.1,
+          23.9,
+          24.5,
+          25.1
+        ],
+        "Paros–Naxos channel": [
+          25.9,
+          26.4,
+          26.8,
+          25.1,
+          25.7,
+          25.7,
+          26.6,
+          27.6
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          25.5,
+          26.2,
+          26.6,
+          24.7,
+          25.5,
+          25.7,
+          26.6,
+          27.4
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          24.5,
+          25.7,
+          25.9,
+          24.1,
+          24.9,
+          25.3,
+          25.9,
+          26.8
+        ],
+        "Astypalaia (W approach)": [
+          23.3,
+          24.3,
+          24.5,
+          22.9,
+          24.1,
+          24.3,
+          24.7,
+          25.7
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          24.3,
+          25.3,
+          25.3,
+          23.5,
+          24.5,
+          24.9,
+          25.7,
+          26.8
+        ],
+        "Kos W (off Kefalos)": [
+          24.5,
+          24.9,
+          24.9,
+          23.5,
+          24.1,
+          24.9,
+          25.7,
+          27.2
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          23.5,
+          23.7,
+          22.7,
+          22.0,
+          22.4,
+          23.3,
+          24.5,
+          25.3
+        ],
+        "Nisyros–Tilos strait": [
+          23.5,
+          23.7,
+          22.9,
+          22.0,
+          23.1,
+          23.7,
+          24.5,
+          25.9
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          20.8,
+          20.8,
+          19.8,
+          19.4,
+          20.0,
+          21.0,
+          22.4,
+          22.9
+        ],
+        "Symi E (Gialos approach)": [
+          20.0,
+          20.0,
+          19.6,
+          19.2,
+          19.0,
+          20.0,
+          21.6,
+          22.5
+        ],
+        "Rhodes Strait (N tip)": [
+          17.7,
+          17.5,
+          17.1,
+          17.1,
+          16.5,
+          18.1,
+          19.4,
+          20.4
+        ]
+      },
+      "tripExtremes": {
+        "lowValue": 16.5,
+        "lowPlace": "Rhodes Strait (N tip)",
+        "highValue": 28.4,
+        "highPlace": "Kythnos–Syros (open water)"
+      },
+      "placeRange": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          21.6,
+          23.1
+        ],
+        "Kythnos–Syros (open water)": [
+          26.0,
+          28.4
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          25.7,
+          27.6
+        ],
+        "Tinos–Mykonos strait": [
+          23.3,
+          25.3
+        ],
+        "Paros–Naxos channel": [
+          25.1,
+          27.6
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          24.7,
+          27.4
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          24.1,
+          26.8
+        ],
+        "Astypalaia (W approach)": [
+          22.9,
+          25.7
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          23.5,
+          26.8
+        ],
+        "Kos W (off Kefalos)": [
+          23.5,
+          27.2
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          22.0,
+          25.3
+        ],
+        "Nisyros–Tilos strait": [
+          22.0,
+          25.9
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          19.4,
+          22.9
+        ],
+        "Symi E (Gialos approach)": [
+          19.0,
+          22.5
+        ],
+        "Rhodes Strait (N tip)": [
+          16.5,
+          20.4
+        ]
+      },
+      "sourceLabel": "EC46 ensemble mean",
+      "cellNotes": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kythnos–Syros (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tinos–Mykonos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Paros–Naxos channel": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia (W approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos W (off Kefalos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Nisyros–Tilos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Symi E (Gialos approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Rhodes Strait (N tip)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ]
+      }
+    },
+    "rain": {
+      "available": true,
+      "label": "Rain",
+      "unit": "mm",
+      "decimals": 1,
+      "series": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          3.1,
+          2.6,
+          3.0,
+          1.8,
+          1.1,
+          2.6,
+          2.7,
+          3.7
+        ],
+        "Kythnos–Syros (open water)": [
+          2.4,
+          1.9,
+          2.8,
+          2.1,
+          1.4,
+          2.4,
+          2.2,
+          4.2
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          2.4,
+          1.7,
+          2.6,
+          2.4,
+          1.4,
+          2.8,
+          2.0,
+          3.9
+        ],
+        "Tinos–Mykonos strait": [
+          2.3,
+          1.9,
+          2.6,
+          2.2,
+          1.7,
+          3.1,
+          2.0,
+          3.8
+        ],
+        "Paros–Naxos channel": [
+          2.0,
+          1.8,
+          3.0,
+          2.1,
+          2.1,
+          3.6,
+          1.8,
+          4.3
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          2.1,
+          1.8,
+          2.4,
+          2.4,
+          2.5,
+          3.5,
+          1.9,
+          4.0
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          2.0,
+          2.6,
+          2.6,
+          2.3,
+          2.8,
+          2.9,
+          2.0,
+          3.7
+        ],
+        "Astypalaia (W approach)": [
+          1.8,
+          2.5,
+          2.9,
+          2.0,
+          1.9,
+          2.6,
+          1.8,
+          3.0
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          1.9,
+          2.9,
+          3.0,
+          2.5,
+          2.3,
+          3.0,
+          2.4,
+          4.0
+        ],
+        "Kos W (off Kefalos)": [
+          2.8,
+          3.3,
+          3.7,
+          3.5,
+          2.9,
+          3.1,
+          2.7,
+          5.0
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          4.5,
+          5.1,
+          4.8,
+          4.7,
+          4.7,
+          4.3,
+          4.6,
+          6.5
+        ],
+        "Nisyros–Tilos strait": [
+          2.8,
+          3.0,
+          3.1,
+          3.7,
+          3.2,
+          3.6,
+          3.1,
+          4.4
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          4.5,
+          4.3,
+          4.3,
+          5.0,
+          4.4,
+          4.3,
+          4.4,
+          5.4
+        ],
+        "Symi E (Gialos approach)": [
+          6.7,
+          7.1,
+          6.5,
+          6.5,
+          7.2,
+          6.4,
+          8.0,
+          8.5
+        ],
+        "Rhodes Strait (N tip)": [
+          4.5,
+          3.7,
+          3.7,
+          4.4,
+          5.1,
+          4.1,
+          5.7,
+          4.5
+        ]
+      },
+      "tripExtremes": {
+        "lowValue": 1.1,
+        "lowPlace": "Kea Channel (Lavrion/Makronisos–Kea)",
+        "highValue": 8.5,
+        "highPlace": "Symi E (Gialos approach)"
+      },
+      "placeRange": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          1.1,
+          3.7
+        ],
+        "Kythnos–Syros (open water)": [
+          1.4,
+          4.2
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          1.4,
+          3.9
+        ],
+        "Tinos–Mykonos strait": [
+          1.7,
+          3.8
+        ],
+        "Paros–Naxos channel": [
+          1.8,
+          4.3
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          1.8,
+          4.0
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          2.0,
+          3.7
+        ],
+        "Astypalaia (W approach)": [
+          1.8,
+          3.0
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          1.9,
+          4.0
+        ],
+        "Kos W (off Kefalos)": [
+          2.7,
+          5.0
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          4.3,
+          6.5
+        ],
+        "Nisyros–Tilos strait": [
+          2.8,
+          4.4
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          4.3,
+          5.4
+        ],
+        "Symi E (Gialos approach)": [
+          6.4,
+          8.5
+        ],
+        "Rhodes Strait (N tip)": [
+          3.7,
+          5.7
+        ]
+      },
+      "sourceLabel": "EC46 ensemble mean",
+      "cellNotes": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kythnos–Syros (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tinos–Mykonos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Paros–Naxos channel": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia (W approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos W (off Kefalos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Nisyros–Tilos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Symi E (Gialos approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Rhodes Strait (N tip)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ]
+      }
+    },
+    "temp_lo": {
+      "available": true,
+      "label": "Temp (low)",
+      "unit": "°C",
+      "decimals": 0,
+      "series": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          10.2,
+          10.2,
+          10.2,
+          10.0,
+          10.1,
+          9.9,
+          10.1,
+          10.0
+        ],
+        "Kythnos–Syros (open water)": [
+          12.4,
+          12.4,
+          12.3,
+          12.3,
+          12.6,
+          12.1,
+          12.3,
+          12.4
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          12.6,
+          12.7,
+          12.5,
+          12.5,
+          12.8,
+          12.4,
+          12.6,
+          12.7
+        ],
+        "Tinos–Mykonos strait": [
+          12.3,
+          12.4,
+          12.2,
+          12.2,
+          12.4,
+          12.2,
+          12.4,
+          12.5
+        ],
+        "Paros–Naxos channel": [
+          13.0,
+          13.0,
+          12.7,
+          12.9,
+          13.0,
+          12.9,
+          12.9,
+          13.1
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          13.3,
+          13.4,
+          13.1,
+          13.2,
+          13.5,
+          13.2,
+          13.3,
+          13.4
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          13.4,
+          13.5,
+          13.2,
+          13.3,
+          13.6,
+          13.5,
+          13.4,
+          13.5
+        ],
+        "Astypalaia (W approach)": [
+          13.5,
+          13.5,
+          13.3,
+          13.4,
+          13.7,
+          13.7,
+          13.5,
+          13.6
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          13.3,
+          13.4,
+          13.1,
+          13.2,
+          13.6,
+          13.5,
+          13.3,
+          13.4
+        ],
+        "Kos W (off Kefalos)": [
+          13.9,
+          13.8,
+          13.4,
+          13.7,
+          14.2,
+          13.9,
+          13.7,
+          13.8
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          13.4,
+          13.4,
+          13.0,
+          13.4,
+          13.7,
+          13.5,
+          13.3,
+          13.4
+        ],
+        "Nisyros–Tilos strait": [
+          14.0,
+          13.9,
+          13.7,
+          13.8,
+          14.3,
+          14.1,
+          14.0,
+          13.9
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          13.5,
+          13.5,
+          13.2,
+          13.2,
+          13.6,
+          13.6,
+          13.5,
+          13.5
+        ],
+        "Symi E (Gialos approach)": [
+          12.4,
+          12.6,
+          12.1,
+          12.3,
+          12.6,
+          12.6,
+          12.3,
+          12.5
+        ],
+        "Rhodes Strait (N tip)": [
+          14.0,
+          14.2,
+          13.7,
+          13.9,
+          14.0,
+          14.1,
+          14.0,
+          14.1
+        ]
+      },
+      "tripExtremes": {
+        "lowValue": 9.9,
+        "lowPlace": "Kea Channel (Lavrion/Makronisos–Kea)",
+        "highValue": 14.3,
+        "highPlace": "Nisyros–Tilos strait"
+      },
+      "placeRange": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          9.9,
+          10.2
+        ],
+        "Kythnos–Syros (open water)": [
+          12.1,
+          12.6
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          12.4,
+          12.8
+        ],
+        "Tinos–Mykonos strait": [
+          12.2,
+          12.5
+        ],
+        "Paros–Naxos channel": [
+          12.7,
+          13.1
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          13.1,
+          13.5
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          13.2,
+          13.6
+        ],
+        "Astypalaia (W approach)": [
+          13.3,
+          13.7
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          13.1,
+          13.6
+        ],
+        "Kos W (off Kefalos)": [
+          13.4,
+          14.2
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          13.0,
+          13.7
+        ],
+        "Nisyros–Tilos strait": [
+          13.7,
+          14.3
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          13.2,
+          13.6
+        ],
+        "Symi E (Gialos approach)": [
+          12.1,
+          12.6
+        ],
+        "Rhodes Strait (N tip)": [
+          13.7,
+          14.2
+        ]
+      },
+      "sourceLabel": "EC46 ensemble mean",
+      "cellNotes": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kythnos–Syros (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tinos–Mykonos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Paros–Naxos channel": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia (W approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos W (off Kefalos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Nisyros–Tilos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Symi E (Gialos approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Rhodes Strait (N tip)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ]
+      }
+    },
+    "temp_hi": {
+      "available": true,
+      "label": "Temp (high)",
+      "unit": "°C",
+      "decimals": 0,
+      "series": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          11.9,
+          11.8,
+          11.8,
+          11.9,
+          12.1,
+          11.7,
+          12.0,
+          12.0
+        ],
+        "Kythnos–Syros (open water)": [
+          13.5,
+          13.6,
+          13.4,
+          13.5,
+          13.6,
+          13.6,
+          13.7,
+          13.7
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          13.5,
+          13.6,
+          13.4,
+          13.5,
+          13.6,
+          13.7,
+          13.7,
+          13.7
+        ],
+        "Tinos–Mykonos strait": [
+          13.4,
+          13.4,
+          13.4,
+          13.5,
+          13.7,
+          13.4,
+          13.5,
+          13.6
+        ],
+        "Paros–Naxos channel": [
+          13.8,
+          13.9,
+          13.8,
+          13.8,
+          14.0,
+          14.0,
+          14.0,
+          14.0
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          14.1,
+          14.3,
+          14.2,
+          14.2,
+          14.4,
+          14.4,
+          14.4,
+          14.4
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          14.3,
+          14.3,
+          14.1,
+          14.3,
+          14.5,
+          14.5,
+          14.3,
+          14.3
+        ],
+        "Astypalaia (W approach)": [
+          14.4,
+          14.4,
+          14.2,
+          14.5,
+          14.8,
+          14.6,
+          14.5,
+          14.5
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          14.3,
+          14.3,
+          14.2,
+          14.4,
+          14.7,
+          14.6,
+          14.4,
+          14.3
+        ],
+        "Kos W (off Kefalos)": [
+          14.9,
+          14.9,
+          14.9,
+          15.0,
+          15.3,
+          15.3,
+          15.1,
+          15.0
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          14.8,
+          14.8,
+          14.7,
+          14.8,
+          15.1,
+          15.2,
+          14.8,
+          14.9
+        ],
+        "Nisyros–Tilos strait": [
+          15.0,
+          15.0,
+          14.9,
+          14.9,
+          15.3,
+          15.4,
+          15.1,
+          15.1
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          14.7,
+          14.6,
+          14.5,
+          14.7,
+          15.0,
+          14.9,
+          14.7,
+          14.6
+        ],
+        "Symi E (Gialos approach)": [
+          14.4,
+          14.2,
+          14.1,
+          14.3,
+          14.7,
+          14.5,
+          14.3,
+          14.2
+        ],
+        "Rhodes Strait (N tip)": [
+          15.6,
+          15.4,
+          15.3,
+          15.4,
+          15.7,
+          15.7,
+          15.5,
+          15.4
+        ]
+      },
+      "tripExtremes": {
+        "lowValue": 11.7,
+        "lowPlace": "Kea Channel (Lavrion/Makronisos–Kea)",
+        "highValue": 15.7,
+        "highPlace": "Rhodes Strait (N tip)"
+      },
+      "placeRange": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          11.7,
+          12.1
+        ],
+        "Kythnos–Syros (open water)": [
+          13.4,
+          13.7
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          13.4,
+          13.7
+        ],
+        "Tinos–Mykonos strait": [
+          13.4,
+          13.7
+        ],
+        "Paros–Naxos channel": [
+          13.8,
+          14.0
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          14.1,
+          14.4
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          14.1,
+          14.5
+        ],
+        "Astypalaia (W approach)": [
+          14.2,
+          14.8
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          14.2,
+          14.7
+        ],
+        "Kos W (off Kefalos)": [
+          14.9,
+          15.3
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          14.7,
+          15.2
+        ],
+        "Nisyros–Tilos strait": [
+          14.9,
+          15.4
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          14.5,
+          15.0
+        ],
+        "Symi E (Gialos approach)": [
+          14.1,
+          14.7
+        ],
+        "Rhodes Strait (N tip)": [
+          15.3,
+          15.7
+        ]
+      },
+      "sourceLabel": "EC46 ensemble mean",
+      "cellNotes": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kythnos–Syros (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tinos–Mykonos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Paros–Naxos channel": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia (W approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos W (off Kefalos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Nisyros–Tilos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Symi E (Gialos approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Rhodes Strait (N tip)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ]
+      }
+    },
+    "wind_dir": {
+      "available": true,
+      "type": "direction",
+      "label": "Wind direction",
+      "unit": "",
+      "series": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          "N",
+          "N",
+          "N",
+          "NNW",
+          "NNW",
+          "NNW",
+          "NNW",
+          "NNW"
+        ],
+        "Kythnos–Syros (open water)": [
+          "N",
+          "N",
+          "N",
+          "N",
+          "NNW",
+          "N",
+          "NNW",
+          "NNW"
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          "NNW",
+          "N",
+          "N",
+          "N",
+          "NNW",
+          "N",
+          "NNW",
+          "NNW"
+        ],
+        "Tinos–Mykonos strait": [
+          "NNW",
+          "NNW",
+          "N",
+          "NNW",
+          "NNW",
+          "NNW",
+          "NNW",
+          "NNW"
+        ],
+        "Paros–Naxos channel": [
+          "NNW",
+          "NNW",
+          "N",
+          "NNW",
+          "NNW",
+          "NNW",
+          "NW",
+          "NW"
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          "NNW",
+          "NNW",
+          "NNW",
+          "NNW",
+          "NW",
+          "NNW",
+          "NW",
+          "NW"
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          "NW",
+          "NW",
+          "NNW",
+          "NW",
+          "NW",
+          "NW",
+          "NW",
+          "NW"
+        ],
+        "Astypalaia (W approach)": [
+          "NW",
+          "NW",
+          "NNW",
+          "NW",
+          "NW",
+          "NW",
+          "NW",
+          "WNW"
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          "NW",
+          "NW",
+          "NNW",
+          "NW",
+          "NW",
+          "NW",
+          "NW",
+          "NW"
+        ],
+        "Kos W (off Kefalos)": [
+          "NW",
+          "NW",
+          "NNW",
+          "NW",
+          "WNW",
+          "NW",
+          "NW",
+          "WNW"
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          "WNW",
+          "WNW",
+          "NW",
+          "NW",
+          "W",
+          "WNW",
+          "WNW",
+          "WNW"
+        ],
+        "Nisyros–Tilos strait": [
+          "WNW",
+          "WNW",
+          "NW",
+          "WNW",
+          "WNW",
+          "WNW",
+          "WNW",
+          "WNW"
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          "WNW",
+          "WNW",
+          "NW",
+          "NW",
+          "W",
+          "WNW",
+          "WNW",
+          "W"
+        ],
+        "Symi E (Gialos approach)": [
+          "NW",
+          "WNW",
+          "N",
+          "NE",
+          "SW",
+          "WNW",
+          "NW",
+          "W"
+        ],
+        "Rhodes Strait (N tip)": [
+          "NNW",
+          "WNW",
+          "NNW",
+          "ENE",
+          "SW",
+          "WNW",
+          "WNW",
+          "WSW"
+        ]
+      },
+      "predominant": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": "NNW",
+        "Kythnos–Syros (open water)": "N",
+        "Central Cyclades (Syros–Mykonos–Paros basin)": "N",
+        "Tinos–Mykonos strait": "NNW",
+        "Paros–Naxos channel": "NNW",
+        "Small Cyclades (Koufonisia–Amorgos)": "NNW",
+        "Amorgos–Astypalaia crossing (open water)": "NW",
+        "Astypalaia (W approach)": "NW",
+        "Astypalaia–Kos crossing (open water)": "NW",
+        "Kos W (off Kefalos)": "NW",
+        "Kos–Nisyros channel (Kos S-coast lee)": "WNW",
+        "Nisyros–Tilos strait": "WNW",
+        "Tilos–Symi (open water S of Datça)": "WNW",
+        "Symi E (Gialos approach)": "NW",
+        "Rhodes Strait (N tip)": "WNW"
+      },
+      "sourceLabel": "EC46 ensemble mean",
+      "cellNotes": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kythnos–Syros (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tinos–Mykonos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Paros–Naxos channel": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia (W approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos W (off Kefalos)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Nisyros–Tilos strait": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Symi E (Gialos approach)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ],
+        "Rhodes Strait (N tip)": [
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency",
+          "EC46 ensemble-mean fill-in (medium-range models don't reach this date yet) -- smoothed regime tendency"
+        ]
+      },
+      "flags": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Kythnos–Syros (open water)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Tinos–Mykonos strait": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Paros–Naxos channel": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Astypalaia (W approach)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Kos W (off Kefalos)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Nisyros–Tilos strait": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Symi E (Gialos approach)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "Rhodes Strait (N tip)": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "dirSpread": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "perModel": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "gustSpan": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "windSpan": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "disagreeNotes": {},
+      "dirPerModel": {
+        "Kea Channel (Lavrion/Makronisos–Kea)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kythnos–Syros (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Central Cyclades (Syros–Mykonos–Paros basin)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tinos–Mykonos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Paros–Naxos channel": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Small Cyclades (Koufonisia–Amorgos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Amorgos–Astypalaia crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia (W approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Astypalaia–Kos crossing (open water)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos W (off Kefalos)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Kos–Nisyros channel (Kos S-coast lee)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Nisyros–Tilos strait": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Tilos–Symi (open water S of Datça)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Symi E (Gialos approach)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Rhodes Strait (N tip)": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "wave": {
+      "available": false,
+      "label": "Wave height (Hs)",
+      "unit": "m",
+      "opensNote": "Sea state opens ~2026-12-30 — rerun the forecast script closer to the trip"
+    },
+    "period": {
+      "available": false,
+      "label": "Wave period",
+      "unit": "s",
+      "opensNote": "Sea state opens ~2026-12-30 — rerun the forecast script closer to the trip"
+    },
+    "wave_dir": {
+      "available": false,
+      "label": "Wave direction",
+      "unit": "",
+      "opensNote": "Sea state opens ~2026-12-30 — rerun the forecast script closer to the trip"
+    },
+    "poseidon_wind": {
+      "available": false,
+      "label": "Wind (mean)",
+      "unit": "kt",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_wind_max": {
+      "available": false,
+      "label": "Wind (max)",
+      "unit": "kt",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_rain": {
+      "available": false,
+      "label": "Rain",
+      "unit": "mm",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_temp_lo": {
+      "available": false,
+      "label": "Temp (low)",
+      "unit": "°C",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_temp_hi": {
+      "available": false,
+      "label": "Temp (high)",
+      "unit": "°C",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_wave": {
+      "available": false,
+      "label": "Wave height",
+      "unit": "m",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_wind_dir": {
+      "available": false,
+      "label": "Wind direction",
+      "unit": "",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_wave_dir": {
+      "available": false,
+      "label": "Wave direction",
+      "unit": "",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    }
+  },
+  "sailingSummary": null,
+  "pageTitle": "Lavrion → Rhodes Forecast",
+  "eyebrow": "Cyclades & Dodecanese · sailing forecast 16-23 Apr",
+  "heading": "Lavrion · Syros · Naxos · Amorgos · Astypalaia · Kos · Symi · Rhodes",
+  "labels": {
+    "Kea Channel (Lavrion/Makronisos–Kea)": {
+      "short": "Kea Ch.",
+      "shortMobile": "KeC"
+    },
+    "Kythnos–Syros (open water)": {
+      "short": "Kythnos–Syros",
+      "shortMobile": "KSy"
+    },
+    "Central Cyclades (Syros–Mykonos–Paros basin)": {
+      "short": "Central Cyc.",
+      "shortMobile": "CeC"
+    },
+    "Tinos–Mykonos strait": {
+      "short": "Tinos–Myk.",
+      "shortMobile": "TiM"
+    },
+    "Paros–Naxos channel": {
+      "short": "Paros–Naxos",
+      "shortMobile": "PNx"
+    },
+    "Small Cyclades (Koufonisia–Amorgos)": {
+      "short": "Small Cyc.",
+      "shortMobile": "SmC"
+    },
+    "Amorgos–Astypalaia crossing (open water)": {
+      "short": "Amorgos–Ast.",
+      "shortMobile": "AmA"
+    },
+    "Astypalaia (W approach)": {
+      "short": "Astyp.",
+      "shortMobile": "Ast"
+    },
+    "Astypalaia–Kos crossing (open water)": {
+      "short": "Ast.–Kos",
+      "shortMobile": "AKo"
+    },
+    "Kos W (off Kefalos)": {
+      "short": "Kos W",
+      "shortMobile": "KoW"
+    },
+    "Kos–Nisyros channel (Kos S-coast lee)": {
+      "short": "Kos–Nisyros",
+      "shortMobile": "KNi"
+    },
+    "Nisyros–Tilos strait": {
+      "short": "Nisyros–Tilos",
+      "shortMobile": "NTi"
+    },
+    "Tilos–Symi (open water S of Datça)": {
+      "short": "Tilos–Symi",
+      "shortMobile": "TSy"
+    },
+    "Symi E (Gialos approach)": {
+      "short": "Symi",
+      "shortMobile": "Sym"
+    },
+    "Rhodes Strait (N tip)": {
+      "short": "Rhodes",
+      "shortMobile": "Rho"
+    }
+  },
+  "mediumModelsLabel": "ECMWF IFS / NOAA GFS / DWD ICON",
+  "spreadWindKt": 6,
+  "spreadDirDeg": 45,
+  "dirFlagMinWindKt": 5,
+  "charts": [],
+  "convection": {
+    "2027-01-21": {
+      "cape": null,
+      "t850": null,
+      "sst": 18.8,
+      "sstCarriedForward": true,
+      "delta": null
+    },
+    "2027-01-17": {
+      "cape": null,
+      "t850": null,
+      "sst": 18.8,
+      "sstCarriedForward": true,
+      "delta": null
+    },
+    "2027-01-16": {
+      "cape": null,
+      "t850": null,
+      "sst": 18.8,
+      "sstCarriedForward": true,
+      "delta": null
+    },
+    "2027-01-20": {
+      "cape": null,
+      "t850": null,
+      "sst": 18.8,
+      "sstCarriedForward": true,
+      "delta": null
+    },
+    "2027-01-14": {
+      "cape": null,
+      "t850": null,
+      "sst": 18.8,
+      "sstCarriedForward": true,
+      "delta": null
+    },
+    "2027-01-19": {
+      "cape": null,
+      "t850": null,
+      "sst": 18.8,
+      "sstCarriedForward": true,
+      "delta": null
+    },
+    "2027-01-15": {
+      "cape": null,
+      "t850": null,
+      "sst": 18.8,
+      "sstCarriedForward": true,
+      "delta": null
+    },
+    "2027-01-18": {
+      "cape": null,
+      "t850": null,
+      "sst": 18.8,
+      "sstCarriedForward": true,
+      "delta": null
+    }
+  },
+  "officialSources": [
+    {
+      "label": "HNMS marine forecast (Greek seas)",
+      "url": "https://www.emy.gr/en/marine?area=greek-seas"
+    },
+    {
+      "label": "HNMS marine warnings",
+      "url": "https://www.emy.gr/en/warnings?tab=sea-regions"
+    },
+    {
+      "label": "HCMR Poseidon sea forecasts",
+      "url": "https://poseidon.hcmr.gr"
+    },
+    {
+      "label": "Navtex 518 kHz — Iraklion (H)"
+    },
+    {
+      "label": "VHF Ch 16 — coast-station weather bulletins are announced here"
+    }
+  ],
+  "spotCoords": {
+    "Kea Channel (Lavrion/Makronisos–Kea)": [
+      37.65,
+      24.2
+    ],
+    "Kythnos–Syros (open water)": [
+      37.45,
+      24.65
+    ],
+    "Central Cyclades (Syros–Mykonos–Paros basin)": [
+      37.35,
+      25.05
+    ],
+    "Tinos–Mykonos strait": [
+      37.53,
+      25.27
+    ],
+    "Paros–Naxos channel": [
+      37.06,
+      25.32
+    ],
+    "Small Cyclades (Koufonisia–Amorgos)": [
+      36.9,
+      25.72
+    ],
+    "Amorgos–Astypalaia crossing (open water)": [
+      36.75,
+      26.0
+    ],
+    "Astypalaia (W approach)": [
+      36.55,
+      26.2
+    ],
+    "Astypalaia–Kos crossing (open water)": [
+      36.58,
+      26.55
+    ],
+    "Kos W (off Kefalos)": [
+      36.7,
+      26.81
+    ],
+    "Kos–Nisyros channel (Kos S-coast lee)": [
+      36.71,
+      27.15
+    ],
+    "Nisyros–Tilos strait": [
+      36.52,
+      27.3
+    ],
+    "Tilos–Symi (open water S of Datça)": [
+      36.5,
+      27.62
+    ],
+    "Symi E (Gialos approach)": [
+      36.58,
+      27.9
+    ],
+    "Rhodes Strait (N tip)": [
+      36.52,
+      28.22
+    ]
+  },
+  "timezone": "Europe/Athens",
+  "cardSummaries": {}
+}

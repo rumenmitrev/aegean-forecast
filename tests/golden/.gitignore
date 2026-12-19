@@ -1,0 +1,4 @@
+# root .gitignore ignores these names everywhere; the golden fixtures must be tracked
+!dashboard.html
+!charts/
+!site/

@@ -1,0 +1,44 @@
+"""Scenario definitions (data only). See README.md.
+
+Fields
+  instant      frozen clock (ISO with offset)
+  area         overrides applied to the real area.json text; "today+N" is
+               resolved against the instant's calendar date
+  ai_mode_env  value for the AI_MODE env var (None = unset)
+  claude_key   True -> ANTHROPIC_API_KEY=fake-test-key in the subprocess
+  cassette     name of tests/golden/cassettes/<name>.json.gz (None = empty)
+  record       True -> `record` captures this cassette from the live network
+  seed         name of tests/golden/seeds/<name>/ holding runs.csv / charts/ /
+               history/ to pre-populate (None = start empty)
+  inject       failure injection (replay only): http500_spot (spot name from
+               area.json; its coordinates -> HTTP 500) and
+               connection_error_hosts
+  make_seed    (bless only) store this scenario's final runs.csv/charts/ as
+               seeds/<make_seed>/
+"""
+INSTANT = "2026-12-20T09:30:00+02:00"
+
+SCENARIOS = {
+    "full_first": dict(
+        instant=INSTANT, area={"trip_start": "today+3", "trip_end": "today+10", "ai": "on"},
+        ai_mode_env=None, claude_key=True, cassette="full_first", record=True,
+        seed=None, make_seed="full_first_state"),
+    "full_second": dict(
+        instant=INSTANT, area={"trip_start": "today+3", "trip_end": "today+10", "ai": "on"},
+        ai_mode_env=None, claude_key=True, cassette="full_first", record=False,
+        seed="full_first_state"),
+    "full_ai_off": dict(
+        instant=INSTANT, area={"trip_start": "today+3", "trip_end": "today+10", "ai": "on"},
+        ai_mode_env="off", claude_key=False, cassette="full_first", record=False, seed=None),
+    "ec46_only": dict(
+        instant=INSTANT, area={"trip_start": "today+25", "trip_end": "today+32", "ai": "auto"},
+        ai_mode_env=None, claude_key=True, cassette="ec46_only", record=True, seed=None),
+    "far": dict(
+        instant=INSTANT, area={},
+        ai_mode_env=None, claude_key=True, cassette=None, record=False, seed=None),
+    "degraded": dict(
+        instant=INSTANT, area={"trip_start": "today+3", "trip_end": "today+10", "ai": "on"},
+        ai_mode_env=None, claude_key=True, cassette="full_first", record=False, seed=None,
+        inject={"http500_spot": "Kos W (off Kefalos)",
+                "connection_error_hosts": ["charts.ecmwf.int"]}),
+}

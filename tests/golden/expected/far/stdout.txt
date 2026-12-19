@@ -1,0 +1,17 @@
+Today 2026-12-20, trip starts in 117 days.
+AI summaries: Claude on auto, waits for the medium-range forecast (<= 15 days out; trip is 117 days out).
+
+ECMWF EC46 extended range (46-day) will start covering the trip from ~2027-03-01.
+
+Medium-range consensus (ECMWF IFS / NOAA GFS / DWD ICON) will start covering the trip from ~2027-04-01.
+
+Sea state (wave height/period/direction) will start covering the trip from ~2027-04-01.
+
+ECMWF official synoptic charts open up around 9-10 days out.
+
+HCMR Poseidon regional forecast (unofficial) will start covering the trip from ~2027-04-01 (its actual short horizon may be much narrower -- checked at that point).
+
+Generating per-card summaries...
+
+Dashboard written to <TREE>/dashboard.html (publish dir: <TREE>/site/)
+Published by the GitHub Actions 'pages' job to: https://rumenmitrev.github.io/aegean-forecast/

@@ -1,0 +1,590 @@
+Today 2026-12-20, trip starts in 3 days.
+AI summaries: enabled (area.json "ai" = on).
+
+##### ECMWF EC46 sub-seasonal, 51-member ENSEMBLE MEAN (36 km) #####
+Ensemble mean smooths out fronts. Read wind as 'regime tendency', not a forecast.
+
+=== 2026-12-23 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi
+Kea Channel (Lavrion/Makronisos–Kea)              11    13    20  SSW    1.4    14    16
+Kythnos–Syros (open water)                        13    16    24  SSW    1.3    16    16
+Central Cyclades (Syros–Mykonos–Paros basin)      12    14    22  S      0.8    16    17
+Tinos–Mykonos strait                              11    14    20  S      0.8    16    17
+Paros–Naxos channel                               12    16    22  S      0.8    16    17
+Small Cyclades (Koufonisia–Amorgos)               13    18    26  S      1.6    17    18
+Amorgos–Astypalaia crossing (open water)          14    19    27  S      1.7    17    18
+Astypalaia (W approach)                           15    18    26  SSE    2.8    17    18
+Astypalaia–Kos crossing (open water)              16    20    28  SSE    3.2    16    18
+Kos W (off Kefalos)                               20    23    32  SSE    5.6    17    18
+Kos–Nisyros channel (Kos S-coast lee)             24    26    36  SSE    8.3    17    18
+Nisyros–Tilos strait                              20    22    31  SSE    3.6    17    18
+Tilos–Symi (open water S of Datça)                21    23    32  SE     3.7    17    18
+Symi E (Gialos approach)                          23    24    33  SE     8.4    16    18
+Rhodes Strait (N tip)                             21    22    31  SE     2.3    18    19
+RANGE                                          11-24 13-26 20-36      0.8-8.4 14-18 16-19
+  wind: Kea Channel (Lavrion/Makronisos–Kea) 11kt (calmest) -- Kos–Nisyros channel (Kos S-coast lee) 24kt (windiest)
+
+=== 2026-12-24 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi
+Kea Channel (Lavrion/Makronisos–Kea)               5     5    18  SSE    9.2    13    15
+Kythnos–Syros (open water)                         8     9    19  S      4.8    14    16
+Central Cyclades (Syros–Mykonos–Paros basin)      11    13    20  S      3.0    15    17
+Tinos–Mykonos strait                              12    14    22  S      3.0    15    17
+Paros–Naxos channel                               14    16    23  S      2.3    15    17
+Small Cyclades (Koufonisia–Amorgos)               16    18    26  S      2.3    16    18
+Amorgos–Astypalaia crossing (open water)          18    19    28  S      1.8    16    18
+Astypalaia (W approach)                           17    18    27  SSE    1.5    16    17
+Astypalaia–Kos crossing (open water)              19    20    29  SSE    2.2    16    18
+Kos W (off Kefalos)                               22    23    33  SSE    4.1    17    18
+Kos–Nisyros channel (Kos S-coast lee)             24    26    37  SSE    4.4    17    18
+Nisyros–Tilos strait                              20    22    32  SSE    2.6    17    18
+Tilos–Symi (open water S of Datça)                21    23    33  SE     2.1    17    18
+Symi E (Gialos approach)                          22    24    35  SE     3.8    17    18
+Rhodes Strait (N tip)                             21    23    32  SE     1.8    18    19
+RANGE                                           5-24  5-26 18-37      1.5-9.2 13-18 15-19
+  wind: Kea Channel (Lavrion/Makronisos–Kea) 5kt (calmest) -- Kos–Nisyros channel (Kos S-coast lee) 24kt (windiest)
+
+=== 2026-12-25 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi
+Kea Channel (Lavrion/Makronisos–Kea)               7     9    18  NNW    3.2    12    14
+Kythnos–Syros (open water)                         7    10    22  NNW    3.2    14    15
+Central Cyclades (Syros–Mykonos–Paros basin)       6    10    21  NW     3.4    14    16
+Tinos–Mykonos strait                               5     8    19  WNW    2.7    14    16
+Paros–Naxos channel                                5     8    19  WNW    2.8    15    16
+Small Cyclades (Koufonisia–Amorgos)                5     7    18  W      2.3    15    17
+Amorgos–Astypalaia crossing (open water)           5     6    18  WSW    1.9    16    17
+Astypalaia (W approach)                            5     7    18  SW     1.6    16    17
+Astypalaia–Kos crossing (open water)               5     7    19  SW     2.6    16    17
+Kos W (off Kefalos)                                7    10    23  SSW    3.2    16    18
+Kos–Nisyros channel (Kos S-coast lee)              9    12    24  S      5.7    16    18
+Nisyros–Tilos strait                               8    11    22  SSW    2.5    17    18
+Tilos–Symi (open water S of Datça)                 8    10    22  S      3.7    16    17
+Symi E (Gialos approach)                           8    11    23  SSE    7.4    16    17
+Rhodes Strait (N tip)                              7     9    21  SSE    3.0    17    18
+RANGE                                            5-9  6-12 18-24      1.6-7.4 12-17 14-18
+  wind: Amorgos–Astypalaia crossing (open water) 5kt (calmest) -- Kos–Nisyros channel (Kos S-coast lee) 9kt (windiest)
+
+=== 2026-12-26 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi
+Kea Channel (Lavrion/Makronisos–Kea)               9    12    25  NNE    3.3    12    13
+Kythnos–Syros (open water)                        11    14    28  NNE    3.5    13    15
+Central Cyclades (Syros–Mykonos–Paros basin)      10    12    26  N      2.6    14    15
+Tinos–Mykonos strait                               8     9    23  N      2.4    14    15
+Paros–Naxos channel                                8     8    24  N      3.5    14    15
+Small Cyclades (Koufonisia–Amorgos)                7     8    23  N      2.7    14    16
+Amorgos–Astypalaia crossing (open water)           6     7    22  NNW    2.8    15    16
+Astypalaia (W approach)                            5     6    21  NNW    2.2    15    16
+Astypalaia–Kos crossing (open water)               6     6    22  NNW    2.9    15    16
+Kos W (off Kefalos)                                4     5    21  NW     4.3    15    17
+Kos–Nisyros channel (Kos S-coast lee)              3     4    20  NW     6.0    15    17
+Nisyros–Tilos strait                               4     5    20  NW     3.4    15    17
+Tilos–Symi (open water S of Datça)                 3     4    18  WNW    4.5    15    17
+Symi E (Gialos approach)                           2     2    18  NW     7.5    14    16
+Rhodes Strait (N tip)                              2     2    16  W      6.0    16    18
+RANGE                                           2-11  2-14 16-28      2.2-7.5 12-16 13-18
+  wind: Rhodes Strait (N tip) 2kt (calmest) -- Kythnos–Syros (open water) 11kt (windiest)
+
+=== 2026-12-27 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi
+Kea Channel (Lavrion/Makronisos–Kea)              14    16    27  NNE    9.9    11    12
+Kythnos–Syros (open water)                        15    17    31  NNE   10.1    13    14
+Central Cyclades (Syros–Mykonos–Paros basin)      13    14    28  NNE    7.9    13    14
+Tinos–Mykonos strait                              10    12    25  NNE    7.7    13    14
+Paros–Naxos channel                                9    12    27  NNE    7.7    13    15
+Small Cyclades (Koufonisia–Amorgos)                8    10    26  N      8.8    14    15
+Amorgos–Astypalaia crossing (open water)           6     8    24  N      8.7    14    15
+Astypalaia (W approach)                            4     7    23  N      6.4    14    15
+Astypalaia–Kos crossing (open water)               4     6    24  N      8.6    14    15
+Kos W (off Kefalos)                                3     4    24  NNE   10.1    14    16
+Kos–Nisyros channel (Kos S-coast lee)              3     4    23  ENE   12.4    14    16
+Nisyros–Tilos strait                               2     3    22  N      8.5    14    16
+Tilos–Symi (open water S of Datça)                 2     3    20  E     11.0    14    16
+Symi E (Gialos approach)                           3     6    21  E     13.3    14    15
+Rhodes Strait (N tip)                              3     5    18  ESE   12.3    15    17
+RANGE                                           2-15  3-17 18-31      6.4-13.3 11-15 12-17
+  wind: Nisyros–Tilos strait 2kt (calmest) -- Kythnos–Syros (open water) 15kt (windiest)
+
+=== 2026-12-28 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi
+Kea Channel (Lavrion/Makronisos–Kea)              12    12    25  N      3.8    11    12
+Kythnos–Syros (open water)                        14    15    29  N      3.9    13    14
+Central Cyclades (Syros–Mykonos–Paros basin)      13    13    26  N      3.8    13    14
+Tinos–Mykonos strait                              11    11    24  N      3.7    13    14
+Paros–Naxos channel                               11    12    25  N      5.7    13    14
+Small Cyclades (Koufonisia–Amorgos)               10    11    25  N      5.7    14    15
+Amorgos–Astypalaia crossing (open water)           9    11    24  N      5.9    14    15
+Astypalaia (W approach)                            7    10    22  NNW    4.5    14    15
+Astypalaia–Kos crossing (open water)               7    10    23  N      5.3    14    15
+Kos W (off Kefalos)                                6     8    22  NNW    6.8    14    16
+Kos–Nisyros channel (Kos S-coast lee)              3     6    20  N      9.2    14    16
+Nisyros–Tilos strait                               4     8    21  NNW    6.5    14    16
+Tilos–Symi (open water S of Datça)                 2     5    19  NNW    8.2    14    15
+Symi E (Gialos approach)                           2     4    19  ENE   11.7    13    15
+Rhodes Strait (N tip)                              2     2    17  E      9.8    15    16
+RANGE                                           2-14  2-15 17-29      3.7-11.7 11-15 12-16
+  wind: Rhodes Strait (N tip) 2kt (calmest) -- Kythnos–Syros (open water) 14kt (windiest)
+
+=== 2026-12-29 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi
+Kea Channel (Lavrion/Makronisos–Kea)              10    10    21  N      1.5    11    12
+Kythnos–Syros (open water)                        12    12    26  N      1.6    13    14
+Central Cyclades (Syros–Mykonos–Paros basin)      12    12    25  N      1.5    13    14
+Tinos–Mykonos strait                              10    11    23  N      1.7    13    14
+Paros–Naxos channel                               11    11    25  N      1.8    14    14
+Small Cyclades (Koufonisia–Amorgos)               11    11    25  NNW    2.4    14    15
+Amorgos–Astypalaia crossing (open water)          11    11    25  NNW    3.2    14    15
+Astypalaia (W approach)                           10    11    23  NNW    2.5    14    15
+Astypalaia–Kos crossing (open water)              10    11    24  NNW    2.9    14    15
+Kos W (off Kefalos)                                8     9    24  NNW    2.8    14    16
+Kos–Nisyros channel (Kos S-coast lee)              6     7    22  NNW    4.1    14    15
+Nisyros–Tilos strait                               8     8    22  NW     2.7    14    16
+Tilos–Symi (open water S of Datça)                 5     6    19  NW     3.2    14    15
+Symi E (Gialos approach)                           3     4    18  NNW    5.1    13    15
+Rhodes Strait (N tip)                              2     2    15  NW     3.9    15    16
+RANGE                                           2-12  2-12 15-26      1.5-5.1 11-15 12-16
+  wind: Rhodes Strait (N tip) 2kt (calmest) -- Kythnos–Syros (open water) 12kt (windiest)
+
+=== 2026-12-30 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi
+Kea Channel (Lavrion/Makronisos–Kea)               5     6    19  N      1.4    11    13
+Kythnos–Syros (open water)                         7     9    24  N      1.3    13    14
+Central Cyclades (Syros–Mykonos–Paros basin)       8     9    24  N      1.0    13    14
+Tinos–Mykonos strait                               7     9    22  NNW    1.0    13    14
+Paros–Naxos channel                                8     9    24  NNW    1.6    14    14
+Small Cyclades (Koufonisia–Amorgos)                8    10    24  NNW    2.0    14    15
+Amorgos–Astypalaia crossing (open water)           8    10    24  NNW    2.8    14    15
+Astypalaia (W approach)                            8     9    22  NNW    2.4    14    15
+Astypalaia–Kos crossing (open water)               8    10    23  NNW    2.6    14    15
+Kos W (off Kefalos)                                6     8    23  NNW    3.1    15    16
+Kos–Nisyros channel (Kos S-coast lee)              4     5    22  NW     4.7    14    16
+Nisyros–Tilos strait                               6     7    22  NW     2.8    15    16
+Tilos–Symi (open water S of Datça)                 3     4    19  NW     3.6    14    16
+Symi E (Gialos approach)                           2     2    18  NNW    6.7    14    15
+Rhodes Strait (N tip)                              2     2    16  NW     4.0    15    16
+RANGE                                            2-8  2-10 16-24      1.0-6.7 11-15 13-16
+  wind: Rhodes Strait (N tip) 2kt (calmest) -- Small Cyclades (Koufonisia–Amorgos) 8kt (windiest)
+
+>>> EC46 extended range: 2026-12-23 to 2026-12-30 <<<
+wind: Rhodes Strait (N tip) calmest at 2kt, Kos–Nisyros channel (Kos S-coast lee) windiest at 24kt over the week
+gust: up to 37kt at Kos–Nisyros channel (Kos S-coast lee)
+rain 4.3 mm/day area average, temp 15-16C area average
+
+##### Medium-range consensus: mean of ECMWF IFS / NOAA GFS / DWD ICON #####
+Each model sampled over a ~33x27km kernel (3x3 grid, 0.15 deg step) around every spot, not one point. Wind/temp/rain/direction = kernel mean; gust = kernel max, then worst case across the models. Flag = models disagree on wind (>6kt spread) or direction (>45deg spread, wind >= 5kt). Per-model detail is in runs.csv.
+
+=== 2026-12-23 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi  Flag
+Kea Channel (Lavrion/Makronisos–Kea)               7    11    21  SSE    1.0    15    16  ⚠ dir
+Kythnos–Syros (open water)                         9    12    20  SSE    1.1    16    17  ⚠ dir
+Central Cyclades (Syros–Mykonos–Paros basin)    6-13    13    24  SSE    1.5    16    17  ⚠ wind
+Tinos–Mykonos strait                            6-16    14    26  SSE    2.3    16    17  ⚠ wind
+Paros–Naxos channel                             7-16    15    27  SSE    1.1    15    17  ⚠ wind
+Small Cyclades (Koufonisia–Amorgos)             9-21    19    30  SSE    2.1    16    17  ⚠ wind
+Amorgos–Astypalaia crossing (open water)       11-22    20    32  SSE    1.9    16    17  ⚠ wind
+Astypalaia (W approach)                        13-22    21    32  SE     1.2    17    18  ⚠ wind
+Astypalaia–Kos crossing (open water)           15-24    22    33  SE     1.9    17    18  ⚠ wind
+Kos W (off Kefalos)                            13-25    22    35  SE     2.1    17    18  ⚠ wind
+Kos–Nisyros channel (Kos S-coast lee)           9-21    19    34  SE     1.0    17    18  ⚠ wind
+Nisyros–Tilos strait                           11-23    20    32  SE     0.7    17    18  ⚠ wind
+Tilos–Symi (open water S of Datça)             10-19    18    32  SE     0.2    17    18  ⚠ wind
+Symi E (Gialos approach)                        9-23    20    36  SE     0.3    17    18  ⚠ wind
+Rhodes Strait (N tip)                          11-23    22    39  SE     0.3    17    18  ⚠ wind
+RANGE                                           7-20 11-22 20-39      0.2-2.3 15-17 16-18
+  wind: Kea Channel (Lavrion/Makronisos–Kea) 7kt (calmest) -- Kos W (off Kefalos) 20kt (windiest)
+  15/15 spots flagged for model disagreement
+
+=== 2026-12-24 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi  Flag
+Kea Channel (Lavrion/Makronisos–Kea)              10    16    26  NE    10.0    14    16  ⚠ dir
+Kythnos–Syros (open water)                        11    17    29  ENE    9.8    15    17  ⚠ dir
+Central Cyclades (Syros–Mykonos–Paros basin)      12    16    28  E      7.6    15    17  ⚠ dir
+Tinos–Mykonos strait                            8-19    16    32  E      8.9    15    17  ⚠ wind+dir
+Paros–Naxos channel                             9-17    17    33  ESE    4.3    15    17  ⚠ wind+dir
+Small Cyclades (Koufonisia–Amorgos)            12-20    20    31  SE     2.4    16    18  ⚠ wind+dir
+Amorgos–Astypalaia crossing (open water)       13-22    22    32  SE     1.7    16    18  ⚠ wind+dir
+Astypalaia (W approach)                        16-22    23    33  SE     0.9    16    18  ⚠ wind+dir
+Astypalaia–Kos crossing (open water)           14-25    24    34  SE     0.4    16    18  ⚠ wind
+Kos W (off Kefalos)                            11-25    23    36  SE     0.6    16    19  ⚠ wind
+Kos–Nisyros channel (Kos S-coast lee)          10-22    22    36  SE     0.5    16    19  ⚠ wind
+Nisyros–Tilos strait                           12-24    24    44  SE     0.4    17    19  ⚠ wind
+Tilos–Symi (open water S of Datça)             13-22    22    44  SE     0.1    17    19  ⚠ wind
+Symi E (Gialos approach)                       10-25    24    42  SE     0.1    17    19  ⚠ wind
+Rhodes Strait (N tip)                           9-24    25    43  ESE    0.2    17    19  ⚠ wind
+RANGE                                          10-19 16-25 26-44      0.1-10.0 14-17 16-19
+  wind: Kea Channel (Lavrion/Makronisos–Kea) 10kt (calmest) -- Astypalaia–Kos crossing (open water) 19kt (windiest)
+  15/15 spots flagged for model disagreement
+
+=== 2026-12-25 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi  Flag
+Kea Channel (Lavrion/Makronisos–Kea)            7-18    19    30  N      4.1    13    14  ⚠ wind+dir
+Kythnos–Syros (open water)                      9-17    18    29  N      6.7    14    15  ⚠ wind+dir
+Central Cyclades (Syros–Mykonos–Paros basin)       9    16    24  N      5.6    14    16  ⚠ dir
+Tinos–Mykonos strait                              10    17    27  N      6.4    14    16  ⚠ dir
+Paros–Naxos channel                                8    16    28  -      2.5    14    16  ⚠ dir
+Small Cyclades (Koufonisia–Amorgos)                9    17    31  -      1.1    15    17  ⚠ dir
+Amorgos–Astypalaia crossing (open water)          11    19    32  -      1.0    15    17  ⚠ dir
+Astypalaia (W approach)                           12    18    33  WSW    1.0    16    17  ⚠ dir
+Astypalaia–Kos crossing (open water)            9-17    19    34  WSW    1.0    16    18  ⚠ wind+dir
+Kos W (off Kefalos)                             9-17    20    33  SW     1.8    16    18  ⚠ wind+dir
+Kos–Nisyros channel (Kos S-coast lee)             12    21    35  SSW    2.5    16    18  ⚠ dir
+Nisyros–Tilos strait                           10-17    21    46  SW     1.7    16    18  ⚠ wind+dir
+Tilos–Symi (open water S of Datça)             10-17    20    46  SSW    2.1    16    18  ⚠ wind+dir
+Symi E (Gialos approach)                        9-19    22    40  S      2.9    16    19  ⚠ wind+dir
+Rhodes Strait (N tip)                           8-21    24    46  S      3.4    16    19  ⚠ wind+dir
+RANGE                                           8-15 16-24 24-46      1.0-6.7 13-16 14-19
+  wind: Paros–Naxos channel 8kt (calmest) -- Rhodes Strait (N tip) 15kt (windiest)
+  15/15 spots flagged for model disagreement
+
+=== 2026-12-26 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi  Flag
+Kea Channel (Lavrion/Makronisos–Kea)           15-22    24    41  NNE    9.2    12    14  ⚠ wind
+Kythnos–Syros (open water)                     10-22    24    40  NNE    9.3    12    14  ⚠ wind+dir
+Central Cyclades (Syros–Mykonos–Paros basin)    9-22    23    38  NNE    6.4    12    15  ⚠ wind+dir
+Tinos–Mykonos strait                            8-24    22    38  NNE    5.5    12    15  ⚠ wind+dir
+Paros–Naxos channel                             7-21    21    36  NNE    4.8    12    15  ⚠ wind+dir
+Small Cyclades (Koufonisia–Amorgos)             9-21    21    34  -      6.2    13    16  ⚠ wind+dir
+Amorgos–Astypalaia crossing (open water)       10-21    22    34  -      5.9    13    16  ⚠ wind+dir
+Astypalaia (W approach)                         9-20    22    34  -      4.9    13    16  ⚠ wind+dir
+Astypalaia–Kos crossing (open water)            9-18    21    33  -      4.9    13    17  ⚠ wind+dir
+Kos W (off Kefalos)                             8-16    20    30  -      5.3    13    17  ⚠ wind+dir
+Kos–Nisyros channel (Kos S-coast lee)              9    15    23  -      6.0    13    16  ⚠ dir
+Nisyros–Tilos strait                            6-13    15    26  -      4.9    13    17  ⚠ wind+dir
+Tilos–Symi (open water S of Datça)              4-11    12    27  -      6.1    14    17  ⚠ wind+dir
+Symi E (Gialos approach)                        4-10    14    27  -      8.2    14    17  ⚠ wind+dir
+Rhodes Strait (N tip)                              8    14    24  -     12.4    14    17  ⚠ dir
+RANGE                                           7-19 12-24 23-41      4.8-12.4 12-14 14-17
+  wind: Symi E (Gialos approach) 7kt (calmest) -- Kea Channel (Lavrion/Makronisos–Kea) 19kt (windiest)
+  15/15 spots flagged for model disagreement
+
+=== 2026-12-27 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi  Flag
+Kea Channel (Lavrion/Makronisos–Kea)           22-30    29    39  NNE   15.5    11    13  ⚠ wind
+Kythnos–Syros (open water)                     21-33    30    40  NNE   15.6    12    13  ⚠ wind
+Central Cyclades (Syros–Mykonos–Paros basin)   19-31    28    36  NNE   12.1    12    13  ⚠ wind
+Tinos–Mykonos strait                           18-31    27    36  NNE   12.5    12    13  ⚠ wind
+Paros–Naxos channel                            15-28    25    34  NE    11.6    11    13  ⚠ wind
+Small Cyclades (Koufonisia–Amorgos)            15-25    25    34  NE    18.5    12    14  ⚠ wind+dir
+Amorgos–Astypalaia crossing (open water)       14-24    25    34  ENE   18.2    12    14  ⚠ wind+dir
+Astypalaia (W approach)                        13-23    24    33  ENE   19.9    13    15  ⚠ wind+dir
+Astypalaia–Kos crossing (open water)           13-20    23    30  ENE   23.1    12    15  ⚠ wind+dir
+Kos W (off Kefalos)                               16    22    30  ENE   27.0    12    15  ⚠ dir
+Kos–Nisyros channel (Kos S-coast lee)             12    18    28  ENE   28.1    12    15  ⚠ dir
+Nisyros–Tilos strait                              11    17    30  E     28.4    12    15  ⚠ dir
+Tilos–Symi (open water S of Datça)                10    17    31  E     29.6    13    15  
+Symi E (Gialos approach)                          11    18    33  ESE   23.0    13    15  
+Rhodes Strait (N tip)                             11    19    35  ESE   27.9    13    15  
+RANGE                                          10-27 17-30 28-40      11.6-29.6 11-13 13-15
+  wind: Tilos–Symi (open water S of Datça) 10kt (calmest) -- Kythnos–Syros (open water) 27kt (windiest)
+  12/15 spots flagged for model disagreement
+
+=== 2026-12-28 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi  Flag
+Kea Channel (Lavrion/Makronisos–Kea)              17    23    38  N      0.1    11    12  
+Kythnos–Syros (open water)                        18    27    38  N      0.1    12    13  
+Central Cyclades (Syros–Mykonos–Paros basin)      20    27    36  N      0.0    12    13  
+Tinos–Mykonos strait                           19-26    27    35  N      0.3    12    13  ⚠ wind
+Paros–Naxos channel                            17-23    24    34  N      0.4    12    13  ⚠ wind
+Small Cyclades (Koufonisia–Amorgos)               20    25    33  N      1.0    13    14  
+Amorgos–Astypalaia crossing (open water)          20    25    34  NNW    1.3    13    14  
+Astypalaia (W approach)                           19    25    32  NNW    3.6    14    15  
+Astypalaia–Kos crossing (open water)              18    23    30  NNW    4.0    14    15  
+Kos W (off Kefalos)                               17    22    30  NNW    4.1    13    15  
+Kos–Nisyros channel (Kos S-coast lee)             14    17    30  NNW    6.0    13    15  
+Nisyros–Tilos strait                              14    19    28  NNW    6.8    13    15  
+Tilos–Symi (open water S of Datça)                10    15    26  NNW    8.3    13    15  ⚠ dir
+Symi E (Gialos approach)                           9    13    25  NW    12.2    13    15  
+Rhodes Strait (N tip)                              8    14    30  NW     8.6    13    16  
+RANGE                                           8-22 13-27 25-38      0.0-12.2 11-14 12-16
+  wind: Rhodes Strait (N tip) 8kt (calmest) -- Tinos–Mykonos strait 22kt (windiest)
+  3/15 spots flagged for model disagreement
+
+=== 2026-12-29 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi  Flag
+Kea Channel (Lavrion/Makronisos–Kea)            5-17    14    30  N      0.3    11    12  ⚠ wind
+Kythnos–Syros (open water)                      5-18    15    33  N      0.2    12    13  ⚠ wind+dir
+Central Cyclades (Syros–Mykonos–Paros basin)    5-17    14    27  NNW    0.1    12    13  ⚠ wind
+Tinos–Mykonos strait                            9-16    17    27  NNW    0.1    12    13  ⚠ wind
+Paros–Naxos channel                             6-13    14    26  NNW    0.0    12    13  ⚠ wind
+Small Cyclades (Koufonisia–Amorgos)               11    16    22  NNW    0.0    13    14  
+Amorgos–Astypalaia crossing (open water)          12    17    24  NNW    0.0    13    14  
+Astypalaia (W approach)                           12    17    23  NNW    0.0    14    15  
+Astypalaia–Kos crossing (open water)              12    16    21  NNW    0.2    14    15  
+Kos W (off Kefalos)                               11    16    22  NNW    0.2    14    15  
+Kos–Nisyros channel (Kos S-coast lee)             10    13    20  NNW    0.2    13    14  
+Nisyros–Tilos strait                            6-14    14    20  NNW    0.2    14    15  ⚠ wind
+Tilos–Symi (open water S of Datça)              4-12    12    19  NW     0.2    14    15  ⚠ wind
+Symi E (Gialos approach)                        4-13    11    20  NW     0.7    14    15  ⚠ wind
+Rhodes Strait (N tip)                           4-13    12    21  N      1.7    13    15  ⚠ wind
+RANGE                                           8-12 11-17 19-33      0.0-1.7 11-14 12-15
+  wind: Tilos–Symi (open water S of Datça) 8kt (calmest) -- Tinos–Mykonos strait 12kt (windiest)
+  9/15 spots flagged for model disagreement
+
+=== 2026-12-30 ===
+Place                                           Wind   Max  Gust  Dir   Rain  T.lo  T.hi  Flag
+Kea Channel (Lavrion/Makronisos–Kea)           11-18    18    32  N      0.0    11    12  ⚠ wind
+Kythnos–Syros (open water)                     13-20    21    36  NNE    0.1    12    13  ⚠ wind
+Central Cyclades (Syros–Mykonos–Paros basin)      17    21    33  N      0.3    12    13  
+Tinos–Mykonos strait                              18    21    30  N      0.2    12    13  
+Paros–Naxos channel                               16    19    28  N      0.0    12    13  
+Small Cyclades (Koufonisia–Amorgos)               16    19    28  N      0.1    13    14  
+Amorgos–Astypalaia crossing (open water)          15    20    27  N      0.7    13    14  
+Astypalaia (W approach)                           15    20    27  N      2.6    14    15  
+Astypalaia–Kos crossing (open water)              14    19    26  N      2.2    14    15  
+Kos W (off Kefalos)                               13    18    24  N      1.9    13    15  
+Kos–Nisyros channel (Kos S-coast lee)           7-14    16    24  N      2.0    13    14  ⚠ wind+dir
+Nisyros–Tilos strait                            6-15    16    25  N      1.8    13    15  ⚠ wind+dir
+Tilos–Symi (open water S of Datça)              5-12    13    25  -      1.8    13    15  ⚠ wind
+Symi E (Gialos approach)                          10    13    20  -      2.7    13    15  ⚠ dir
+Rhodes Strait (N tip)                              9    13    23  -      4.3    13    15  ⚠ dir
+RANGE                                           8-18 13-21 20-36      0.0-4.3 11-14 12-15
+  wind: Tilos–Symi (open water S of Datça) 8kt (calmest) -- Tinos–Mykonos strait 18kt (windiest)
+  7/15 spots flagged for model disagreement
+
+>>> Medium-range consensus: 2026-12-23 to 2026-12-30 <<<
+wind: Kea Channel (Lavrion/Makronisos–Kea) calmest at 7kt, Kythnos–Syros (open water) windiest at 27kt over the week
+gust: up to 46kt at Rhodes Strait (N tip)
+rain 5.0 mm/day area average, temp 14-16C area average
+
+##### Sea state: significant wave height, period, direction #####
+Same ~33x27km kernel as wind (3x3 grid, 0.15 deg step): wave height = kernel max (worst case, same reasoning as gust); period/direction = kernel mean. Single model (Open-Meteo Marine), no models-consensus step on top.
+Dates past best_match's ~9-10 day horizon are filled from ECMWF WAM (marked * on the dashboard).
+
+=== 2026-12-23 ===
+Place                                           Wave m  Period s  Dir
+Kea Channel (Lavrion/Makronisos–Kea)               0.9       4.9  S
+Kythnos–Syros (open water)                         0.9       4.8  S
+Central Cyclades (Syros–Mykonos–Paros basin)       1.0       4.8  SSE
+Tinos–Mykonos strait                               1.4       5.2  SSE
+Paros–Naxos channel                                1.3       4.9  SSE
+Small Cyclades (Koufonisia–Amorgos)                1.7       5.2  SE
+Amorgos–Astypalaia crossing (open water)           1.9       5.3  SSE
+Astypalaia (W approach)                            1.8       5.4  SE
+Astypalaia–Kos crossing (open water)               2.0       5.4  SE
+Kos W (off Kefalos)                                2.1       5.4  SSE
+Kos–Nisyros channel (Kos S-coast lee)              2.0       5.1  SSE
+Nisyros–Tilos strait                               2.0       5.2  SSE
+Tilos–Symi (open water S of Datça)                 1.7       4.9  SE
+Symi E (Gialos approach)                           1.7       4.9  SE
+Rhodes Strait (N tip)                              2.4       5.6  SE
+RANGE                                          0.9-2.4   4.8-5.6
+  wave: Kea Channel (Lavrion/Makronisos–Kea) 0.9m -- Rhodes Strait (N tip) 2.4m
+
+=== 2026-12-24 ===
+Place                                           Wave m  Period s  Dir
+Kea Channel (Lavrion/Makronisos–Kea)               0.6       4.9  SE
+Kythnos–Syros (open water)                         0.9       5.1  SE
+Central Cyclades (Syros–Mykonos–Paros basin)       1.0       5.0  SE
+Tinos–Mykonos strait                               1.4       5.4  SE
+Paros–Naxos channel                                1.3       5.0  SE
+Small Cyclades (Koufonisia–Amorgos)                1.7       5.3  SE
+Amorgos–Astypalaia crossing (open water)           1.9       5.4  SE
+Astypalaia (W approach)                            1.8       5.5  SE
+Astypalaia–Kos crossing (open water)               2.1       5.6  SE
+Kos W (off Kefalos)                                2.1       5.7  SE
+Kos–Nisyros channel (Kos S-coast lee)              2.1       5.4  SE
+Nisyros–Tilos strait                               2.1       5.4  SE
+Tilos–Symi (open water S of Datça)                 1.9       5.2  SE
+Symi E (Gialos approach)                           2.0       5.4  SE
+Rhodes Strait (N tip)                              2.8       6.2  SE
+RANGE                                          0.6-2.8   4.9-6.2
+  wave: Kea Channel (Lavrion/Makronisos–Kea) 0.6m -- Rhodes Strait (N tip) 2.8m
+
+=== 2026-12-25 ===
+Place                                           Wave m  Period s  Dir
+Kea Channel (Lavrion/Makronisos–Kea)               0.7       5.3  W
+Kythnos–Syros (open water)                         0.8       5.1  NW
+Central Cyclades (Syros–Mykonos–Paros basin)       0.9       4.9  NNW
+Tinos–Mykonos strait                               1.5       5.3  N
+Paros–Naxos channel                                1.0       4.8  W
+Small Cyclades (Koufonisia–Amorgos)                1.1       5.1  SSW
+Amorgos–Astypalaia crossing (open water)           1.1       5.1  SW
+Astypalaia (W approach)                            1.2       5.2  SW
+Astypalaia–Kos crossing (open water)               1.2       5.1  SW
+Kos W (off Kefalos)                                1.2       5.1  SW
+Kos–Nisyros channel (Kos S-coast lee)              1.2       4.9  SSW
+Nisyros–Tilos strait                               1.2       4.9  SSW
+Tilos–Symi (open water S of Datça)                 1.4       5.0  S
+Symi E (Gialos approach)                           1.6       5.3  SSE
+Rhodes Strait (N tip)                              2.3       6.2  SE
+RANGE                                          0.7-2.3   4.8-6.2
+  wave: Kea Channel (Lavrion/Makronisos–Kea) 0.7m -- Rhodes Strait (N tip) 2.3m
+
+=== 2026-12-26 ===
+Place                                           Wave m  Period s  Dir
+Kea Channel (Lavrion/Makronisos–Kea)               1.6       5.0  NNE
+Kythnos–Syros (open water)                         1.8       5.3  NNE
+Central Cyclades (Syros–Mykonos–Paros basin)       1.6       5.0  NNE
+Tinos–Mykonos strait                               1.8       5.3  N
+Paros–Naxos channel                                1.3       5.0  NNW
+Small Cyclades (Koufonisia–Amorgos)                0.9       4.9  NNW
+Amorgos–Astypalaia crossing (open water)           0.9       4.9  NNW
+Astypalaia (W approach)                            0.9       5.1  NW
+Astypalaia–Kos crossing (open water)               0.9       4.9  NW
+Kos W (off Kefalos)                                0.9       4.7  NW
+Kos–Nisyros channel (Kos S-coast lee)              0.9       4.8  WNW
+Nisyros–Tilos strait                               0.8       5.2  WNW
+Tilos–Symi (open water S of Datça)                 0.7       5.2  W
+Symi E (Gialos approach)                           0.5       5.1  W
+Rhodes Strait (N tip)                              0.5       5.0  SSW
+RANGE                                          0.5-1.8   4.7-5.3
+  wave: Rhodes Strait (N tip) 0.5m -- Tinos–Mykonos strait 1.8m
+
+=== 2026-12-27 ===
+Place                                           Wave m  Period s  Dir
+Kea Channel (Lavrion/Makronisos–Kea)               1.6       4.9  NNE
+Kythnos–Syros (open water)                         1.8       5.3  NNE
+Central Cyclades (Syros–Mykonos–Paros basin)       1.8       5.1  N
+Tinos–Mykonos strait                               1.9       5.4  N
+Paros–Naxos channel                                1.4       4.7  N
+Small Cyclades (Koufonisia–Amorgos)                1.4       4.6  N
+Amorgos–Astypalaia crossing (open water)           1.3       4.7  N
+Astypalaia (W approach)                            1.2       5.0  NNW
+Astypalaia–Kos crossing (open water)               1.0       5.0  NNW
+Kos W (off Kefalos)                                1.0       5.1  NNW
+Kos–Nisyros channel (Kos S-coast lee)              0.9       5.2  NW
+Nisyros–Tilos strait                               0.9       5.6  WNW
+Tilos–Symi (open water S of Datça)                 0.8       5.7  W
+Symi E (Gialos approach)                           0.6       5.6  W
+Rhodes Strait (N tip)                              0.5       5.2  SSW
+RANGE                                          0.5-1.9   4.6-5.7
+  wave: Rhodes Strait (N tip) 0.5m -- Tinos–Mykonos strait 1.9m
+
+=== 2026-12-28 ===
+Place                                           Wave m  Period s  Dir
+Kea Channel (Lavrion/Makronisos–Kea)               1.3       4.5  NE
+Kythnos–Syros (open water)                         1.6       4.5  NE
+Central Cyclades (Syros–Mykonos–Paros basin)       1.7       4.5  NNE
+Tinos–Mykonos strait                               1.3       4.5  NNE
+Paros–Naxos channel                                1.4       4.3  NNE
+Small Cyclades (Koufonisia–Amorgos)                1.3       4.2  NNE
+Amorgos–Astypalaia crossing (open water)           1.2       4.2  N
+Astypalaia (W approach)                            1.0       4.3  NW
+Astypalaia–Kos crossing (open water)               1.1       4.3  NW
+Kos W (off Kefalos)                                1.1       4.1  NW
+Kos–Nisyros channel (Kos S-coast lee)              1.1       4.0  WNW
+Nisyros–Tilos strait                               1.1       4.0  WNW
+Tilos–Symi (open water S of Datça)                 1.0       3.9  W
+Symi E (Gialos approach)                           0.7       3.9  W
+Rhodes Strait (N tip)                              0.8       4.6  WSW
+RANGE                                          0.7-1.7   3.9-4.6
+  wave: Symi E (Gialos approach) 0.7m -- Central Cyclades (Syros–Mykonos–Paros basin) 1.7m
+
+=== 2026-12-29 ===
+Place                                           Wave m  Period s  Dir
+Kea Channel (Lavrion/Makronisos–Kea)               1.2       4.1  NNE  *
+Kythnos–Syros (open water)                         1.6       4.5  NNE  *
+Central Cyclades (Syros–Mykonos–Paros basin)       1.1       4.2  N  *
+Tinos–Mykonos strait                               1.5       4.6  N  *
+Paros–Naxos channel                                1.1       3.9  N  *
+Small Cyclades (Koufonisia–Amorgos)                1.0       4.2  N  *
+Amorgos–Astypalaia crossing (open water)           1.0       4.1  NNW  *
+Astypalaia (W approach)                            0.8       3.8  NNW  *
+Astypalaia–Kos crossing (open water)               1.0       4.1  NNW  *
+Kos W (off Kefalos)                                1.0       4.2  NW  *
+Kos–Nisyros channel (Kos S-coast lee)              0.9       3.6  NW  *
+Nisyros–Tilos strait                               0.9       3.8  NW  *
+Tilos–Symi (open water S of Datça)                 0.8       3.4  WNW  *
+Symi E (Gialos approach)                           0.5       3.3  W  *
+Rhodes Strait (N tip)                              0.4       4.0  SSW  *
+RANGE                                          0.4-1.6   3.3-4.6
+  wave: Rhodes Strait (N tip) 0.4m -- Kythnos–Syros (open water) 1.6m
+
+=== 2026-12-30 ===
+Place                                           Wave m  Period s  Dir
+Kea Channel (Lavrion/Makronisos–Kea)               1.3       4.3  NNE  *
+Kythnos–Syros (open water)                         1.9       4.8  N  *
+Central Cyclades (Syros–Mykonos–Paros basin)       1.5       4.7  N  *
+Tinos–Mykonos strait                               1.9       5.2  N  *
+Paros–Naxos channel                                1.4       4.3  N  *
+Small Cyclades (Koufonisia–Amorgos)                1.4       4.6  N  *
+Amorgos–Astypalaia crossing (open water)           1.4       4.5  N  *
+Astypalaia (W approach)                            1.1       4.0  N  *
+Astypalaia–Kos crossing (open water)               1.0       4.2  N  *
+Kos W (off Kefalos)                                0.9       4.4  NNW  *
+Kos–Nisyros channel (Kos S-coast lee)              0.8       3.9  N  *
+Nisyros–Tilos strait                               0.5       4.1  N  *
+Tilos–Symi (open water S of Datça)                 0.4       3.8  NE  *
+Symi E (Gialos approach)                           0.5       4.3  ESE  *
+Rhodes Strait (N tip)                              0.9       5.3  SE  *
+RANGE                                          0.4-1.9   3.8-5.3
+  wave: Tilos–Symi (open water S of Datça) 0.4m -- Tinos–Mykonos strait 1.9m
+
+>>> Sea state: 2026-12-23 to 2026-12-30 <<<
+wave: Tilos–Symi (open water S of Datça) calmest at 0.4m, Rhodes Strait (N tip) biggest at 2.8m over the week
+period 4.8 s area average
+
+##### ECMWF official synoptic charts (fronts / highs / lows / gradient wind) #####
+Source: charts.ecmwf.int, area 'south_east_europe'. Real ECMWF rendering, not derived numbers -- read pressure contours for fronts/lows.
+  MSLP + 850 hPa wind:
+    2026-12-23: chart unchanged (same URL), skipping
+    2026-12-24: chart unchanged (same URL), skipping
+    2026-12-25: chart unchanged (same URL), skipping
+    2026-12-26: chart unchanged (same URL), skipping
+    2026-12-27: chart unchanged (same URL), skipping
+    2026-12-28: chart unchanged (same URL), skipping
+    2026-12-29: chart unchanged (same URL), skipping
+    2026-12-30: beyond current forecast horizon
+  500 hPa geopotential + 850 hPa temperature:
+    2026-12-23: chart unchanged (same URL), skipping
+    2026-12-24: chart unchanged (same URL), skipping
+    2026-12-25: chart unchanged (same URL), skipping
+    2026-12-26: chart unchanged (same URL), skipping
+    2026-12-27: chart unchanged (same URL), skipping
+    2026-12-28: chart unchanged (same URL), skipping
+    2026-12-29: chart unchanged (same URL), skipping
+    2026-12-30: beyond current forecast horizon
+
+##### HCMR Poseidon regional forecast: wind + wave (unofficial, Greek-seas-specific) #####
+Independent second opinion alongside the ECMWF chart above -- own model, own point (no kernel), no gust or wave-period field available from this source. Not a documented/stable API; see aegean_forecast.py's POSEIDON_* comments.
+
+=== 2026-12-23 ===
+Place                                           Wind   Max  Dir   Rain  T.lo  T.hi   Wave  Wave Dir
+Kea Channel (Lavrion/Makronisos–Kea)               4     7  S      0.0    16    16    0.5  SSW
+Kythnos–Syros (open water)                         7    10  SSE    0.0    16    16    0.6  SSE
+Central Cyclades (Syros–Mykonos–Paros basin)       4     6  SSE    0.5    16    17    0.5  ESE
+Tinos–Mykonos strait                               5     7  SSW    1.8    16    17    0.5  ESE
+Paros–Naxos channel                                7     8  SSE    0.7    16    18    0.4  SSE
+Small Cyclades (Koufonisia–Amorgos)               14    15  SSE    0.0    17    18    0.6  SE
+Amorgos–Astypalaia crossing (open water)          14    15  SE     0.0    17    18    1.1  SE
+Astypalaia (W approach)                           17    17  SE     0.0    17    18    1.1  SE
+Astypalaia–Kos crossing (open water)              18    18  SE     0.0    17    18    1.3  SE
+Kos W (off Kefalos)                               17    17  SE     0.0    18    18    1.3  SSE
+Kos–Nisyros channel (Kos S-coast lee)             10    11  ESE    0.0    18    18    0.8  SE
+Nisyros–Tilos strait                              10    12  SE     0.0    18    18    0.9  SSE
+Tilos–Symi (open water S of Datça)                11    14  ESE    0.0    18    19    0.7  ESE
+Symi E (Gialos approach)                          12    15  ESE    0.0    18    19    1.0  ESE
+Rhodes Strait (N tip)                             16    17  ESE    0.0    18    19    1.6  SE
+RANGE                                           4-18  6-18      0.0-1.8 16-18 16-19  0.4-1.6
+
+>>> HCMR Poseidon regional (short-range, unofficial): 2026-12-23 to 2026-12-30 <<<
+wind: Central Cyclades (Syros–Mykonos–Paros basin) calmest at 4kt, Astypalaia–Kos crossing (open water) windiest at 18kt
+wave: Paros–Naxos channel calmest at 0.4m, Rhodes Strait (N tip) biggest at 1.6m
+
+Fetching 500 hPa upper-atmosphere data (GFS)...
+  Got 500 hPa data for 8 days: z500 range 5505–5675 m
+Fetching convection indicators (CAPE, T850, SST)...
+  Got convection data for 8 days; elevated risk days: 2026-12-25, 2026-12-24, 2026-12-26, 2026-12-27, 2026-12-29, 2026-12-30, 2026-12-23, 2026-12-28
+Generating per-card summaries...
+  Got summaries for: wind_mean, wind_max, gust, wave, convection
+##### Sailing summary (claude-opus-5-5, read the numbers above too) #####
+Canned sailing briefing.
+
+Second paragraph of the canned briefing.
+Generating chart summaries...
+  Chart summary 2026-12-23 medium-mslp-wind850: cached
+  Chart summary 2026-12-24 medium-mslp-wind850: cached
+  Chart summary 2026-12-25 medium-mslp-wind850: cached
+  Chart summary 2026-12-26 medium-mslp-wind850: cached
+  Chart summary 2026-12-27 medium-mslp-wind850: cached
+  Chart summary 2026-12-28 medium-mslp-wind850: cached
+  Chart summary 2026-12-29 medium-mslp-wind850: cached
+  Chart summary 2026-12-23 medium-z500-t850: cached
+  Chart summary 2026-12-24 medium-z500-t850: cached
+  Chart summary 2026-12-25 medium-z500-t850: cached
+  Chart summary 2026-12-26 medium-z500-t850: cached
+  Chart summary 2026-12-27 medium-z500-t850: cached
+  Chart summary 2026-12-28 medium-z500-t850: cached
+  Chart summary 2026-12-29 medium-z500-t850: cached
+
+Dashboard written to <TREE>/dashboard.html (publish dir: <TREE>/site/)
+Published by the GitHub Actions 'pages' job to: https://rumenmitrev.github.io/aegean-forecast/
