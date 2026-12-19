@@ -202,8 +202,8 @@ def test_resolve_ai_mode_invalid_exits(monkeypatch):
 
 def test_claude_api_key_env_and_file(monkeypatch, tmp_path):
     keyfile = tmp_path / "key.txt"
-    monkeypatch.setattr(af, "ANTHROPIC_API_KEY_FILE", keyfile)
-    monkeypatch.setattr(af, "_ai_off_reason", None)
+    monkeypatch.setattr(af.ai, "ANTHROPIC_API_KEY_FILE", keyfile)
+    monkeypatch.setattr(af.ai, "_ai_off_reason", None)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     assert af.claude_api_key() is None                      # no env, no file
     keyfile.write_text("  file-key\n")
@@ -216,7 +216,7 @@ def test_claude_api_key_env_and_file(monkeypatch, tmp_path):
 
 
 def test_claude_api_key_gated_off(monkeypatch, tmp_path):
-    monkeypatch.setattr(af, "ANTHROPIC_API_KEY_FILE", tmp_path / "none.txt")
+    monkeypatch.setattr(af.ai, "ANTHROPIC_API_KEY_FILE", tmp_path / "none.txt")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "env-key")
-    monkeypatch.setattr(af, "_ai_off_reason", "AI off for this run")
+    monkeypatch.setattr(af.ai, "_ai_off_reason", "AI off for this run")
     assert af.claude_api_key() is None
