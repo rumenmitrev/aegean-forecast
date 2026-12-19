@@ -62,3 +62,24 @@ def test_prompt_section_only_with_two_runs():
     assert trend_prompt_section(None) == ""
     assert trend_prompt_section({"runs": 1, "trends": trends}) == ""
     assert trend_prompt_section({"runs": 3, "trends": {}}) == ""
+
+
+def test_series_one_value_per_run_with_both_sources():
+    from forecast import trend as t
+    runs = []
+    for stamp, mv, ev in (("2027-04-09T12:00+00:00", 10, 20), ("2027-04-10T12:00+00:00", 12, 30)):
+        runs.append({"run_stamp": stamp, "sea": [], "wind": [
+            {"spot": "A", "date": DAY, "source": "medium", "flag": "", "wind_mean": mv},
+            {"spot": "A", "date": DAY, "source": "ec46", "flag": "", "wind_mean": ev}]})
+    r = t.compute_trends(runs, "2027-04-10T12:00+00:00")[("A", DAY, "wind_mean")]
+    assert [o["value"] for o in r["series"]] == [10, 12]
+    assert {o["source"] for o in r["series"]} == {"medium"}
+    assert r["delta_last"] == 2
+
+
+def test_table_uses_short_labels(monkeypatch):
+    from forecast import trend as t
+    monkeypatch.setitem(t.SPOT_LABELS, "Long Spot Name Here", {"short": "LSN"})
+    tr = {("Long Spot Name Here", DAY, "wind_mean"): _tr(), ("Other", DAY, "wind_mean"): _tr()}
+    lines = t.trend_table_text(tr, ["Long Spot Name Here", "Other"], [DAY]).splitlines()
+    assert lines[1].startswith("LSN   | 04-14") and lines[2].startswith("Other | 04-14")

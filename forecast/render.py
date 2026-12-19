@@ -358,7 +358,7 @@ def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_ope
         "timezone": TRIP_TZ.key,
         "cardSummaries": card_summaries or {},
     }
-    if trend is not None:
+    if trend is not None and trend["run_stamps"]:
         payload["trend"] = build_trend_block(trend["trends"], dates, trend["run_stamps"])
     return payload
 

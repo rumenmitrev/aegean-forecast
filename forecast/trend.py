@@ -8,6 +8,7 @@ import math
 
 from forecast.history import parse_stamp
 from forecast.util import deg_to_compass
+from forecast.config import SPOT_LABELS
 
 FIELDS = ("wind_mean", "wind_max", "gust", "dir", "wave", "rain")
 _WIND_KEYS = ("wind_mean", "wind_max", "gust", "dir", "rain", "wave")
@@ -172,8 +173,7 @@ def _one(obs, field, st, key):
         confidence = "medium"
 
     series = [{"run_stamp": o["stamp"], "value": o["value"], "source": o["source"],
-               "lead_days": _lead_days(o["stamp"], key[1])}
-              for o in sorted(obs, key=lambda o: (o["when"], o["source"]))]
+               "lead_days": _lead_days(o["stamp"], key[1])} for o in seq]
     return {"value": value, "variable": variable, "n_runs": n_runs, "spread": spread,
             "delta_last": delta_last, "drift": drift, "stability": stability,
             "confidence": confidence, "series": series}
@@ -213,6 +213,8 @@ def compute_trends(runs, now_stamp, settings=None):
 
 def trend_table_text(trends, spots, dates):
     """Compact table for a Claude prompt: one line per spot/date."""
+    short = {sp: SPOT_LABELS.get(sp, {}).get("short") or sp for sp in spots}
+    w = max((len(v) for v in short.values()), default=4)
     lines = ["spot | date | wind(max) gust dir | wave | stability | conf | runs"]
     for spot in spots:
         for d in dates:
@@ -231,6 +233,6 @@ def trend_table_text(trends, spots, dates):
                 dtxt = "VAR"
             else:
                 dtxt = deg_to_compass(di["value"])
-            lines.append(f"{spot[:14]} | {d[5:]} | {n(wm, '.0f')}({n(wx, '.0f')}) {n(gu, '.0f')} {dtxt}"
+            lines.append(f"{short[spot]:<{w}} | {d[5:]} | {n(wm, '.0f')}({n(wx, '.0f')}) {n(gu, '.0f')} {dtxt}"
                          f" | {n(wv, '.1f')} | {lead['stability']} | {lead['confidence']} | {lead['n_runs']}")
     return "\n".join(lines)

@@ -44,7 +44,7 @@ def test_source_weight():
     r = tr([a])
     assert r["value"] == pytest.approx((10 + 20 * 0.3) / 1.3)
     assert r["n_runs"] == 1
-    assert {s["source"] for s in r["series"]} == {"medium", "ec46"}
+    assert [s["source"] for s in r["series"]] == ["medium"]  # one value per run
     assert r["series"][0]["lead_days"] == 4
 
 
