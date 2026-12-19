@@ -1,8 +1,8 @@
-"""Open-Meteo marine (sea state) fetch. fill_sea_state_gaps stays in aegean_forecast.py:
-it post-processes via extract_sea_state_records (not yet extracted), and importing that
-from here would be circular."""
+"""Open-Meteo marine (sea state) fetch, plus fill_sea_state_gaps, which back-fills
+gap dates from the fill model via forecast.records.extract_sea_state_records."""
 from forecast.config import SEA_DAILY, MEDIUM_RANGE_DAYS, TRIP_TZ, CELL_SELECTION
 from forecast.util import fetch, kernel_points
+from forecast.records import extract_sea_state_records
 
 
 def sea_state(lat, lon, model=None):
@@ -29,3 +29,15 @@ def sea_state(lat, lon, model=None):
 # blank are filled from it, tagged by `source` so the dashboard marks them.
 SEA_FILL_MODEL = "ecmwf_wam025"
 SEA_FILL_LABEL = "ECMWF WAM"
+
+
+def fill_sea_state_gaps(name, lat, lon, records):
+    """Fill this spot's all-None trip dates from SEA_FILL_MODEL, in place."""
+    gaps = [r for r in records if r["wave"] is None]
+    if not gaps:
+        return
+    fill = {r["date"]: r for r in extract_sea_state_records(name, sea_state(lat, lon, SEA_FILL_MODEL))}
+    for r in gaps:
+        f = fill.get(r["date"])
+        if f and f["wave"] is not None:
+            r.update(wave=f["wave"], period=f["period"], dir=f["dir"], source=SEA_FILL_MODEL)
