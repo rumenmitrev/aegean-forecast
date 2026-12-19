@@ -65,106 +65,36 @@ Usage:
 import csv
 import datetime as dt
 import json
-import math
 import os
 import pathlib
 import re
 import sys
 import time
-from zoneinfo import ZoneInfo
 
 import requests
 
-# ---------------------------------------------------------- area config --
+from forecast.config import (
+    AREA_CONFIG_FILE, ROOT, strip_json_comments, load_area_config, _area,
+    TRIP_START, TRIP_END, TRIP_TZ, CHART_PROJECTION, SITE_URL,
+    PAGE_TITLE, EYEBROW, HEADING, SPOTS, SPOT_LABELS, LOCAL_KNOWLEDGE, OFFICIAL_SOURCES,
+    EXTENDED_RANGE_DAYS, MEDIUM_RANGE_DAYS,
+    CHART_PRODUCTS, CHART_PRODUCT, CHARTS_DIR, RUNS_CSV, COASTLINE_JSON,
+    DASHBOARD_TEMPLATE, DASHBOARD_OUT, SITE_DIR,
+    SAILING_SUMMARY_MODEL, SAILING_SUMMARY_EFFORT, ANTHROPIC_WORKSPACE_ID, RUN_FIELDS,
+    SPREAD_WIND_KT, SPREAD_DIR_DEG, DIR_FLAG_MIN_WIND_KT,
+    Z500_RIDGE_M, Z500_TROUGH_M, T500_COLD_POOL_C, T500_NORMAL_C, TRIP_SEASON,
+    PLACE_WIDTH, DAILY_VARS, DAILY, SEA_DAILY,
+    MEDIUM_MODELS, MEDIUM_MODEL_LABELS, MEDIUM_MODELS_LABEL, CELL_SELECTION,
+    KERNEL_STEP_DEG, KERNEL_OFFSETS,
+    POSEIDON_ENABLED, POSEIDON_BASE, POSEIDON_WIND_MODEL, POSEIDON_WIND_FIELDS,
+    POSEIDON_WAVE_MODEL, POSEIDON_WAVE_FIELDS, POSEIDON_MS_TO_KT,
+    POSEIDON_WAVE_FALLBACK_OFFSETS_DEG,
+)
+from forecast.util import (
+    deg_to_compass, angular_diff, circular_mean_deg, mean, fmt_num, fnum,
+    now_athens_date, trip_dates, all_dates, kernel_points, kernel_span_km, fetch,
+)
 
-# Everything specific to *this* area/trip lives in area.json, not here --
-# see the module docstring. Loaded once at import time; every area-specific
-# "constant" below is derived from this dict, not hand-edited in this file.
-AREA_CONFIG_FILE = pathlib.Path(__file__).resolve().parent / "area.json"
-
-
-def strip_json_comments(text):
-    """Strip `//` line comments from area.json text, respecting string
-    literals (a `//` inside a quoted value is left alone) -- lets the file
-    carry a plain-language description above each parameter/group despite
-    the .json extension, no comment-JSON library dependency needed. A
-    strict JSON linter/validator will flag the comments as invalid even
-    though this loader (and only this loader) reads them fine; trailing
-    commas are still a real JSON error, comments or not."""
-    out = []
-    in_string = False
-    escape = False
-    i, n = 0, len(text)
-    while i < n:
-        c = text[i]
-        if in_string:
-            out.append(c)
-            if escape:
-                escape = False
-            elif c == "\\":
-                escape = True
-            elif c == '"':
-                in_string = False
-            i += 1
-            continue
-        if c == '"':
-            in_string = True
-            out.append(c)
-            i += 1
-            continue
-        if c == "/" and i + 1 < n and text[i + 1] == "/":
-            while i < n and text[i] != "\n":
-                i += 1
-            continue
-        out.append(c)
-        i += 1
-    return "".join(out)
-
-
-def load_area_config():
-    return json.loads(strip_json_comments(AREA_CONFIG_FILE.read_text(encoding="utf-8")))
-
-
-_area = load_area_config()
-
-# TRIP_TZ drives every date computation (days_out gating, run_stamp, the
-# dashboard's "data captured" line) AND is fed to Open-Meteo as the timezone
-# name via TRIP_TZ.key below.
-TRIP_START = dt.date.fromisoformat(_area["trip_start"])
-TRIP_END = dt.date.fromisoformat(_area["trip_end"])
-TRIP_TZ = ZoneInfo(_area["timezone"])
-
-# Must be one of the enum values opencharts_product() rejects with a list of
-# alternatives (see chart_for_date's error path) -- area.json's
-# chart_projection needs to be one of those, covering the area's location.
-CHART_PROJECTION = _area["chart_projection"]
-
-# Public URL of the published dashboard (GitHub Pages) -- optional; used for
-# the page's share-preview tags and printed at the end of a run.
-SITE_URL = _area.get("site_url", "")
-
-# Dashboard header text -- see dashboard_template.html's buildHeader().
-PAGE_TITLE = _area["page_title"]
-EYEBROW = _area["eyebrow"]
-HEADING = _area["heading"]
-
-# {"Name": (lat, lon)} -- names double as dict keys threaded through
-# runs.csv, the console tables, and the dashboard payload.
-SPOTS = {s["name"]: (s["lat"], s["lon"]) for s in _area["spots"]}
-# {"Name": {"short": ..., "shortMobile": ...}} -- fed to the dashboard so
-# labels are never auto-abbreviated (collision-prone); each spot names its
-# own short forms explicitly in area.json.
-SPOT_LABELS = {s["name"]: {"short": s["short"], "shortMobile": s["short_mobile"]} for s in _area["spots"]}
-
-# North-Aegean-specific sailing effects (channel funneling, gap winds, which
-# spots are sheltered), fed to the Claude prompt in generate_sailing_summary()
-# -- optional; an empty string (area.json's default if omitted) just skips
-# that paragraph instead of feeding the model irrelevant Aegean geography.
-LOCAL_KNOWLEDGE = _area.get("local_knowledge", "")
-OFFICIAL_SOURCES = _area.get("official_sources", [])
-
-EXTENDED_RANGE_DAYS = 46
-MEDIUM_RANGE_DAYS = 15
 
 # ---- Claude on/off switch ----------------------------------------------------
 # Every Claude call (sailing summary, card summaries, disagreement notes,
@@ -209,182 +139,12 @@ def claude_api_key():
         api_key = ANTHROPIC_API_KEY_FILE.read_text(encoding="utf-8").strip()
     return api_key or None
 
-CHART_PRODUCTS = [
-    ("medium-mslp-wind850",  "MSLP + 850 hPa wind"),
-    ("medium-z500-t850",     "500 hPa geopotential + 850 hPa temperature"),
-]
-CHART_PRODUCT = CHART_PRODUCTS[0][0]  # kept for the tier label / legacy paths
-CHARTS_DIR = pathlib.Path(__file__).resolve().parent / "charts"
-RUNS_CSV = pathlib.Path(__file__).resolve().parent / "runs.csv"
-# Real OSM coastline for the map card -- built once per area by
-# fetch_coastline.py, not regenerated on every forecast run (unlike
-# everything else write_dashboard embeds).
-COASTLINE_JSON = pathlib.Path(__file__).resolve().parent / "coastline.json"
-DASHBOARD_TEMPLATE = pathlib.Path(__file__).resolve().parent / "dashboard_template.html"
-DASHBOARD_OUT = pathlib.Path(__file__).resolve().parent / "dashboard.html"
-# GitHub Pages publish: the workflow uploads this dedicated site/ dir
-# (index.html + charts/ only, never the repo root) as the Pages artifact.
-SITE_DIR = pathlib.Path(__file__).resolve().parent / "site"
 # LLM sailing summary: Claude API. Tried a local no-auth model
 # (deepseek-r1:1.5b via Ollama) first -- confirmed live that it hallucinates
 # ungrounded output (wrong units, fabricated place names, wrong dates) on
 # this exact task, so that approach was abandoned in favor of a real model.
 # Skips gracefully (the AI cards just stay hidden) if the key is missing.
-ANTHROPIC_API_KEY_FILE = pathlib.Path(__file__).resolve().parent / "anthropic_api_key.txt"
-SAILING_SUMMARY_MODEL = "claude-opus-5-5"
-# Opus 5.5 defaults to "medium" effort (Opus 5 defaulted to "high"); pin it
-# so summary quality matches what the prompts were tuned against.
-SAILING_SUMMARY_EFFORT = "high"
-# This API key is identity-linked with access to multiple workspaces, so
-# every request must say which one it acts in -- not a secret itself (useless
-# without the key), just an org identifier.
-ANTHROPIC_WORKSPACE_ID = "wrkspc_01Kcpz2fTqn23suWv5E7VNX9"
-# One shared schema across tiers so a single CSV covers wind, temp, and sea
-# state -- rows just leave the columns their tier doesn't produce blank.
-RUN_FIELDS = ["run_date", "tier", "model", "spot", "date",
-              "wind_mean", "wind_max", "gust", "dir", "rain",
-              "temp_lo", "temp_hi", "wave", "period", "wave_dir"]
-
-# Mean wind spread (kt) or wind-direction spread (deg) across models above
-# which a day is flagged as disagreeing. Overridable per area via area.json
-# (a calmer/steadier cruising ground might want tighter thresholds than this
-# route's mix of open channel and sheltered coast).
-SPREAD_WIND_KT = _area.get("spread_wind_kt", 6)
-SPREAD_DIR_DEG = _area.get("spread_dir_deg", 45)
-# Below this, direction is poorly defined in near-calm air -- don't flag
-# direction disagreement between models when nothing is really blowing.
-DIR_FLAG_MIN_WIND_KT = _area.get("dir_flag_min_wind_kt", 5)
-
-# How the AI prompts should read the 500 hPa numbers. These are seasonal
-# (spring upper air over the Aegean is far colder and lower than autumn's),
-# so they live in area.json's optional "upper_air" block next to the trip
-# dates; defaults are the original early-October values.
-_upper_air = _area.get("upper_air", {})
-Z500_RIDGE_M = _upper_air.get("z500_ridge_m", 5850)
-Z500_TROUGH_M = _upper_air.get("z500_trough_m", 5700)
-T500_COLD_POOL_C = _upper_air.get("t500_cold_pool_c", -20)
-T500_NORMAL_C = _upper_air.get("t500_normal_c", "-10 to -15")
-TRIP_SEASON = f"{TRIP_START:%B}"
-
-PLACE_WIDTH = max(len(n) for n in SPOTS) + 2
-
-DAILY_VARS = [
-    "wind_speed_10m_mean", "wind_speed_10m_max", "wind_gusts_10m_max",
-    "wind_direction_10m_dominant", "precipitation_sum",
-    "temperature_2m_mean", "temperature_2m_max", "temperature_2m_min",
-]
-DAILY = ",".join(DAILY_VARS)
-
-# Sea state: separate API (marine-api.open-meteo.com), separate host from the
-# atmospheric calls above. Units are meters (height) / seconds (period) by
-# default -- no unit param needed. Horizon is ~9-10 days, same ballpark as
-# the medium-range compare, so it's gated the same way. cell_selection is
-# accepted here too (confirmed live) even though wave grids are sea-only.
-SEA_DAILY = "wave_height_max,wave_period_max,wave_direction_dominant"
-
-# The independent models averaged (wind/temp/rain/direction) or worst-cased
-# (gust) into the medium-range consensus tier -- area.json's medium_models,
-# each a {"code": <exact Open-Meteo model id>, "label": <human-readable
-# name>}. code feeds the API call and the runs.csv model column; label is
-# what console output, the dashboard, and the Claude prompt show. A
-# different area might have better-skilled regional models worth using
-# instead of these three global ones.
-MEDIUM_MODELS = [m["code"] for m in _area["medium_models"]]
-MEDIUM_MODEL_LABELS = {m["code"]: m["label"] for m in _area["medium_models"]}
-MEDIUM_MODELS_LABEL = " / ".join(m["label"] for m in _area["medium_models"])
-# All grid-point calls: bias toward the nearest sea cell. These are small
-# islands / narrow coastlines on a 9-36 km grid -- without this, a "coastal"
-# request can silently resolve to a mainland or mountaintop cell instead.
-CELL_SELECTION = "sea"
-
-# Medium-range and sea state (see kernel_points()): each model/the marine
-# model is sampled on a 3x3 grid around every spot instead of one point,
-# then combined -- per model before the medium-range model-vs-model
-# consensus logic runs; directly (no further consensus step) for sea state,
-# since Marine is a single model. Default 0.15 deg step -> edge-to-edge span
-# of 0.3 deg -- at these latitudes (~39.5-40.9N) that's ~33 km north-south
-# and ~25 km east-west (a degree of longitude shrinks with latitude, degree
-# of latitude doesn't), so "3x3" is closer to 30x25 km than a literal
-# square. Confirmed live that Open-Meteo resolves all 9 requested points to
-# 9 distinct grid cells at this spacing, and that multiple locations batch
-# into a single HTTP call (no extra request cost for the wider kernel).
-# EC46 alone stays single-point/single-model, unaffected by this -- it's
-# already someone else's 51-member ensemble mean, nothing to kernel-combine.
-# Overridable per area via area.json's optional kernel_step_deg (e.g. a
-# tighter archipelago or sharper local terrain might want a smaller kernel
-# than this route's mix of open water and coast).
-KERNEL_STEP_DEG = _area.get("kernel_step_deg", 0.15)
-KERNEL_OFFSETS = (-KERNEL_STEP_DEG, 0.0, KERNEL_STEP_DEG)
-
-
-def kernel_points(lat, lon):
-    """3x3 grid of (lat, lon) pairs around a spot, row-major (dlat outer,
-    dlon inner) so index 4 (of 9) is always the exact-point center cell."""
-    return [(round(lat + dlat, 4), round(lon + dlon, 4))
-            for dlat in KERNEL_OFFSETS for dlon in KERNEL_OFFSETS]
-
-
-def kernel_span_km():
-    """Approximate (north-south, east-west) edge-to-edge km span of the 3x3
-    kernel at these spots' average latitude -- for the human-readable
-    descriptions in console output and the Claude prompt only, not used in
-    any actual calculation. A degree of latitude is ~111km everywhere; a
-    degree of longitude shrinks by cos(latitude), which is why the two
-    numbers differ."""
-    avg_lat = mean([lat for lat, lon in SPOTS.values()])
-    span_deg = KERNEL_STEP_DEG * 2
-    return span_deg * 111.0, span_deg * 111.0 * math.cos(math.radians(avg_lat))
-
-
-# --------------------------------------- HCMR Poseidon (tier 5, additive) --
-
-# Independent extra source alongside tier 4's ECMWF chart: HCMR's own
-# short-range (empirically ~5-6 days, not published/guaranteed) regional
-# Greek-seas model. Found by reading poseidon.hcmr.gr's own public map page
-# JavaScript (it calls nodejs.hcmr.gr/forB/<model>/<lat>/<lon>) -- NOT from
-# HCMR's published Swagger API (api.poseidon.hcmr.gr/swagger), which only
-# covers OAuth-gated *observational* buoy/station data, no forecasts at all.
-# UNOFFICIAL AND UNDOCUMENTED: there is no published contract, version, or
-# stability guarantee for this endpoint, unlike every other data source in
-# this file. Confirmed live during development that it works with no auth
-# at this project's call volume (7 spots x 2 models, once a run) -- but it
-# could change shape or disappear without notice, which is exactly why this
-# tier is built to fail silently (same try/except-per-spot pattern as every
-# other tier) and why it's kept fully independent of tiers 1-4's code paths.
-# Greece/E.Med-specific by nature (HCMR doesn't cover other seas) -- set
-# area.json's poseidon_enabled to false for a non-Greek area's copy, which
-# skips fetching this tier entirely and omits it from the status strip.
-POSEIDON_ENABLED = _area.get("poseidon_enabled", True)
-POSEIDON_BASE = "https://nodejs.hcmr.gr/forB"
-# Field order per HCMR's own model definitions (poseidon-map/code.min.js's
-# `models` object) -- the API returns a bare comma-separated string per
-# timestep with no field names, so this order is load-bearing, not
-# discoverable from the response itself.
-POSEIDON_WIND_MODEL = "METEO"
-POSEIDON_WIND_FIELDS = ["t2m", "w10", "wangle", "cloud", "snow", "rain", "seag"]
-# WW3 (WaveWatch III) and WAM both returned live, near-identical wave data
-# in testing for this area's spots -- WW3 is the more widely used modern
-# standard, picked as primary; swap to "WAM" here if it ever seems better.
-POSEIDON_WAVE_MODEL = "WW3"
-POSEIDON_WAVE_FIELDS = ["wht", "dummy", "wangle"]
-# w10 is raw m/s (confirmed from HCMR's own unit-conversion table, which
-# treats "x" -- identity -- as the m/s option); convert to knots like every
-# other wind figure in this project.
-POSEIDON_MS_TO_KT = 1.944
-# Small nearby candidates to retry only when the wave model's exact point
-# comes back fully masked (-999) -- confirmed live that this happens for
-# genuinely-in-the-sea points near a coastline (a point ~5km away read fine),
-# same class of problem as Open-Meteo's cell_selection="sea". Deliberately
-# NOT a general 3x3 kernel: no fixed direction consistently works (a
-# masked cell's nearest valid water differs per spot depending on which way
-# the coast falls), so this tries a handful of directions/distances in
-# order and stops at the first one that has any real data, rather than
-# always fetching a fixed grid -- keeps the request count down for the 4
-# (of 7) spots that never need it at all.
-POSEIDON_WAVE_FALLBACK_OFFSETS_DEG = [
-    (-0.05, 0), (0.05, 0), (0, 0.05), (0, -0.05),
-    (-0.1, 0), (0.1, 0), (0, 0.1), (0, -0.1),
-]
+ANTHROPIC_API_KEY_FILE = ROOT / "anthropic_api_key.txt"
 
 
 def poseidon_forecast(model, lat, lon):
@@ -545,90 +305,7 @@ def print_poseidon_trip_summary(records):
         print(f"wave: {lo_s} calmest at {fnum(lo_v)}m, {hi_s} biggest at {fnum(hi_v)}m")
 
 
-# ---------------------------------------------------------------- helpers --
-
-def deg_to_compass(d):
-    if d is None:
-        return "-"
-    return ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
-            "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"][int((d + 11.25) // 22.5) % 16]
-
-
-def angular_diff(a, b):
-    if a is None or b is None:
-        return None
-    return abs((a - b + 180) % 360 - 180)
-
-
-def circular_mean_deg(values, min_r=0.15):
-    """Circular mean of bearings. Returns None when the resultant vector is
-    too short (min_r < 1.0), meaning the directions are too scattered to
-    summarise as a single bearing -- e.g. NE+SW. Caller should render None
-    as 'VAR' rather than missing data."""
-    vals = [v for v in values if v is not None]
-    if not vals:
-        return None
-    x = sum(math.cos(math.radians(v)) for v in vals)
-    y = sum(math.sin(math.radians(v)) for v in vals)
-    r = math.hypot(x, y) / len(vals)
-    if r < min_r:
-        return None
-    return math.degrees(math.atan2(y, x)) % 360
-
-
-def mean(values):
-    vals = [v for v in values if v is not None]
-    return sum(vals) / len(vals) if vals else None
-
-
-def fmt_num(v, width=5, decimals=0):
-    return f"{v:{width}.{decimals}f}" if v is not None else f"{'-':>{width}}"
-
-
-def fnum(v, decimals=1):
-    return f"{v:.{decimals}f}" if v is not None else "-"
-
-
-def now_athens_date():
-    # Name is stale after a NEW AREA change (behavior already follows TRIP_TZ,
-    # wherever that points) -- harmless to leave, or rename at your leisure.
-    return dt.datetime.now(TRIP_TZ).date()
-
-
-def trip_dates(times):
-    for i, day in enumerate(times):
-        date = dt.date.fromisoformat(day)
-        if TRIP_START <= date <= TRIP_END:
-            yield i, day
-
-
 # ----------------------------------------------------------------- network --
-
-def fetch(url, params, attempts=3):
-    # Open-Meteo occasionally times out or 5xxs on the batched kernel calls;
-    # without a retry one slow response blanks a whole spot for the run.
-    for attempt in range(attempts):
-        try:
-            # 60s: the 9-point x 3-model medium-range batch has timed out at
-            # 30s three times running (26 Sep CI run lost Keramoti entirely).
-            r = requests.get(url, params=params, timeout=60)
-            # 429: Open-Meteo's per-minute quota counts every kernel point
-            # (9 per spot per call), so a route with many spots can trip it
-            # mid-run -- wait out the minute instead of losing the spot.
-            if r.status_code == 429 and attempt < attempts - 1:
-                wait = int(r.headers.get("Retry-After", 60))
-                print(f"  429 rate-limited by {url.split('/')[2]}; waiting {wait}s "
-                      f"(retry {attempt + 1}/{attempts - 1})...", file=sys.stderr)
-                time.sleep(wait)
-                continue
-            if r.status_code < 500 or attempt == attempts - 1:
-                r.raise_for_status()
-                return r.json()
-        except (requests.Timeout, requests.ConnectionError):
-            if attempt == attempts - 1:
-                raise
-        time.sleep(5 * (attempt + 1))
-
 
 def ec46(lat, lon):
     return fetch("https://seasonal-api.open-meteo.com/v1/seasonal", {
@@ -1254,14 +931,6 @@ def print_sea_state_trip_summary(records):
 
 
 # --------------------------------------------------- dashboard.html output --
-
-def all_dates():
-    dates, d = [], TRIP_START
-    while d <= TRIP_END:
-        dates.append(d.isoformat())
-        d += dt.timedelta(days=1)
-    return dates
-
 
 def build_param_block(records, dates, field, label, unit, decimals, source_label, no_data_note):
     """One parameter's dashboard payload: per-place series across the trip,
