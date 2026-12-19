@@ -154,12 +154,14 @@ paragraph (branched by tier, plus a sea-state note) so the AI summary reasons ab
 
 | File | What it is |
 |---|---|
-| `aegean_forecast.py` | Entry point (`python3 aegean_forecast.py`): runs the pipeline -- fetch, log, AI, render. Being split into the `forecast/` package step by step; it re-exports every moved name, so it still works as before |
+| `aegean_forecast.py` | Entry point (`python3 aegean_forecast.py`): `main()` runs the pipeline in order -- fetch each tier, log, AI, render. The work itself lives in the `forecast/` package; this file re-exports those names, so older imports keep working |
 | `forecast/config.py` | Loads `area.json` and derives every setting the pipeline reads (trip window, spots, models, thresholds, file paths) |
 | `forecast/util.py` | Shared helpers: compass/angle maths, number formatting, trip dates, the 3x3 kernel, the HTTP `fetch()` retry helper |
 | `forecast/sources/` | One module per data source: `ec46`, `medium` (3-model consensus), `marine` (sea state + ECMWF WAM gap fill), `poseidon`, `charts` (ECMWF opencharts), `upper_air` (500 hPa + convection) |
 | `forecast/records.py` | Turns raw API responses into per-spot daily records (kernel combining, model-disagreement flags) and `runs.csv` rows |
 | `forecast/runlog.py` / `forecast/report.py` | Writes `runs.csv`; prints the console tables and trip summaries |
+| `forecast/ai.py` | Everything Claude: the on/off/auto switch, API key lookup, and the four prompts (sailing briefing, card summaries, disagreement notes, chart summaries). Any Claude failure skips that summary instead of stopping the run |
+| `forecast/render.py` | Builds the dashboard payload and writes `dashboard.html` / `site/` |
 | `tools/config_editor.py` | Local map editor for `area.json`'s forecast spots and route stops -- see "Editing spots and route stops on a map" |
 | `router/` | Weather router (JavaScript, runs in the browser and in Node) -- see "Weather routing" |
 | `tests/` | Unit tests and the golden-master replay suite -- see "Tests" |
