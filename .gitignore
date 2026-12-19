@@ -16,3 +16,7 @@ cron.log
 charts/
 
 .playwright-mcp/
+
+# Config editor backup and agent worktrees
+area.json.bak
+.claude/

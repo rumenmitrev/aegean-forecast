@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>area.json editor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html,body{height:100%;margin:0;font:13px/1.35 system-ui,sans-serif;color:#1d2733}
+  #app{display:flex;height:100%}
+  #map{flex:1;min-width:0}
+  #side{width:390px;overflow-y:auto;background:#f6f8fa;border-left:1px solid #cdd5dd;padding:8px 10px;box-sizing:border-box}
+  h2{font-size:13px;margin:12px 0 4px;display:flex;align-items:center;gap:6px}
+  .modes button,.btn{font:inherit;padding:4px 8px;border:1px solid #9aa7b4;background:#fff;border-radius:4px;cursor:pointer}
+  .modes button.on{background:#1b6ec2;color:#fff;border-color:#1b6ec2}
+  .btn.primary{background:#1b6ec2;color:#fff;border-color:#1b6ec2}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .row{background:#fff;border:1px solid #d5dce3;border-radius:4px;padding:4px 6px;margin:4px 0}
+  .row.err{border-color:#c0392b}.row.warn{border-color:#d68910}
+  .row .line{display:flex;gap:4px;align-items:center;margin:2px 0}
+  .row input{font:inherit;padding:2px 4px;border:1px solid #c3ccd5;border-radius:3px;min-width:0}
+  .row input.n{flex:1}.row input.s{width:90px}
+  .num{display:inline-block;min-width:18px;text-align:center;font-weight:600}
+  .coord{color:#667;font-size:11px;margin-left:auto}
+  .ic{padding:0 5px}
+  .msg{font-size:11.5px}.msg.e{color:#c0392b}.msg.w{color:#b9770e}
+  #summary{margin:6px 0;font-size:12px}
+  #status{white-space:pre-wrap;font:11px monospace;background:#fff;border:1px solid #d5dce3;padding:4px;max-height:160px;overflow:auto;display:none}
+  .pin-spot{width:10px;height:10px;border-radius:50%;background:#1b6ec2;border:2px solid #fff;box-shadow:0 0 0 1px #1b6ec2;position:relative}
+  .pin-spot span{position:absolute;left:12px;top:-3px;font-size:10px;white-space:nowrap;color:#0b3d70;text-shadow:0 0 2px #fff,0 0 2px #fff}
+  .pin-stop{width:22px;height:22px;border-radius:50%;background:#e67e22;border:2px solid #fff;color:#fff;font-weight:700;text-align:center;line-height:18px;box-shadow:0 0 0 1px #a04000;box-sizing:border-box}
+  .sel{outline:3px solid #f1c40f}
+  .hint{color:#667;font-size:11.5px}
+</style></head><body>
+<div id="app"><div id="map"></div>
+<div id="side">
+  <div class="modes"><b>Click mode:</b>
+    <button data-mode="spot">Add forecast spot</button>
+    <button data-mode="stop">Add route stop</button>
+    <button data-mode="select">Select</button></div>
+  <div class="hint">Drag markers to move them. Blue dots = forecast spots (weather is sampled there); orange numbers = route stops (harbours; each consecutive pair is a leg).</div>
+  <h2>Route stops <span id="loop" class="hint"></span> <span style="margin-left:auto"><button class="btn" id="closeLoop">Close loop</button></span></h2>
+  <div id="stops"></div>
+  <h2>Forecast spots</h2>
+  <div id="spots"></div>
+  <div id="summary"></div>
+  <div><button class="btn primary" id="save">Save area.json</button>
+       <button class="btn" id="reload">Reload from disk</button>
+       <button class="btn" id="rebuild" style="display:none">Rebuild coastline</button></div>
+  <pre id="status"></pre>
+</div></div>
+<script>
+const $ = s => document.querySelector(s);
+let spots = [], stops = [], bbox = null, land = [], mode = 'spot', selected = null, dirty = false;
+let spotMarkers = [], stopMarkers = [], routeLine = null;
+const map = L.map('map', {zoomControl: true});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const r4 = v => Math.round(v * 1e4) / 1e4;
+
+// ---- geometry
+function inRing(lon, lat, ring) {
+  let c = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function onLand(p) {
+  for (const poly of land) {
+    if (!inRing(p.lon, p.lat, poly[0])) continue;
+    let hole = false;
+    for (let k = 1; k < poly.length; k++) if (inRing(p.lon, p.lat, poly[k])) { hole = true; break; }
+    if (!hole) return true;
+  }
+  return false;
+}
+function nm(a, b) {
+  const R = 3440.065, d = Math.PI / 180;
+  const dl = (b.lat - a.lat) * d, dn = (b.lon - a.lon) * d;
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * d) * Math.cos(b.lat * d) * Math.sin(dn / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const isCircular = () => stops.length > 2 && nm(stops[0], stops[stops.length - 1]) < 0.1;
+function outsideBbox(p) { return bbox && (p.lon < bbox[0] || p.lon > bbox[2] || p.lat < bbox[1] || p.lat > bbox[3]); }
+
+// ---- validation
+function validate() {
+  const E = {spot: {}, stop: {}}, W = {spot: {}, stop: {}}, top = [];
+  const add = (o, k, i, m) => (o[k][i] = o[k][i] || []).push(m);
+  ['name', 'short', 'short_mobile'].forEach(key => {
+    const seen = {};
+    spots.forEach((s, i) => {
+      const v = (s[key] || '').trim();
+      if (!v) return add(E, 'spot', i, key + ' required');
+      if (key in seen) add(E, 'spot', i, key + ' duplicates spot ' + (seen[v] + 1)); else seen[v] = i;
+    });
+  });
+  spots.forEach((s, i) => {
+    if (onLand(s)) add(E, 'spot', i, 'forecast spot is on land');
+    if (outsideBbox(s)) add(W, 'spot', i, 'outside coastline bbox: coastline must be rebuilt');
+  });
+  let last = null;
+  stops.forEach((s, i) => {
+    if (!(s.name || '').trim()) add(E, 'stop', i, 'name required');
+    if (s.depart) {
+      const ok = /^\d{4}-\d{2}-\d{2}$/.test(s.depart) && !isNaN(Date.parse(s.depart)) &&
+                 new Date(s.depart + 'T00:00:00Z').toISOString().slice(0, 10) === s.depart;
+      if (!ok) add(E, 'stop', i, 'depart must be a valid YYYY-MM-DD date');
+      else { if (last && s.depart < last) add(E, 'stop', i, 'depart is earlier than a previous stop'); last = s.depart; }
+    }
+    if (onLand(s)) add(W, 'stop', i, 'on land per the (simplified) coastline - fine for a harbour, check it');
+    if (outsideBbox(s)) add(W, 'stop', i, 'outside coastline bbox: coastline must be rebuilt');
+  });
+  if (!bbox) top.push('No coastline.json: land checks are off.');
+  return {E, W, top};
+}
+const count = o => Object.values(o.spot).concat(Object.values(o.stop)).reduce((a, l) => a + l.length, 0);
+
+// ---- rendering
+function spotIcon(s) { return L.divIcon({className: '', iconSize: [10, 10], iconAnchor: [7, 7],
+  html: `<div class="pin-spot"><span>${esc(s.short || '')}</span></div>`}); }
+function stopIcon(i) { return L.divIcon({className: '', iconSize: [22, 22], iconAnchor: [11, 11],
+  html: `<div class="pin-stop">${i + 1}</div>`}); }
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+function drawMap() {
+  spotMarkers.forEach(m => m.remove()); stopMarkers.forEach(m => m.remove());
+  spotMarkers = spots.map((s, i) => mk(s, spotIcon(s), 'spot', i));
+  stopMarkers = stops.map((s, i) => mk(s, stopIcon(i), 'stop', i));
+  drawRoute();
+}
+function mk(p, icon, kind, i) {
+  const m = L.marker([p.lat, p.lon], {icon, draggable: true, zIndexOffset: kind === 'stop' ? 500 : 0}).addTo(map);
+  m.bindTooltip(p.name || '(unnamed)');
+  m.on('dragend', () => { const ll = m.getLatLng(); p.lat = r4(ll.lat); p.lon = r4(ll.lng); dirty = true; renderPanel(); });
+  m.on('click', () => { if (mode === 'select') select(kind, i); });
+  return m;
+}
+function drawRoute() {
+  if (routeLine) routeLine.remove();
+  routeLine = L.polyline(stops.map(s => [s.lat, s.lon]), {color: '#e67e22', weight: 3, opacity: .85, dashArray: isCircular() ? null : '6 4'}).addTo(map);
+}
+function select(kind, i) { selected = {kind, i}; renderPanel();
+  const el = document.querySelector(`[data-row="${kind}-${i}"]`); if (el) el.scrollIntoView({block: 'nearest'}); }
+
+function rowHtml(kind, p, i, n) {
+  const sel = selected && selected.kind === kind && selected.i === i;
+  const inp = (f, ph, cls, extra = '') => `<input class="${cls}" data-f="${f}" placeholder="${ph}" ${extra} value="${esc(p[f] || '')}">`;
+  const l2 = kind === 'spot' ? inp('short', 'short', 's') + inp('short_mobile', '3-letter', 's', 'maxlength="6"')
+                             : inp('depart', 'depart YYYY-MM-DD', 's', 'style="width:140px"');
+  return `<div class="row${sel ? ' sel' : ''}" data-row="${kind}-${i}" data-kind="${kind}" data-i="${i}">
+    <div class="line"><span class="num">${i + 1}</span>${inp('name', 'name', 'n')}</div>
+    <div class="line">${l2}<span class="coord">${p.lat}, ${p.lon}</span></div>
+    <div class="line"><button class="btn ic" data-a="up" ${i === 0 ? 'disabled' : ''}>↑</button><button class="btn ic" data-a="down" ${i === n - 1 ? 'disabled' : ''}>↓</button><button class="btn ic" data-a="del">✕ delete</button></div>
+  </div><div class="msgs"></div>`;
+}
+function renderPanel() {
+  $('#stops').innerHTML = stops.map((p, i) => rowHtml('stop', p, i, stops.length)).join('') || '<div class="hint">No route stops yet.</div>';
+  $('#spots').innerHTML = spots.map((p, i) => rowHtml('spot', p, i, spots.length)).join('') || '<div class="hint">No forecast spots yet.</div>';
+  $('#loop').textContent = isCircular() ? '— circular route' : (stops.length > 1 ? '— one-way' : '');
+  drawMap(); showValidation();
+}
+function showValidation() {
+  const v = validate();
+  document.querySelectorAll('.row').forEach(r => {
+    const k = r.dataset.kind, i = +r.dataset.i, e = v.E[k][i] || [], w = v.W[k][i] || [];
+    r.classList.toggle('err', !!e.length); r.classList.toggle('warn', !e.length && !!w.length);
+    r.nextElementSibling.innerHTML = e.map(m => `<div class="msg e">⛔ ${esc(m)}</div>`).concat(w.map(m => `<div class="msg w">⚠ ${esc(m)}</div>`)).join('');
+  });
+  const ne = count(v.E), nw = count(v.W);
+  $('#summary').innerHTML = `${ne ? '<span class="msg e">' + ne + ' error(s) - fix before saving.</span> ' : ''}${nw ? '<span class="msg w">' + nw + ' warning(s).</span> ' : ''}${!ne && !nw ? 'No problems. ' : ''}${v.top.map(esc).join(' ')}`;
+  $('#save').disabled = !!ne;
+  return v;
+}
+function refreshLabels() { spotMarkers.forEach((m, i) => m.setIcon(spotIcon(spots[i]))); }
+
+function onPanel(ev) {
+  const row = ev.target.closest('.row'); if (!row) return;
+  const list = row.dataset.kind === 'spot' ? spots : stops, i = +row.dataset.i;
+  if (ev.type === 'input' && ev.target.dataset.f) {
+    const f = ev.target.dataset.f, v = ev.target.value;
+    if (f === 'depart' && !v.trim()) delete list[i][f]; else list[i][f] = v;
+    dirty = true; showValidation(); refreshLabels();
+    if (f === 'name') (row.dataset.kind === 'spot' ? spotMarkers : stopMarkers)[i].setTooltipContent(v);
+    return;
+  }
+  if (ev.type === 'click') {
+    const a = ev.target.dataset.a;
+    if (a === 'del') list.splice(i, 1);
+    else if (a === 'up' && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+    else if (a === 'down' && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
+    else { selected = {kind: row.dataset.kind, i}; const p = list[i]; map.panTo([p.lat, p.lon]); return renderPanel(); }
+    dirty = true; selected = null; renderPanel();
+  }
+}
+['#stops', '#spots'].forEach(s => { $(s).addEventListener('input', onPanel); $(s).addEventListener('click', onPanel); });
+
+document.querySelectorAll('.modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+function setMode(m) { mode = m; document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  map.getContainer().style.cursor = m === 'select' ? '' : 'crosshair'; }
+map.on('click', e => {
+  if (mode === 'select') return;
+  const lat = r4(e.latlng.lat), lon = r4(e.latlng.lng);
+  if (mode === 'spot') spots.push({name: '', lat, lon, short: '', short_mobile: ''});
+  else stops.push({name: '', lat, lon});
+  dirty = true; selected = {kind: mode, i: (mode === 'spot' ? spots : stops).length - 1}; renderPanel();
+  const inp = document.querySelector(`[data-row="${selected.kind}-${selected.i}"] input`); if (inp) { inp.scrollIntoView({block: 'nearest'}); inp.focus(); }
+});
+$('#closeLoop').onclick = () => {
+  if (stops.length < 2) return log('Add at least two stops first.');
+  if (isCircular()) return log('Route is already circular.');
+  const f = stops[0]; stops.push({name: f.name, lat: f.lat, lon: f.lon}); dirty = true; renderPanel();
+};
+
+function log(t, show = true) { const s = $('#status'); s.style.display = show ? 'block' : 'none'; s.textContent = t; }
+function fit() {
+  const pts = spots.concat(stops).map(p => [p.lat, p.lon]);
+  if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15));
+  else if (bbox) map.fitBounds([[bbox[1], bbox[0]], [bbox[3], bbox[2]]]);
+  else map.setView([37.5, 25], 7);
+}
+async function load(refit = true) {
+  const r = await fetch('/api/config'); const c = await r.json();
+  if (c.error) return log(c.error);
+  spots = c.spots; stops = c.stops; bbox = c.coastline && c.coastline.bbox; land = (c.coastline && c.coastline.land) || [];
+  dirty = false; selected = null; renderPanel(); if (refit) fit();
+  if (c.trip_start) document.title = `area.json editor (${c.trip_start} → ${c.trip_end}, ${c.timezone})`;
+}
+$('#reload').onclick = () => { if (!dirty || confirm('Discard unsaved changes?')) load(false); };
+$('#save').onclick = async () => {
+  const v = validate(); if (count(v.E)) return;
+  const body = {spots: spots.map(s => ({name: s.name.trim(), lat: s.lat, lon: s.lon, short: s.short.trim(), short_mobile: s.short_mobile.trim()})),
+                stops: stops.map(s => { const o = {name: s.name.trim(), lat: s.lat, lon: s.lon}; if (s.depart) o.depart = s.depart; return o; })};
+  const r = await fetch('/api/save', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!j.ok) return log('Save failed:\n' + (j.errors || []).join('\n'));
+  dirty = false;
+  log(j.changed ? 'Saved (backup: ' + j.backup + ').' : 'No changes to save.');
+  if (j.spots_changed) { $('#rebuild').style.display = ''; log($('#status').textContent + '\nForecast spots changed: rebuild the coastline (needs network, takes a while).'); }
+};
+$('#rebuild').onclick = async () => {
+  $('#rebuild').disabled = true; log('Rebuilding coastline… (python3 fetch_coastline.py)');
+  try { const r = await fetch('/api/rebuild-coastline', {method: 'POST'}); const j = await r.json();
+    log((j.ok ? 'Coastline rebuilt.\n' : 'Rebuild FAILED.\n') + (j.output || ''));
+    if (j.ok) { await load(false); $('#rebuild').style.display = 'none'; }
+  } catch (e) { log('Rebuild request failed: ' + e); }
+  $('#rebuild').disabled = false;
+};
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+setMode('spot'); load();
+</script></body></html>
