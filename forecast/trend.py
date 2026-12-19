@@ -37,6 +37,11 @@ def _settings(s):
     return d
 
 
+def settings_from_area(area_trend):
+    """Defaults overlaid with area.json's "trend" block (None/{} => defaults)."""
+    return _settings(area_trend)
+
+
 def run_weight(age_hours, source, settings=None):
     """0.5 ** (age/half_life) x source weight."""
     s = _settings(settings)

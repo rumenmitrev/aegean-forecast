@@ -69,10 +69,13 @@ Package layout (this file is the entry point: re-exports + main()):
     forecast/records.py  turns source output into records and runs.csv rows
     forecast/runlog.py   appends rows to runs.csv
     forecast/report.py   console tables and trip-wide summaries
+    forecast/history.py  saves each run's forecast to history/ (one small file per run)
+    forecast/trend.py    most-probable value + stability/confidence from the saved runs
     forecast/ai.py       Claude calls (card/sailing/chart summaries, disagreement notes)
     forecast/render.py   dashboard payload building and HTML writing
 """
 import csv
+import pathlib
 import datetime as dt
 import sys
 import time
@@ -82,7 +85,7 @@ from forecast.config import (
     ROOT, strip_json_comments, load_area_config, _area,
     TRIP_START, TRIP_END, TRIP_TZ, CHART_PROJECTION, SITE_URL, SPOTS,
     EXTENDED_RANGE_DAYS, MEDIUM_RANGE_DAYS,
-    CHART_PRODUCTS, CHARTS_DIR, RUNS_CSV, DASHBOARD_OUT, SITE_DIR,
+    CHART_PRODUCTS, CHARTS_DIR, RUNS_CSV, HISTORY_DIR, TREND_AREA, DASHBOARD_OUT, SITE_DIR,
     SAILING_SUMMARY_MODEL,
     SPREAD_WIND_KT, SPREAD_DIR_DEG, DIR_FLAG_MIN_WIND_KT,
     MEDIUM_MODELS, MEDIUM_MODEL_LABELS, MEDIUM_MODELS_LABEL,
@@ -123,11 +126,30 @@ from forecast.records import (
     extract_poseidon_records, ec46_run_rows, medium_run_rows, sea_state_run_rows,
     poseidon_run_rows,
 )
+# Forecast history and trend
+from forecast import history, trend
 # Dashboard rendering
 from forecast.render import (
     FILL_NOTES, cell_notes, build_param_block, build_direction_block, placeholder_block,
     build_dashboard_payload, write_dashboard,
 )
+
+
+def save_history_and_trend(run_stamp, wind_records, sea_records, wind_source_label):
+    """Store this run in history/, reload the runs for this trip and compute
+    the most-probable trend. -> {"runs", "run_stamps", "trends"}."""
+    settings = trend.settings_from_area(TREND_AREA)
+    saved = history.save_run(HISTORY_DIR, run_stamp, TRIP_START, TRIP_END, SPOTS,
+                             wind_records, sea_records, wind_source_label)
+    print(f"History: saved {pathlib.Path(saved).name}" if saved
+          else "History: nothing to save this run (no wind or sea data yet).")
+    runs = history.load_runs(HISTORY_DIR, TRIP_START, TRIP_END, SPOTS,
+                             max_age_days=settings["max_age_days"], now=run_stamp)
+    trends = trend.compute_trends(runs, run_stamp, settings)
+    conf = [t["confidence"] for t in trends.values()]
+    print(f"Trend: {len(runs)} run(s) used; confidence high {conf.count('high')}, "
+          f"medium {conf.count('medium')}, low {conf.count('low')}.")
+    return {"runs": len(runs), "run_stamps": [r["run_stamp"] for r in runs], "trends": trends}
 
 
 def main():
@@ -370,13 +392,15 @@ def main():
         else:
             print("  (no convection data)")
 
+    trend_info = save_history_and_trend(run_stamp, wind_records, sea_records, wind_source_label)
+
     print("Generating per-card summaries...")
     card_summaries = generate_card_summaries(wind_records, wind_source_label, sea_records, upper, convection)
     if card_summaries:
         print(f"  Got summaries for: {', '.join(card_summaries.keys())}")
 
     sailing_summary = generate_sailing_summary(wind_records, wind_source_label, sea_records,
-                                               previous_run_csv, upper, convection)
+                                               previous_run_csv, upper, convection, trend=trend_info)
     if sailing_summary:
         print(f"##### Sailing summary ({SAILING_SUMMARY_MODEL}, read the numbers above too) #####")
         print(sailing_summary)
@@ -390,7 +414,7 @@ def main():
         poseidon_records=poseidon_records,
         poseidon_opens_note="HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip",
         tiers=tiers, sailing_summary=sailing_summary, upper=upper, convection=convection,
-        card_summaries=card_summaries,
+        card_summaries=card_summaries, trend=trend_info,
     )
     write_dashboard(payload)
     print(f"\nDashboard written to {DASHBOARD_OUT} (publish dir: {SITE_DIR}/)")

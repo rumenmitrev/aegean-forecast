@@ -69,8 +69,9 @@ Every run:
 Automated via a GitHub Actions workflow (`.github/workflows/forecast.yml`, currently manual-only:
 **Actions -> Aegean forecast -> Run workflow**, or `gh workflow run forecast.yml -f ai=config`):
 
-- **`run` job** -- runs the script, commits `runs.csv` back to the repo (the next run compares
-  against it), and uploads `site/` as the Pages artifact. `charts/` (chart PNGs, their URL cache and
+- **`run` job** -- first runs the tests (a failing test stops the run before anything is fetched or
+  published), then the script, commits `runs.csv` and `history/` back to the repo (the next run
+  compares against them), and uploads `site/` as the Pages artifact. `charts/` (chart PNGs, their URL cache and
   the cached Claude chart descriptions) is carried between runs with the Actions cache, so unchanged
   charts aren't re-downloaded or re-described (no repeat API spend).
 - **`pages` job** -- publishes that artifact to GitHub Pages (repo Settings -> Pages -> Source:
@@ -150,6 +151,42 @@ for a reader, and the Claude prompt in `generate_sailing_summary()` gets its own
 paragraph (branched by tier, plus a sea-state note) so the AI summary reasons about
 `model_flag`/gust/wave correctly instead of assuming a plain point forecast.
 
+## Forecast history & trend
+
+Every run saves its forecast to `history/<run time>.json.gz`: the wind, gust, direction, rain,
+temperature and wave values for every spot and trip day, plus the source and model-disagreement
+flag. A file is about 4 kB and `history/` is committed by the workflow, so it builds up run by run.
+Only runs for the same trip dates and spots are used; changing either starts a fresh series.
+Nothing is saved when no data is available yet.
+
+From those runs the script works out a **most probable** value for each spot, day and field
+(wind, max wind, gust, direction, waves, rain): a weighted average of up to the last 8 runs no
+older than 5 days. A run's weight halves every 24 hours of age, so newer forecasts count more, and
+the medium-range model consensus counts fully while the extended-range (EC46) mean counts 0.3.
+Direction is averaged as an angle, and shown as "VAR" when the runs point every which way.
+
+How to read it:
+- **Stability** -- *steady* (runs agree), *drifting up/down* (each run moved the same way),
+  *flip-flopping* (runs keep swinging back and forth), or *single run* (nothing to compare yet).
+- **Confidence** -- *high*: steady, runs close together, at least 3 runs and no model disagreement
+  in the latest; *low*: flip-flopping, runs far apart, extended-range data only, or variable
+  direction; *medium*: everything else.
+
+Use: from the second run on, the AI sailing summary gets the table and adds a "Most probable
+forecast" paragraph per trip day (how confident, why, which days are drifting or flip-flopping),
+and the dashboard data (`payload.trend`) carries the same values plus a short value history for
+each cell, ready for a dashboard card. The console prints one `History:` and one `Trend:` line.
+
+Tune it in `area.json`'s optional `"trend"` block (every key has a default):
+
+| Key | Default | Meaning |
+|---|---|---|
+| `max_runs` | 8 | Use at most this many of the latest runs |
+| `max_age_days` | 5 | Ignore runs older than this |
+| `half_life_hours` | 24 | A run's weight halves every this many hours |
+| `source_weights` | `medium` 1.0, `ec46` 0.3 | How much each source counts |
+| `thresholds` | wind 3 kn, gust 4 kn, wave 0.3 m, direction 30 deg, rain 2 mm | Run-to-run change that counts as "moved"; also the spread that separates high from medium and low confidence |
+
 ## Files
 
 | File | What it is |
@@ -161,6 +198,8 @@ paragraph (branched by tier, plus a sea-state note) so the AI summary reasons ab
 | `forecast/records.py` | Turns raw API responses into per-spot daily records (kernel combining, model-disagreement flags) and `runs.csv` rows |
 | `forecast/runlog.py` / `forecast/report.py` | Writes `runs.csv`; prints the console tables and trip summaries |
 | `forecast/ai.py` | Everything Claude: the on/off/auto switch, API key lookup, and the four prompts (sailing briefing, card summaries, disagreement notes, chart summaries). Any Claude failure skips that summary instead of stopping the run |
+| `forecast/history.py` | Saves each run's forecast as one small file in `history/` and reads the earlier runs back |
+| `forecast/trend.py` | Blends the saved runs into a most-probable value per trip day, with a stability and confidence read-out |
 | `forecast/render.py` | Builds the dashboard payload and writes `dashboard.html` / `site/` |
 | `tools/config_editor.py` | Local map editor for `area.json`'s forecast spots and route stops -- see "Editing spots and route stops on a map" |
 | `router/` | Weather router (JavaScript, runs in the browser and in Node) -- see "Weather routing" |
@@ -169,6 +208,7 @@ paragraph (branched by tier, plus a sea-state note) so the AI summary reasons ab
 | `dashboard_template.html` | Static HTML/CSS/JS shell; `aegean_forecast.py` fills in the data (including header text and place labels, sourced from `area.json`) |
 | `fetch_coastline.py` | One-off tool: fetches real OSM coastline for the map card (rerun only when `area.json`'s spots change) |
 | `runs.csv` | Latest run's data, one row per place/day/tier (committed; the next run diffs against it) |
+| `history/` | One small gzipped file per run (~4 kB), committed -- see "Forecast history & trend" |
 | `charts/` | Downloaded ECMWF synoptic chart PNGs (both products, per trip day) + URL/summary cache; copied to `site/charts/` at write time. Gitignored; kept between CI runs by the Actions cache |
 | `dashboard.html` / `site/index.html` | Generated output, gitignored (`site/` is what GitHub Pages publishes) |
 | `site/charts/` | Chart PNGs published alongside `index.html` |
@@ -259,12 +299,15 @@ node --test router/                  # router tests (Node 20)
 - `tests/unit/` -- the pure logic: config parsing, angle maths, kernel combining, disagreement
   flags, the record extractors, dashboard blocks, fetch retries, `fetch_coastline` geometry, the
   config editor.
-- `tests/golden/` -- runs the **whole pipeline** offline in six scenarios (all tiers live, a
-  second steady-state run, Claude off, EC46 only, trip far out, failing sources) from recorded
+- `tests/golden/` -- runs the **whole pipeline** offline in seven scenarios (all tiers live, a
+  second steady-state run, one seeded with three earlier history runs so the trend section is
+  exercised, Claude off, EC46 only, trip far out, failing sources) from recorded
   HTTP responses, with a frozen clock and a fake Claude client, and compares every output byte
   for byte: console, `runs.csv`, dashboard, payload and every request that would go to Claude.
   No network, no API credits. A refactor must leave it green; a deliberate change of behaviour
   is re-baselined with `python3 tests/golden/harness.py bless` -- see `tests/golden/README.md`.
+- **In CI** the workflow runs both test suites before every forecast; a failing test stops the run
+  before anything is committed or published.
 
 ## Setting up a new area
 

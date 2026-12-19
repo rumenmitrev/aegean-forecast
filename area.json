@@ -189,6 +189,27 @@
     "heading_step_deg": 5
   },
 
+  // ---- Forecast history and trend, optional -----------------------------------
+  // Every run saves its forecast to history/ (one small file per run). The
+  // "most probable" value for each trip day blends the last few runs: newer
+  // runs and the better source count more. All keys are optional; leaving the
+  // block out uses the values shown here.
+  "trend": {
+    // Use at most this many of the latest runs per trip day.
+    "max_runs": 8,
+    // Ignore runs older than this many days.
+    "max_age_days": 5,
+    // A run's weight halves every this many hours of age.
+    "half_life_hours": 24,
+    // How much each source counts next to the others (1.0 = full weight).
+    // "medium" = medium-range model consensus, "ec46" = extended-range mean.
+    "source_weights": {"medium": 1.0, "ec46": 0.3},
+    // Run-to-run change (same units as the field: kn, m, degrees, mm) above
+    // which a forecast counts as moved; also sets the spread that separates
+    // high from medium and low confidence.
+    "thresholds": {"wind_mean": 3, "wind_max": 3, "gust": 4, "wave": 0.3, "dir": 30, "rain": 2}
+  },
+
   // ---- AI sailing summary context, optional ---------------------------------
   // A paragraph of area-specific sailing effects (channel funneling, gap
   // winds, which spots are sheltered) fed to the Claude prompt. Leave this

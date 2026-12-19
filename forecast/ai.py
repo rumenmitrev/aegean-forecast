@@ -18,7 +18,8 @@ from forecast.config import (
     T500_COLD_POOL_C, T500_NORMAL_C, TRIP_SEASON, MEDIUM_MODELS, MEDIUM_MODEL_LABELS,
     MEDIUM_MODELS_LABEL,
 )
-from forecast.util import deg_to_compass, kernel_span_km
+from forecast.util import deg_to_compass, kernel_span_km, all_dates
+from forecast.trend import trend_table_text
 from forecast.sources.marine import SEA_FILL_MODEL, SEA_FILL_LABEL
 
 # ---- Claude on/off switch ----------------------------------------------------
@@ -251,7 +252,29 @@ Respond ONLY with valid JSON mapping card key → summary string. Example:
         return {}
 
 
-def generate_sailing_summary(wind_records, wind_source_label, sea_records, previous_run_csv, upper=None, convection=None):
+def trend_prompt_section(trend):
+    """Prompt text for the multi-run trend table; "" unless >= 2 runs, so a
+    first run's prompt is unchanged. trend = {"runs": n, "trends": {...}}."""
+    if not trend or trend.get("runs", 0) < 2 or not trend.get("trends"):
+        return ""
+    table = trend_table_text(trend["trends"], list(SPOTS.keys()), all_dates())
+    return f"""
+
+MOST PROBABLE VALUES ACROSS THE LAST {trend['runs']} FORECAST RUNS (same trip and spots). Each \
+value is a weighted blend of the runs, newer runs and the better source counting more; wind and \
+gust in kt, wave in m. 'stability' says how the forecast moved between runs (steady, drifting \
+up/down, flip-flopping); 'conf' is the confidence in the blended value; 'runs' is how many runs \
+it rests on.
+{table}
+
+In addition to the paragraph topics below, include a paragraph headed by the words "Most probable \
+forecast" (plain text, no markdown) that gives, per trip day, the most probable wind, gust, \
+direction and waves from this table, says how confident that forecast is and why (stability across \
+runs, disagreement between models), and calls out days whose forecast is drifting or flip-flopping."""
+
+
+def generate_sailing_summary(wind_records, wind_source_label, sea_records, previous_run_csv, upper=None, convection=None,
+                             trend=None):
     """Ask Claude (SAILING_SUMMARY_MODEL) to turn this run's data into a
     sailing-focused narrative. Returns None (never raises) if the API key
     isn't set up or the call fails, so the rest of the pipeline is
@@ -259,7 +282,11 @@ def generate_sailing_summary(wind_records, wind_source_label, sea_records, previ
 
     previous_run_csv (raw runs.csv text from before this run overwrote it,
     or None on the very first run) lets the model call out what changed
-    since last time instead of only describing a single snapshot."""
+    since last time instead of only describing a single snapshot.
+
+    trend = {"runs": n, "trends": compute_trends(...) result} (optional): with
+    n >= 2 runs, a trend table and a "Most probable forecast" instruction are
+    appended to the prompt; with fewer, the prompt is unchanged."""
     if not wind_records:
         return None
 
@@ -293,6 +320,8 @@ check which model was stronger in each run -- it can flip.
         "Skip any before/after comparison -- this is the first run, nothing to compare against."
     )
 
+    trend_section = trend_prompt_section(trend)
+
     # LOCAL_KNOWLEDGE comes from area.json (optional; empty string if
     # omitted). Sent as its own paragraph only when non-empty, so a new area
     # that hasn't written one yet doesn't feed the model an empty heading.
@@ -325,7 +354,7 @@ the wind/temp/rain figures below: {wind_source_label}.
 {local_knowledge_section}
 DATA:
 {summary_data_table(wind_records, sea_records, upper, convection)}
-{previous_section}
+{previous_section}{trend_section}
 
 Write a thorough (500-700 word) sailing briefing in flowing prose, organized as a few clearly \
 distinct paragraphs (blank line between each). Plain prose only -- no markdown of any kind: no \

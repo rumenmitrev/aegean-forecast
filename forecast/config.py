@@ -108,6 +108,11 @@ CHART_PRODUCTS = [
 CHART_PRODUCT = CHART_PRODUCTS[0][0]  # kept for the tier label / legacy paths
 CHARTS_DIR = ROOT / "charts"
 RUNS_CSV = ROOT / "runs.csv"
+# One small file per run (committed by the workflow); see forecast/history.py.
+HISTORY_DIR = ROOT / "history"
+# area.json's optional "trend" block (overrides only; forecast.trend merges it
+# over its defaults -- config can't import trend, which imports util -> config).
+TREND_AREA = _area.get("trend", {})
 # Real OSM coastline for the map card -- built once per area by
 # fetch_coastline.py, not regenerated on every forecast run (unlike
 # everything else write_dashboard embeds).

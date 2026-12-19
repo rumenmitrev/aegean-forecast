@@ -109,9 +109,46 @@ def placeholder_block(label, unit, opens_note):
     return {"available": False, "label": label, "unit": unit, "opensNote": opens_note}
 
 
+TREND_FIELDS = ("wind_mean", "wind_max", "gust", "dir", "wave", "rain")
+TREND_HIST_MAX = 8
+
+
+def _trend_num(v, field):
+    if v is None:
+        return None
+    return int(round(v)) % 360 if field == "dir" else round(v, 1)
+
+
+def _trend_delta(v, field):
+    if v is None:
+        return None
+    return int(round(v)) if field == "dir" else round(v, 1)
+
+
+def _trend_cell(t, field):
+    if t is None:
+        return None
+    value = "VAR" if t.get("variable") else _trend_num(t["value"], field)
+    return {"value": value, "stability": t["stability"], "confidence": t["confidence"],
+            "spread": round(t["spread"], 1), "deltaLast": _trend_delta(t["delta_last"], field),
+            "nRuns": t["n_runs"],
+            "hist": [_trend_num(o["value"], field) for o in t["series"]][-TREND_HIST_MAX:]}
+
+
+def build_trend_block(trends, dates, run_stamps=(), spots=None):
+    """JSON-friendly payload["trend"]: {runs, runStamps, fields: {field: {spot:
+    [cell or None per trip date]}}}. `trends` is trend.compute_trends' result."""
+    spots = list(SPOTS.keys()) if spots is None else list(spots)
+    fields = {}
+    for f in TREND_FIELDS:
+        fields[f] = {sp: [_trend_cell(trends.get((sp, str(d), f)), f) for d in dates] for sp in spots}
+    return {"runs": len(run_stamps), "runStamps": list(run_stamps), "fields": fields}
+
+
 def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_opens_note,
                              sea_records, sea_opens_note, poseidon_records, poseidon_opens_note,
-                             tiers, sailing_summary, upper=None, convection=None, card_summaries=None):
+                             tiers, sailing_summary, upper=None, convection=None, card_summaries=None,
+                             trend=None):
     dates = all_dates()
     params = {}
 
@@ -303,7 +340,7 @@ def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_ope
             if key in chart_summaries:
                 c["summary"] = chart_summaries[key]
 
-    return {
+    payload = {
         "dates": dates, "runStamp": run_stamp, "places": list(SPOTS.keys()),
         "tiers": tiers, "params": params, "sailingSummary": sailing_summary,
         "pageTitle": PAGE_TITLE, "eyebrow": EYEBROW, "heading": HEADING,
@@ -321,6 +358,9 @@ def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_ope
         "timezone": TRIP_TZ.key,
         "cardSummaries": card_summaries or {},
     }
+    if trend is not None:
+        payload["trend"] = build_trend_block(trend["trends"], dates, trend["run_stamps"])
+    return payload
 
 
 def write_dashboard(payload):

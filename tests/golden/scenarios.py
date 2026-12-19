@@ -27,6 +27,12 @@ SCENARIOS = {
         instant=INSTANT, area={"trip_start": "today+3", "trip_end": "today+10", "ai": "on"},
         ai_mode_env=None, claude_key=True, cassette="full_first", record=False,
         seed="full_first_state"),
+    # Three synthetic earlier runs (24/48/72 h before INSTANT; built by
+    # seeds/make_history_seed.py) -> exercises the trend prompt section + payload.
+    "full_with_history": dict(
+        instant=INSTANT, area={"trip_start": "today+3", "trip_end": "today+10", "ai": "on"},
+        ai_mode_env=None, claude_key=True, cassette="full_first", record=False,
+        seed="full_with_history"),
     "full_ai_off": dict(
         instant=INSTANT, area={"trip_start": "today+3", "trip_end": "today+10", "ai": "on"},
         ai_mode_env="off", claude_key=False, cassette="full_first", record=False, seed=None),
