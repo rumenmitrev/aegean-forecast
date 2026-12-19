@@ -356,6 +356,9 @@ present in it."""
     except anthropic.APIConnectionError as e:
         print(f"Sailing summary skipped: connection error ({e})", file=sys.stderr)
         return None
+    except Exception as e:
+        print(f"Sailing summary skipped: {e}", file=sys.stderr)
+        return None
 
     return text.strip() or None
 
