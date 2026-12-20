@@ -8914,13 +8914,6 @@
   "dirFlagMinWindKt": 5,
   "charts": [
     {
-      "date": "2026-12-19",
-      "product": "medium-mslp-wind850",
-      "label": "MSLP + 850 hPa wind",
-      "src": "charts/2026-12-19_medium-mslp-wind850.png",
-      "summary": "Canned chart summary for MSLP + 850 hPa wind valid 2026-12-19: a ridge to the west and a modest gradient over the Aegean, settled conditions."
-    },
-    {
       "date": "2026-12-20",
       "product": "medium-mslp-wind850",
       "label": "MSLP + 850 hPa wind",
@@ -8961,13 +8954,6 @@
       "label": "MSLP + 850 hPa wind",
       "src": "charts/2026-12-25_medium-mslp-wind850.png",
       "summary": "Canned chart summary for MSLP + 850 hPa wind valid 2026-12-25: a ridge to the west and a modest gradient over the Aegean, settled conditions."
-    },
-    {
-      "date": "2026-12-19",
-      "product": "medium-z500-t850",
-      "label": "500 hPa geopotential + 850 hPa temperature",
-      "src": "charts/2026-12-19_medium-z500-t850.png",
-      "summary": "Canned chart summary for 500 hPa geopotential + 850 hPa temperature valid 2026-12-19: a ridge to the west and a modest gradient over the Aegean, settled conditions."
     },
     {
       "date": "2026-12-20",

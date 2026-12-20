@@ -1,4 +1,4 @@
-Today 2026-12-20, trip starts in -2 days.
+Today 2026-12-20, trip in progress (day 3 of 8).
 AI summaries: enabled (area.json "ai" = auto).
 
 ##### ECMWF EC46 sub-seasonal, 51-member ENSEMBLE MEAN (36 km) #####
@@ -393,8 +393,8 @@ period 5.0 s area average
 ##### ECMWF official synoptic charts (fronts / highs / lows / gradient wind) #####
 Source: charts.ecmwf.int, area 'south_east_europe'. Real ECMWF rendering, not derived numbers -- read pressure contours for fronts/lows.
   MSLP + 850 hPa wind:
-    2026-12-18: beyond current forecast horizon
-    2026-12-19: saved 2026-12-19_medium-mslp-wind850.png
+    2026-12-18: past date -- no chart
+    2026-12-19: past date -- no chart
     2026-12-20: saved 2026-12-20_medium-mslp-wind850.png
     2026-12-21: saved 2026-12-21_medium-mslp-wind850.png
     2026-12-22: saved 2026-12-22_medium-mslp-wind850.png
@@ -402,8 +402,8 @@ Source: charts.ecmwf.int, area 'south_east_europe'. Real ECMWF rendering, not de
     2026-12-24: saved 2026-12-24_medium-mslp-wind850.png
     2026-12-25: saved 2026-12-25_medium-mslp-wind850.png
   500 hPa geopotential + 850 hPa temperature:
-    2026-12-18: beyond current forecast horizon
-    2026-12-19: saved 2026-12-19_medium-z500-t850.png
+    2026-12-18: past date -- no chart
+    2026-12-19: past date -- no chart
     2026-12-20: saved 2026-12-20_medium-z500-t850.png
     2026-12-21: saved 2026-12-21_medium-z500-t850.png
     2026-12-22: saved 2026-12-22_medium-z500-t850.png
@@ -546,14 +546,12 @@ Canned sailing briefing.
 
 Second paragraph of the canned briefing.
 Generating chart summaries...
-  Chart summary 2026-12-19 medium-mslp-wind850: Canned chart summary for MSLP + 850 hPa wind valid 2026-12-19: a ridge to the we...
   Chart summary 2026-12-20 medium-mslp-wind850: Canned chart summary for MSLP + 850 hPa wind valid 2026-12-20: a ridge to the we...
   Chart summary 2026-12-21 medium-mslp-wind850: Canned chart summary for MSLP + 850 hPa wind valid 2026-12-21: a ridge to the we...
   Chart summary 2026-12-22 medium-mslp-wind850: Canned chart summary for MSLP + 850 hPa wind valid 2026-12-22: a ridge to the we...
   Chart summary 2026-12-23 medium-mslp-wind850: Canned chart summary for MSLP + 850 hPa wind valid 2026-12-23: a ridge to the we...
   Chart summary 2026-12-24 medium-mslp-wind850: Canned chart summary for MSLP + 850 hPa wind valid 2026-12-24: a ridge to the we...
   Chart summary 2026-12-25 medium-mslp-wind850: Canned chart summary for MSLP + 850 hPa wind valid 2026-12-25: a ridge to the we...
-  Chart summary 2026-12-19 medium-z500-t850: Canned chart summary for 500 hPa geopotential + 850 hPa temperature valid 2026-1...
   Chart summary 2026-12-20 medium-z500-t850: Canned chart summary for 500 hPa geopotential + 850 hPa temperature valid 2026-1...
   Chart summary 2026-12-21 medium-z500-t850: Canned chart summary for 500 hPa geopotential + 850 hPa temperature valid 2026-1...
   Chart summary 2026-12-22 medium-z500-t850: Canned chart summary for 500 hPa geopotential + 850 hPa temperature valid 2026-1...

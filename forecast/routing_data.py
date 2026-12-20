@@ -108,8 +108,10 @@ def _close(a, b, nm=0.1):
     return math.hypot(dx, dy) < nm
 
 
-def grid_note(days_out, medium_range_days, trip_start):
+def grid_note(days_out, medium_range_days, trip_start, trip_over=False):
     """Why there is no grid (phrased like the other tiers' "opens ~" notes)."""
+    if trip_over:
+        return "Routing closed -- the trip is over"
     if days_out > medium_range_days:
         opens = trip_start - __import__("datetime").timedelta(days=medium_range_days)
         return f"Routing opens ~{opens} ({medium_range_days} days before the trip)"

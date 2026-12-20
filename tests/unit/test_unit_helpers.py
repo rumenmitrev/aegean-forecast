@@ -220,3 +220,18 @@ def test_claude_api_key_gated_off(monkeypatch, tmp_path):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "env-key")
     monkeypatch.setattr(af.ai, "_ai_off_reason", "AI off for this run")
     assert af.claude_api_key() is None
+
+
+def test_trip_phase_before_during_after():
+    import datetime as dt
+    s, e = af.TRIP_START, af.TRIP_END
+    assert af.trip_phase(s - dt.timedelta(days=1)) == "before"
+    assert af.trip_phase(s) == "during" and af.trip_phase(e) == "during"
+    assert af.trip_phase(e + dt.timedelta(days=1)) == "after"
+
+
+def test_grid_note_trip_over_and_future():
+    import datetime as dt
+    from forecast import routing_data
+    assert routing_data.grid_note(-10, 15, dt.date(2027, 4, 16), trip_over=True) == "Routing closed -- the trip is over"
+    assert "opens ~2027-04-01" in routing_data.grid_note(30, 15, dt.date(2027, 4, 16))

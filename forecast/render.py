@@ -8,7 +8,7 @@ from forecast.config import (
     OFFICIAL_SOURCES, PAGE_TITLE, POSEIDON_ENABLED, SITE_DIR, SITE_URL, SPOTS,
     SPOT_LABELS, SPREAD_DIR_DEG, SPREAD_WIND_KT, TRIP_END, TRIP_START, TRIP_TZ,
 )
-from forecast.util import all_dates, circular_mean_deg, deg_to_compass
+from forecast.util import TRIP_OVER_NOTE, all_dates, circular_mean_deg, deg_to_compass
 from forecast.sources.marine import SEA_FILL_LABEL, SEA_FILL_MODEL
 from forecast.ai import generate_chart_summaries, generate_disagreement_notes
 
@@ -148,8 +148,10 @@ def build_trend_block(trends, dates, run_stamps=(), spots=None):
 def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_opens_note,
                              sea_records, sea_opens_note, poseidon_records, poseidon_opens_note,
                              tiers, sailing_summary, upper=None, convection=None, card_summaries=None,
-                             trend=None, routing=None):
+                             trend=None, routing=None, trip_over=False):
     dates = all_dates()
+    def nd(note):  # "no data yet -- rerun closer" placeholders, reworded once the trip is over
+        return TRIP_OVER_NOTE if trip_over else note
     params = {}
 
     wind_specs = [
@@ -165,7 +167,7 @@ def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_ope
     for key, label, unit, decimals in wind_specs:
         if wind_records:
             block = build_param_block(wind_records, dates, key, label, unit, decimals, wind_source_label,
-                                      "No data for these trip dates yet -- rerun closer to the trip")
+                                      nd("No data for these trip dates yet -- rerun closer to the trip"))
             if key == "wind_mean" and block.get("available"):
                 flags_s, wind_span_s, gust_span_s, dir_spread_s, per_model_s = {}, {}, {}, {}, {}
                 for spot in list(SPOTS.keys()):
@@ -214,7 +216,7 @@ def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_ope
 
     if wind_records:
         dir_block = build_direction_block(wind_records, dates, "dir", "Wind direction", wind_source_label,
-                                          "No data for these trip dates yet -- rerun closer to the trip")
+                                          nd("No data for these trip dates yet -- rerun closer to the trip"))
         if dir_block.get("available"):
             # Re-use the flag data already computed for wind_mean so the
             # direction table can also show the ⚠ and open the same popup.
@@ -254,7 +256,7 @@ def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_ope
     for key, label, unit, decimals in sea_specs:
         if sea_records:
             params[key] = build_param_block(sea_records, dates, key, label, unit, decimals, sea_source_label,
-                                             "Marine model doesn't reach these trip dates yet -- rerun closer to the trip")
+                                             nd("Marine model doesn't reach these trip dates yet -- rerun closer to the trip"))
         else:
             params[key] = placeholder_block(label, unit, sea_opens_note)
 
@@ -275,7 +277,7 @@ def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_ope
 
     if sea_records:
         params["wave_dir"] = build_direction_block(sea_records, dates, "dir", "Wave direction", sea_source_label,
-                                                    "Marine model doesn't reach these trip dates yet -- rerun closer to the trip")
+                                                    nd("Marine model doesn't reach these trip dates yet -- rerun closer to the trip"))
     else:
         params["wave_dir"] = placeholder_block("Wave direction", "", sea_opens_note)
 
@@ -296,17 +298,17 @@ def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_ope
             if poseidon_records:
                 params[param_key] = build_param_block(poseidon_records, dates, field, label, unit, decimals,
                                                        "HCMR Poseidon (unofficial)",
-                                                       "No data for these trip dates yet -- rerun closer to the trip")
+                                                       nd("No data for these trip dates yet -- rerun closer to the trip"))
             else:
                 params[param_key] = placeholder_block(label, unit, poseidon_opens_note)
 
         if poseidon_records:
             params["poseidon_wind_dir"] = build_direction_block(
                 poseidon_records, dates, "dir", "Wind direction", "HCMR Poseidon (unofficial)",
-                "No data for these trip dates yet -- rerun closer to the trip")
+                nd("No data for these trip dates yet -- rerun closer to the trip"))
             params["poseidon_wave_dir"] = build_direction_block(
                 poseidon_records, dates, "wave_dir", "Wave direction", "HCMR Poseidon (unofficial)",
-                "No data for these trip dates yet -- rerun closer to the trip")
+                nd("No data for these trip dates yet -- rerun closer to the trip"))
         else:
             params["poseidon_wind_dir"] = placeholder_block("Wind direction", "", poseidon_opens_note)
             params["poseidon_wave_dir"] = placeholder_block("Wave direction", "", poseidon_opens_note)

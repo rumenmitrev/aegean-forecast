@@ -31,27 +31,27 @@
     {
       "name": "EC46 extended range",
       "state": "pending",
-      "note": "opens ~2026-10-23"
+      "note": "Trip is over -- no forecast for past dates"
     },
     {
       "name": "Medium-range consensus",
       "state": "pending",
-      "note": "opens ~2026-11-23"
+      "note": "Trip is over -- no forecast for past dates"
     },
     {
       "name": "Sea state",
       "state": "pending",
-      "note": "opens ~2026-11-23"
+      "note": "Trip is over -- no forecast for past dates"
     },
     {
       "name": "ECMWF synoptic charts",
       "state": "pending",
-      "note": "opens ~9-10 days out"
+      "note": "Trip is over -- no forecast for past dates"
     },
     {
       "name": "Poseidon regional (unofficial)",
       "state": "pending",
-      "note": "horizon ~5-6 days — rerun closer to the trip"
+      "note": "Trip is over -- no forecast for past dates"
     }
   ],
   "params": {
@@ -59,109 +59,109 @@
       "available": false,
       "label": "Wind (mean)",
       "unit": "kt",
-      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "wind_max": {
       "available": false,
       "label": "Wind (max)",
       "unit": "kt",
-      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "gust": {
       "available": false,
       "label": "Gust (max)",
       "unit": "kt",
-      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "rain": {
       "available": false,
       "label": "Rain",
       "unit": "mm",
-      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "temp_lo": {
       "available": false,
       "label": "Temp (low)",
       "unit": "°C",
-      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "temp_hi": {
       "available": false,
       "label": "Temp (high)",
       "unit": "°C",
-      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "wind_dir": {
       "available": false,
       "label": "Wind direction",
       "unit": "",
-      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "wave": {
       "available": false,
       "label": "Wave height (Hs)",
       "unit": "m",
-      "opensNote": "Sea state opens ~2026-11-23 — rerun the forecast script closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "period": {
       "available": false,
       "label": "Wave period",
       "unit": "s",
-      "opensNote": "Sea state opens ~2026-11-23 — rerun the forecast script closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "wave_dir": {
       "available": false,
       "label": "Wave direction",
       "unit": "",
-      "opensNote": "Sea state opens ~2026-11-23 — rerun the forecast script closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "poseidon_wind": {
       "available": false,
       "label": "Wind (mean)",
       "unit": "kt",
-      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "poseidon_wind_max": {
       "available": false,
       "label": "Wind (max)",
       "unit": "kt",
-      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "poseidon_rain": {
       "available": false,
       "label": "Rain",
       "unit": "mm",
-      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "poseidon_temp_lo": {
       "available": false,
       "label": "Temp (low)",
       "unit": "°C",
-      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "poseidon_temp_hi": {
       "available": false,
       "label": "Temp (high)",
       "unit": "°C",
-      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "poseidon_wave": {
       "available": false,
       "label": "Wave height",
       "unit": "m",
-      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "poseidon_wind_dir": {
       "available": false,
       "label": "Wind direction",
       "unit": "",
-      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     },
     "poseidon_wave_dir": {
       "available": false,
       "label": "Wave direction",
       "unit": "",
-      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+      "opensNote": "Trip is over -- no forecast for past dates"
     }
   },
   "sailingSummary": null,
@@ -544,6 +544,6 @@
     ],
     "circular": false,
     "grid": null,
-    "gridNote": "Routing wind grid not available this run -- rerun the forecast"
+    "gridNote": "Routing closed -- the trip is over"
   }
 }

@@ -100,7 +100,7 @@ from forecast.config import (
 # Helpers
 from forecast.util import (
     deg_to_compass, angular_diff, circular_mean_deg, mean, fmt_num, fnum,
-    now_athens_date, trip_dates, all_dates, kernel_points, kernel_span_km, fetch,
+    now_athens_date, trip_dates, all_dates, kernel_points, kernel_span_km, fetch, trip_phase, TRIP_OVER_NOTE,
 )
 # Data sources
 from forecast.sources.ec46 import ec46
@@ -162,10 +162,21 @@ def main():
     # "data captured" timestamp.
     run_stamp = dt.datetime.now(TRIP_TZ).isoformat(timespec="minutes")
     days_out = (TRIP_START - today).days
-    print(f"Today {today}, trip starts in {days_out} days.")
+    phase = trip_phase(today)
+    over = phase == "after"
+    def pend(note):  # "opens ~..." notes make no sense once the trip is over
+        return TRIP_OVER_NOTE if over else note
+    if phase == "before":
+        print(f"Today {today}, trip starts in {days_out} days.")
+    elif phase == "during":
+        print(f"Today {today}, trip in progress (day {-days_out + 1} of {(TRIP_END - TRIP_START).days + 1}).")
+    else:
+        print(f"Today {today}, trip ended {(today - TRIP_END).days} days ago -- nothing left to forecast.")
 
     if AI_MODE == "off":
         ai._ai_off_reason = f"Claude switched off ({AI_MODE_SOURCE} = off)"
+    elif AI_MODE == "auto" and over:
+        ai._ai_off_reason = "Claude on auto, off: the trip is over"
     elif AI_MODE == "auto" and days_out > MEDIUM_RANGE_DAYS:
         ai._ai_off_reason = (f"Claude on auto, waits for the medium-range forecast "
                              f"(<= {MEDIUM_RANGE_DAYS} days out; trip is {days_out} days out)")
@@ -269,6 +280,10 @@ def main():
             print(f"  {prod_label}:")
             date = TRIP_START
             while date <= TRIP_END:
+                if date < today:
+                    print(f"    {date}: past date -- no chart")
+                    date += dt.timedelta(days=1)
+                    continue
                 try:
                     url, desc = chart_for_date(date, prod_id)
                 except Exception as e:
@@ -294,7 +309,8 @@ def main():
                     print(f"    {date}: {desc}")
                 date += dt.timedelta(days=1)
         if not any_chart:
-            print("(None of the trip dates are inside the chart horizon yet -- rerun closer to the trip.)")
+            print("(Trip is over -- no charts for past dates.)" if over else
+                  "(None of the trip dates are inside the chart horizon yet -- rerun closer to the trip.)")
         chart_tier_live = any_chart
 
     # Tier 5, right next to tier 4 in the console: independent, purely
@@ -329,7 +345,8 @@ def main():
             print_poseidon_day_tables(records)
             print_poseidon_trip_summary(records)
         else:
-            print("(Trip dates are beyond HCMR's actual short horizon yet -- rerun closer to the trip.)")
+            print("(Trip is over -- no regional forecast for past dates.)" if over else
+                  "(Trip dates are beyond HCMR's actual short horizon yet -- rerun closer to the trip.)")
 
     # Medium-range consensus supersedes EC46 once it's live -- it's
     # independent models agreeing (or flagged when they don't), not a single
@@ -362,17 +379,17 @@ def main():
 
     tiers = [
         {"name": "EC46 extended range", "state": "live" if ec46_records else "pending",
-         "note": "51-member ensemble mean" if ec46_records else f"opens ~{ec46_available}"},
+         "note": "51-member ensemble mean" if ec46_records else pend(f"opens ~{ec46_available}")},
         {"name": "Medium-range consensus", "state": "live" if medium_records else "pending",
-         "note": medium_label if medium_records else f"opens ~{medium_available}"},
+         "note": medium_label if medium_records else pend(f"opens ~{medium_available}")},
         {"name": "Sea state", "state": "live" if sea_records else "pending",
-         "note": "Open-Meteo Marine" if sea_records else f"opens ~{medium_available}"},
+         "note": "Open-Meteo Marine" if sea_records else pend(f"opens ~{medium_available}")},
         {"name": "ECMWF synoptic charts", "state": "live" if chart_tier_live else "pending",
-         "note": "MSLP + 850 hPa wind, per day" if chart_tier_live else "opens ~9-10 days out"},
+         "note": "MSLP + 850 hPa wind, per day" if chart_tier_live else pend("opens ~9-10 days out")},
     ]
     if POSEIDON_ENABLED:
         tiers.append({"name": "Poseidon regional (unofficial)", "state": "live" if poseidon_records else "pending",
-                       "note": "HCMR wind + wave" if poseidon_records else "horizon ~5-6 days — rerun closer to the trip"})
+                       "note": "HCMR wind + wave" if poseidon_records else pend("horizon ~5-6 days — rerun closer to the trip")})
 
     print()
     upper = None
@@ -409,7 +426,7 @@ def main():
         print(f"Wind grid: skipped ({e})", file=sys.stderr)
     routing_payload = routing_data.build_routing_payload(
         ROUTING, SPOTS, TRIP_START, grid_info,
-        routing_data.grid_note(days_out, MEDIUM_RANGE_DAYS, TRIP_START))
+        routing_data.grid_note(days_out, MEDIUM_RANGE_DAYS, TRIP_START, trip_over=over))
 
     print("Generating per-card summaries...")
     card_summaries = generate_card_summaries(wind_records, wind_source_label, sea_records, upper, convection)
@@ -425,13 +442,13 @@ def main():
     payload = build_dashboard_payload(
         run_stamp=run_stamp,
         wind_records=wind_records, wind_source_label=wind_source_label,
-        wind_opens_note=f"Opens ~{ec46_available} (EC46 extended range)",
+        wind_opens_note=pend(f"Opens ~{ec46_available} (EC46 extended range)"),
         sea_records=sea_records,
-        sea_opens_note=f"Sea state opens ~{medium_available} — rerun the forecast script closer to the trip",
+        sea_opens_note=pend(f"Sea state opens ~{medium_available} — rerun the forecast script closer to the trip"),
         poseidon_records=poseidon_records,
-        poseidon_opens_note="HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip",
+        poseidon_opens_note=pend("HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"),
         tiers=tiers, sailing_summary=sailing_summary, upper=upper, convection=convection,
-        card_summaries=card_summaries, trend=trend_info, routing=routing_payload,
+        card_summaries=card_summaries, trend=trend_info, routing=routing_payload, trip_over=over,
     )
     write_dashboard(payload)
     print(f"\nDashboard written to {DASHBOARD_OUT} (publish dir: {SITE_DIR}/)")

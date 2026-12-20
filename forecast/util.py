@@ -116,3 +116,13 @@ def all_dates():
         dates.append(d.isoformat())
         d += dt.timedelta(days=1)
     return dates
+
+
+TRIP_OVER_NOTE = "Trip is over -- no forecast for past dates"
+
+
+def trip_phase(today):
+    """'before', 'during' (today within trip_start..trip_end) or 'after' the trip."""
+    if today < TRIP_START:
+        return "before"
+    return "during" if today <= TRIP_END else "after"
