@@ -180,6 +180,51 @@ def build_methodology_text(wind_source_label, sea_records, upper, convection):
     return text
 
 
+CARD_KEYS = ("wind_mean", "wind_max", "gust", "wave", "convection")
+CARD_SUMMARY_SCHEMA = {
+    "type": "object",
+    "properties": {k: {"type": "string"} for k in CARD_KEYS},
+    "required": list(CARD_KEYS),
+    "additionalProperties": False,
+}
+DISAGREEMENT_NOTES_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "notes": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"spot": {"type": "string"}, "date": {"type": "string"},
+                               "note": {"type": "string"}},
+                "required": ["spot", "date", "note"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["notes"],
+    "additionalProperties": False,
+}
+
+
+def _structured_output_config(schema):
+    return {"effort": SAILING_SUMMARY_EFFORT, "format": {"type": "json_schema", "schema": schema}}
+
+
+def _structured_reply(response, what):
+    """-> (parsed JSON or None, raw text). A refusal raises (callers skip like any
+    error); a max_tokens cut is logged and parses to None when the JSON is incomplete."""
+    stop = getattr(response, "stop_reason", None)
+    if stop == "refusal":
+        raise ValueError("the model refused the request (stop_reason=refusal)")
+    if stop == "max_tokens":
+        print(f"  {what}: reply cut off at max_tokens (stop_reason=max_tokens)", file=sys.stderr)
+    raw = next((b.text for b in response.content if b.type == "text"), "")
+    try:
+        return json.loads(raw), raw
+    except json.JSONDecodeError:
+        return None, raw
+
+
 def generate_card_summaries(wind_records, wind_source_label, sea_records, upper, convection):
     """One Claude call that returns a JSON object with a 2-3 sentence plain-
     English summary for each meaningful dashboard card.  Skips gracefully on
@@ -217,23 +262,27 @@ Cards:
 - wave: Sea state picture across the trip (use Hs interpretation from methodology).
 - convection: Squall/waterspout risk from CAPE and SST-T850 -- cite the threshold values.
 
-Respond ONLY with valid JSON mapping card key → summary string. Example:
+Respond ONLY with valid JSON: an object with one summary string per card key. Example:
 {{"wind_mean": "...", "gust": "...", "wave": "...", "convection": "...", "wind_max": "..."}}"""
 
     try:
         client = _claude_client(api_key)
         response = client.messages.create(
             model=SAILING_SUMMARY_MODEL,
-            output_config={"effort": SAILING_SUMMARY_EFFORT},
+            output_config=_structured_output_config(CARD_SUMMARY_SCHEMA),
             # Same headroom as the other calls: at 2048 the JSON was cut off
             # mid-string (runs of 24-26 Sep), leaving every card blank.
             max_tokens=16000,
             messages=[{"role": "user", "content": prompt}],
         )
-        raw = next((b.text for b in response.content if b.type == "text"), "")
-        # Tolerant parse: the model has returned one object per card on
-        # separate lines, or prose around the JSON (runs of 24-26 Sep all
-        # failed a strict json.loads). Merge every JSON object in the text.
+        data, raw = _structured_reply(response, "Card summaries")
+        if isinstance(data, dict):
+            merged = {k: v for k, v in data.items() if isinstance(v, str)}
+            if merged:
+                return merged
+        # Fallback (e.g. cut off at max_tokens): the model has returned one object
+        # per card on separate lines, or prose around the JSON (runs of 24-26 Sep
+        # all failed a strict json.loads). Merge every JSON object in the text.
         decoder, merged, pos = json.JSONDecoder(), {}, 0
         while (start := raw.find("{", pos)) != -1:
             try:
@@ -457,8 +506,9 @@ suggests about which scenario is more likely, and the practical consequence. Use
 when available for that date.
 
 Use only what is in the data. Be specific about the numbers. Do not use markdown. Do not invent \
-anything. Respond ONLY with valid JSON: a single object mapping "spot|||date" keys to the note string.
-Example key format: "{next(iter(SPOTS))}|||{TRIP_START}"
+anything. Respond ONLY with valid JSON: an object with a "notes" array holding one \
+{{"spot": ..., "date": ..., "note": ...}} object per row (spot and date copied exactly from the row).
+Example entry: {{"spot": "{next(iter(SPOTS))}", "date": "{TRIP_START}", "note": "..."}}
 {local_knowledge_section}
 Data:
 {table}{upper_section}{conv_section}"""
@@ -467,23 +517,36 @@ Data:
         client = _claude_client(api_key)
         response = client.messages.create(
             model=SAILING_SUMMARY_MODEL,
-            output_config={"effort": SAILING_SUMMARY_EFFORT},
+            output_config=_structured_output_config(DISAGREEMENT_NOTES_SCHEMA),
             max_tokens=16000,
             messages=[{"role": "user", "content": prompt}],
         )
-        raw = next((b.text for b in response.content if b.type == "text"), "")
-        raw = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-        try:
-            return json.loads(raw)
-        except json.JSONDecodeError:
-            # Response may be truncated mid-JSON -- extract all complete key:value
-            # pairs we can find and return whatever is salvageable.
-            result = {}
-            for m in re.finditer(r'"([^"]+\|\|\|[^"]+)"\s*:\s*"((?:[^"\\]|\\.)*)"', raw):
-                result[m.group(1)] = m.group(2)
-            if result:
-                print(f"  Disagreement notes: partial parse recovered {len(result)} entries", file=sys.stderr)
+        data, raw = _structured_reply(response, "Disagreement notes")
+        if isinstance(data, dict) and isinstance(data.get("notes"), list):
+            wanted = {(r["spot"], str(r["date"])) for r in flagged}
+            result, dropped = {}, 0
+            for n in data["notes"]:
+                if (isinstance(n, dict) and isinstance(n.get("note"), str)
+                        and (n.get("spot"), n.get("date")) in wanted):
+                    result[f"{n['spot']}|||{n['date']}"] = n["note"]
+                else:
+                    dropped += 1
+            if dropped:
+                print(f"  Disagreement notes: dropped {dropped} entries not matching a flagged spot/date",
+                      file=sys.stderr)
             return result
+        # Fallback only when the JSON did not parse (e.g. cut off at max_tokens):
+        # extract all complete entries we can find, in either shape.
+        raw = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+        result = {}
+        for m in re.finditer(r'"([^"]+\|\|\|[^"]+)"\s*:\s*"((?:[^"\\]|\\.)*)"', raw):
+            result[m.group(1)] = m.group(2)
+        for m in re.finditer(r'\{\s*"spot"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"date"\s*:\s*"((?:[^"\\]|\\.)*)"'
+                             r'\s*,\s*"note"\s*:\s*"((?:[^"\\]|\\.)*)"\s*\}', raw):
+            result[f"{m.group(1)}|||{m.group(2)}"] = m.group(3)
+        if result:
+            print(f"  Disagreement notes: partial parse recovered {len(result)} entries", file=sys.stderr)
+        return result
     except Exception as e:
         print(f"Disagreement notes skipped: {e}", file=sys.stderr)
         return {}

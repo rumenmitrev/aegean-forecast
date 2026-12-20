@@ -211,18 +211,20 @@ def _canned(kwargs):
             return (f"Canned chart summary for {label} valid {date}: a ridge to the west and a "
                     f"modest gradient over the Aegean, settled conditions.")
         content = text
-    if "Respond ONLY with valid JSON mapping card key" in content:
-        return json.dumps({k: f"Canned {k} card summary." for k in
-                           ("wind_mean", "wind_max", "gust", "wave", "convection")})
-    if "mapping \"spot|||date\" keys" in content:
+    fmt = (kwargs.get("output_config") or {}).get("format") or {}
+    props = (fmt.get("schema") or {}).get("properties") or {}
+    if "wind_mean" in props:  # structured output: card summaries
+        return json.dumps({k: f"Canned {k} card summary." for k in props})
+    if "notes" in props or "mapping \"spot|||date\" keys" in content:
         tail = content.split("\nData:\n", 1)[-1]
         rows = tail.split("\n\n", 1)[0].split("\n")[1:]
-        notes = {}
+        notes = []
         for line in rows:
             m = re.match(r"^(.*?),(\d{4}-\d{2}-\d{2}),", line)
             if m:
-                notes[f"{m.group(1)}|||{m.group(2)}"] = f"Canned disagreement note for {m.group(1)} on {m.group(2)}."
-        return json.dumps(notes, ensure_ascii=False)
+                notes.append({"spot": m.group(1), "date": m.group(2),
+                              "note": f"Canned disagreement note for {m.group(1)} on {m.group(2)}."})
+        return json.dumps({"notes": notes}, ensure_ascii=False)
     if "sailing briefing" in content:
         return "Canned sailing briefing.\n\nSecond paragraph of the canned briefing."
     return "Canned unrecognised-prompt reply."
