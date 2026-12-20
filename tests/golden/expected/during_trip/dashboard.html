@@ -159,6 +159,12 @@
   .route-end { stroke: var(--ink-primary); stroke-width: 1.2; pointer-events: none; }
   .route-end-text { font: 700 7px "Public Sans", sans-serif; fill: var(--ink-primary); pointer-events: none;
                     text-anchor: middle; dominant-baseline: central; }
+  .route-iso { fill: none; stroke: var(--accent); stroke-width: 0.8; opacity: .5; pointer-events: none; stroke-linejoin: round; }
+  .route-iso.motor { stroke-dasharray: 2 2; }
+  .route-iso-text { fill: var(--accent); font: 600 6px "Public Sans", sans-serif;
+                    pointer-events: none; paint-order: stroke; stroke: var(--surface-card); stroke-width: 2; }
+  .route-stop-label { fill: var(--ink-primary); font: 700 7.5px "Public Sans", sans-serif; pointer-events: none;
+                      paint-order: stroke; stroke: var(--surface-card); stroke-width: 2.4; stroke-linejoin: round; }
   .route-hover { fill: none; stroke: var(--ink-primary); stroke-width: 1.4; pointer-events: none; }
   .route-tip { position: absolute; z-index: 20; pointer-events: none; background: var(--surface-card);
     border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.45;
@@ -182,6 +188,10 @@
   .routing .rt-btn { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 6px; cursor: pointer;
     border: 1px solid var(--axis); background: var(--surface-card); color: var(--ink-secondary); }
   .routing .rt-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .routing .rt-opts { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0; }
+  .routing .rt-opts label { flex-direction: row; align-items: center; gap: 6px; font-size: 12.5px; text-transform: none;
+    letter-spacing: 0; font-weight: 500; color: var(--ink-secondary); }
+  .routing .rt-opts select { font-size: 12.5px; padding: 4px 6px; }
   .routing .rt-btn:disabled { opacity: .45; cursor: default; }
   .routing .rt-stops { margin: 4px 0 0; padding-left: 20px; font-size: 12.5px; }
   .routing .rt-status { min-height: 18px; margin: 6px 0; font-size: 12.5px; }
@@ -204,6 +214,8 @@
   .routing .rt-hourly { overflow-x: auto; }
   @media (max-width: 480px) {
     .route-line { stroke-width: 3.2; } .route-tick { stroke-width: 1.8; } .route-end-text { font-size: 12px; }
+    .route-iso { stroke-width: 1.3; } .route-iso-text { font-size: 10px; stroke-width: 3.5; }
+    .route-stop-label { font-size: 13px; stroke-width: 4; }
     .routing td, .routing th { padding-right: 5px; font-size: 11.5px; }
   }
   .map-coast { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-linejoin: round; }
@@ -725,7 +737,7 @@ sha256:1df8dd3299783494630a6aabc2b8c60528a63fb23ccde7eab1e9547fdc862157
  *                                    -> {isSea(lat,lon), isClear(lat,lon), segmentClear(a, b, {allowNear:[pts],
  *                                       radiusNm}), ...}. coast = {bbox:[minLon,minLat,maxLon,maxLat],
  *                                       land:[polygon=[ring=[[lon,lat],...],...],...]}. Points outside the bbox
- *                                       are sea. Points are {lat, lon} (or [lat, lon] for allowNear).
+ *                                       (+0.02 deg) count as land: routes stay on the map. Points are {lat, lon} (or [lat, lon] for allowNear).
  *                                       Land never passes. Clearance-band cells pass only within radiusNm
  *                                       (default 2 nm) of an allowNear point (the harbours).
  * Router.route({from, to, departMs, field, boat, settings, land, mode})
@@ -734,8 +746,12 @@ sha256:1df8dd3299783494630a6aabc2b8c60528a63fb23ccde7eab1e9547fdc862157
  *     heading_step_deg; optional max_hours=72, sectors=180); land may be null (open sea).
  *     -> {ok, reason?, mode, durationMin, distanceNm, motorMin, tacks, departMs, arriveMs,
  *         track:[{tMs, lat, lon, heading, tws, twd, gust, hs, twa, side, pointOfSail, speed, mode, overLimits}],
- *         overLimits:[{kind:"wind"|"gust"|"waves", limit, max, minutes, firstTMs}]}
+ *         overLimits:[{kind:"wind"|"gust"|"waves", limit, max, minutes, firstTMs}],
+ *         isochrones:[{tMs, points:[[lat, lon], ...]}]}
  *     A track point carries the conditions at the point and the heading/speed/mode of the segment LEAVING it.
+ *     isochrones = the pruned fronts every `isochroneEveryH` hours (option, default 3; 0 = none), each ordered
+ *     by bearing around the start so it draws as a polyline, thinned to <= `isochroneMaxPoints` (default 90)
+ *     points and rounded to 1e-4 deg (~10 m). Typical size: ~10 fronts x ~60 points per leg and mode.
  * Router.routeStops({stops, field, boat, settings, land, mode, departHours:[6,8,10,12], tz, startMs})
  *     stops [{name, lat, lon, depart?}] (depart = "YYYY-MM-DD" local date -> every departHours hour is tried and
  *     the fastest kept; or a full ISO datetime -> exactly that). tz = hours offset or IANA name (default UTC).
@@ -746,6 +762,12 @@ sha256:1df8dd3299783494630a6aabc2b8c60528a63fb23ccde7eab1e9547fdc862157
  *     when last stop == first (<0.1 nm) also routes the reversed intermediate order (dates stay positional)
  *     -> {loop, reversible, forward, reverse, comparison:{[mode]:{faster:"forward"|"reverse"|"equal",
  *         forwardMin, reverseMin, deltaMin}}}
+ * Router.toGpx(result, {mode, name})
+ *                                    -> GPX 1.1 string. result = a routeStops() result (single mode, or the "both"
+ *                                       one: `mode` "sail"|"motor" picks the side, default "sail") or a single
+ *                                       route() result. One <rte> per leg (a point at every whole hour of the leg
+ *                                       plus start and end; <time> UTC, <desc> = heading/TWS/TWA/point of sail/mode)
+ *                                       and one <trk> with the full track. All text is XML-escaped.
  * Router.stopsFromArea(area)         -> area.routing.stops, else first spot -> last spot.
  * Router.shiftStopDates(stops, date) -> same stops, schedule moved so stop 0 departs on `date`
  *                                       (other dated legs keep their day offsets).
@@ -914,7 +936,10 @@ var Router = (function () {
     }
     function val(lat, lon) {
       var ix = Math.floor((lon - minLon) / cellDeg), iy = Math.floor((lat - minLat) / cellDeg);
-      if (ix < 0 || ix >= nx || iy < 0 || iy >= ny) return 0;
+      // Outside the coastline's bbox nothing is known (no coastline, and the wind grid covers the
+      // same box): treat it as land, so a route or an isochrone front never leaves the map -- the
+      // real coast beyond it (e.g. the Turkish mainland) would otherwise count as open sea.
+      if (ix < 0 || ix >= nx || iy < 0 || iy >= ny) return 2;
       return m[iy * nx + ix];
     }
     function pt(p) { return Array.isArray(p) ? { lat: p[0], lon: p[1] } : p; }
@@ -976,6 +1001,11 @@ var Router = (function () {
     }
 
     var root = { lat: from.lat, lon: from.lon, t: departMs, parent: null, side: null, tackMin: 0 };
+    // Pruning: per angular sector around the start->destination bearing keep the point FURTHEST FROM THE START.
+    // (Measured alternative -- keep the point closest to the destination -- was slower on 4 of 14 real routes,
+    // up to +5 % at 180 sectors, and broke the "island in the way" test; see README/commit notes.) Because the
+    // front can overshoot the destination this way, nodes within 3x reach also try a direct final run.
+    var isoEvery = o.isochroneEveryH == null ? 3 : o.isochroneEveryH, isoMax = o.isochroneMaxPoints || 90, isochrones = [];
     var front = [root], baseBrg = bearing(from.lat, from.lon, to.lat, to.lon), secW = 360 / nsec;
     var done = null, sawField = false, bestFin = null;
     function direct(n0, c0, d0) {
@@ -1043,6 +1073,11 @@ var Router = (function () {
       }
       if (bestFin && bestFin.arr <= root.t + (k + 1) * stepMs) { done = bestFin; break; }
       front = best.filter(Boolean);
+      if (isoEvery > 0 && front.length && ((k + 1) * step) % (isoEvery * 60) === 0) {
+        var keepEvery = Math.ceil(front.length / isoMax), ip = [];
+        for (var q2 = 0; q2 < front.length; q2 += keepEvery) ip.push([Math.round(front[q2].lat * 1e4) / 1e4, Math.round(front[q2].lon * 1e4) / 1e4]);
+        isochrones.push({ tMs: root.t + (k + 1) * stepMs, points: ip });
+      }
       if (!front.length) return fail(sawField ? "no feasible route (blocked by land, or no usable wind with sail-only)"
         : "departure/route is outside the forecast time range");
     }
@@ -1084,7 +1119,7 @@ var Router = (function () {
         overLimits: over });
     }
     return { ok: true, mode: mode, durationMin: (done.arr - departMs) / 60000, distanceNm: distNm, motorMin: motorMin,
-      tacks: tacks, departMs: departMs, arriveMs: done.arr, track: track,
+      tacks: tacks, departMs: departMs, arriveMs: done.arr, track: track, isochrones: isochrones,
       overLimits: Object.keys(ol).map(function (kk) { return ol[kk]; }) };
   }
 
@@ -1169,6 +1204,50 @@ var Router = (function () {
     });
     return { loop: true, reversible: true, forward: fwd, reverse: rv, reverseStops: rev, comparison: cmp };
   }
+  // ---- GPX export ---------------------------------------------------------------------------------------
+  function xmlEsc(v) {
+    return String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  function toGpx(result, opts) {
+    opts = opts || {};
+    var mode = opts.mode || "sail", r = result;
+    if (r && r.mode === "both") r = r[mode];
+    var legs = r && r.legs ? r.legs : (r && r.track ? [{ from: opts.from, to: opts.to, route: r }] : []);
+    legs = legs.filter(function (l) { return l.route && l.route.ok && l.route.track && l.route.track.length; });
+    var iso = function (ms) { return new Date(ms).toISOString(); };
+    var fx = function (v) { return v.toFixed(5); };
+    var pt = function (tag, p, inner) { return "<" + tag + " lat=\"" + fx(p.lat) + "\" lon=\"" + fx(p.lon) + "\">" + inner + "</" + tag + ">"; };
+    var out = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<gpx version=\"1.1\" creator=\"Aegean sailing forecast weather router\" xmlns=\"http://www.topografix.com/GPX/1/1\">"];
+    var name = opts.name || "Route", firstMs = legs.length ? legs[0].route.track[0].tMs : null;
+    out.push("<metadata><name>" + xmlEsc(name) + "</name>" + (firstMs != null ? "<time>" + iso(firstMs) + "</time>" : "") + "</metadata>");
+    var all = [];
+    legs.forEach(function (l, li) {
+      var tr = l.route.track, t0 = tr[0].tMs, last = tr.length - 1;
+      var lname = (legs.length > 1 ? "Leg " + (li + 1) + ": " : "") + (l.from && l.from.name ? l.from.name : "Start") + " -> " + (l.to && l.to.name ? l.to.name : "End");
+      out.push("<rte><name>" + xmlEsc(lname) + "</name><desc>" + xmlEsc(name + " (" + mode + (l.route.mode === "motor" ? ", engine when sailing is slow" : "") + ")") + "</desc>");
+      tr.forEach(function (p, i) {
+        var h = (p.tMs - t0) / 3600000;
+        if (i !== 0 && i !== last && Math.abs(h - Math.round(h)) > 1e-6) return;
+        var nm = i === 0 ? (l.from && l.from.name ? l.from.name : "Start") : i === last ? (l.to && l.to.name ? l.to.name : "End") : "+" + Math.round(h) + " h";
+        var desc = i === last ? "Arrival" :
+          "HDG " + String(Math.round(p.heading) % 360).padStart(3, "0") + "\u00b0, TWS " + Math.round(p.tws) + " kn, TWA " + Math.round(p.twa) +
+          "\u00b0 " + (p.side === "P" ? "port" : "stbd") + ", " + (p.mode === "motor" ? "Motoring" : p.pointOfSail) + ", " + p.speed.toFixed(1) + " kn, " + (p.mode === "motor" ? "motor" : "sail");
+        out.push(pt("rtept", p, "<time>" + iso(p.tMs) + "</time><name>" + xmlEsc(nm) + "</name><desc>" + xmlEsc(desc) + "</desc>"));
+      });
+      out.push("</rte>");
+      tr.forEach(function (p, i) { if (i > 0 || !all.length) all.push(p); });
+    });
+    if (all.length) {
+      out.push("<trk><name>" + xmlEsc(name + " (track)") + "</name><trkseg>");
+      all.forEach(function (p) { out.push(pt("trkpt", p, "<time>" + iso(p.tMs) + "</time>")); });
+      out.push("</trkseg></trk>");
+    }
+    out.push("</gpx>");
+    return out.join("\n") + "\n";
+  }
+
   function stopsFromArea(area) {
     var r = area.routing || {};
     if (r.stops && r.stops.length >= 2) return r.stops;
@@ -1194,7 +1273,7 @@ var Router = (function () {
 
   return { pointOfSail: pointOfSail, polarSpeed: polarSpeed, makeGridField: makeGridField, makeUniformField: makeUniformField,
     makeLandMask: makeLandMask, route: route, routeStops: routeStops, compareLoopDirections: compareLoopDirections,
-    stopsFromArea: stopsFromArea, shiftStopDates: shiftStopDates, dist: dist, bearing: bearing, moveTo: moveTo,
+    toGpx: toGpx, stopsFromArea: stopsFromArea, shiftStopDates: shiftStopDates, dist: dist, bearing: bearing, moveTo: moveTo,
     parseUtc: parseUtc, localToMs: localToMs };
 })();
 if (typeof module !== "undefined") module.exports = Router;
@@ -1429,6 +1508,7 @@ if (typeof module !== "undefined") module.exports = Router;
       svg.appendChild(label);
       return label;
     });
+    let spotBoxes = [];
     function placeLabels() {
       const boxes = [];
       // Overlap score of a label box: area shared with other labels and pins
@@ -1468,6 +1548,7 @@ if (typeof module !== "undefined") module.exports = Router;
         put(best);
         boxes.push(label.getBBox());
       });
+      spotBoxes = boxes;
     }
     placeLabels();
     // Text is measured with whatever font is loaded right now; the web font
@@ -1579,6 +1660,42 @@ if (typeof module !== "undefined") module.exports = Router;
       if (m) api.onMove(new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()), ev);
     });
     svg.addEventListener("pointerleave", () => { if (api.onMove) api.onMove(null); });
+    // Same greedy placement as the spot labels, for extra labels (route stops):
+    // items [{cx, cy, r, text, cls, key}] get a <text> in `parent`; they avoid the
+    // spot labels, the spot pins, other items' labels and `obstacles` [{cx, cy, r, key}]
+    // (an item's own marker -- same key -- is exempt). Returns the text nodes.
+    api.addLabels = (parent, items, obstacles, used) => {   // `used`: caller's list of boxes already taken (kept up to date)
+      const boxes = spotBoxes.concat(used || []);
+      const circles = placed.map(p => ({ cx: p.cx, cy: p.cy, r: PIN_R })).concat(obstacles || []);
+      const ov = (b, x0, y0, x1, y1) =>
+        Math.max(0, Math.min(b.x + b.width + PAD, x1) - Math.max(b.x - PAD, x0)) *
+        Math.max(0, Math.min(b.y + b.height + PAD, y1) - Math.max(b.y - PAD, y0));
+      return items.map(it => {
+        const t = el("text", { class: it.cls || "map-pin-label" });
+        t.textContent = it.text; parent.appendChild(t);
+        const g = it.r + 3, d = g * 0.8;
+        const spots = [
+          { x: it.cx + g, y: it.cy, anchor: "start", base: "central" }, { x: it.cx - g, y: it.cy, anchor: "end", base: "central" },
+          { x: it.cx, y: it.cy - g, anchor: "middle", base: "auto" }, { x: it.cx, y: it.cy + g, anchor: "middle", base: "hanging" },
+          { x: it.cx + d, y: it.cy - d, anchor: "start", base: "auto" }, { x: it.cx + d, y: it.cy + d, anchor: "start", base: "hanging" },
+          { x: it.cx - d, y: it.cy - d, anchor: "end", base: "auto" }, { x: it.cx - d, y: it.cy + d, anchor: "end", base: "hanging" },
+        ];
+        const put = s => { t.setAttribute("x", s.x.toFixed(1)); t.setAttribute("y", s.y.toFixed(1));
+          t.setAttribute("text-anchor", s.anchor); t.setAttribute("dominant-baseline", s.base); };
+        let best = spots[0], bestScore = Infinity;
+        for (const s of spots) {
+          put(s);
+          const b = t.getBBox();
+          const sc = (b.x < 0 || b.y < 0 || b.x + b.width > W || b.y + b.height > H ? 1e6 : 0) +
+            boxes.reduce((a, o) => a + ov(b, o.x, o.y, o.x + o.width, o.y + o.height), 0) +
+            circles.reduce((a, c) => c.key != null && c.key === it.key ? a : a + ov(b, c.cx - c.r, c.cy - c.r, c.cx + c.r, c.cy + c.r), 0);
+          if (sc < bestScore) { best = s; bestScore = sc; }
+          if (sc === 0) break;
+        }
+        put(best); boxes.push(t.getBBox()); if (used) used.push(t.getBBox());
+        return t;
+      });
+    };
     api.unitLat = unitLat; api.unitLon = unitLon; api.PIN_SNAP = PIN_R * 3;
     api.pinXY = pinXY; api.measureLayer = measureLayer;
     clear.addEventListener("click", () => { pts.length = 0; drawMeasure(); });
@@ -3129,12 +3246,13 @@ if (typeof module !== "undefined") module.exports = Router;
     CARD_HELP.routing = {
       title: "Weather routing",
       paras: [
-        "Advisory only, not for navigation. It finds the fastest sea-only course on the most-probable wind grid (a blend of the last forecast runs of several models), using an isochrone method: every half hour it works out where the boat could be, then keeps the furthest-advanced positions.",
+        "Advisory only, not for navigation. It finds the fastest sea-only course on the most-probable wind grid (a blend of the last forecast runs of several models), using an isochrone method: every half hour it works out where the boat could be, then keeps the furthest-advanced position in each direction.",
         "Boat: " + (boat.name || "the polar from area.json") + ". Speed comes from the boat's polar (area.json \"routing\" block) scaled by its cruising efficiency, and is reduced a little when sailing upwind into waves.",
         "Two answers are drawn: sail-only (solid line) and motor-sailing (dashed line), where the engine is switched on whenever sailing would be slower than " + (boat.motor_when_sail_below_kn != null ? boat.motor_when_sail_below_kn + " kn" : "the configured threshold") + ".",
         "The route keeps at least " + (R.settings && R.settings.land_clearance_nm != null ? R.settings.land_clearance_nm : "a safe") + " nm off the coast (except next to the start, the end and the stops) and never crosses land. Small rocks and islets below the coastline's resolution are not known to it, and currents are ignored.",
         "Departure: pick a date and hour, or \"Best of 06/08/10/12\" to try those hours and keep the fastest. If wind, gusts or waves exceed your limits (area.json) on part of a route, the table says \"wait or reconsider\" with the numbers; the route is still drawn so you can see it.",
-        "For a circular trip it also compares clockwise against anticlockwise."
+        "For a circular trip it also compares clockwise against anticlockwise.",
+        "\u201cShow isochrones\u201d draws, every 3 hours, how far the boat could get (thin grey lines labelled with the hours after departure). \u201cDownload GPX\u201d saves the shown route (one route per leg plus the full track) for a chart plotter or app."
       ]
     };
 
@@ -3185,6 +3303,7 @@ if (typeof module !== "undefined") module.exports = Router;
     dateIn.value = firstDepart && firstDepart >= dateIn.min && firstDepart <= dateIn.max ? firstDepart : dateIn.min;
     const hourSel = document.createElement("select");
     const BEST = [6, 8, 10, 12];
+    const MODE_OPTS = [["sail", "Sail-only"], ["motor", "Motor-sailing"]];
     hourSel.appendChild(new Option("Best of 06/08/10/12", "best"));
     for (let h = 0; h < 24; h++) hourSel.appendChild(new Option(String(h).padStart(2, "0") + ":00", String(h)));
     const lab = (t, input) => { const l = mk("label", null, t); l.appendChild(input); return l; };
@@ -3192,6 +3311,16 @@ if (typeof module !== "undefined") module.exports = Router;
     const clearBtn = mk("button", "rt-btn", "Clear route"); clearBtn.type = "button"; clearBtn.hidden = true;
     ctrl.append(lab("Departure date (" + TZ.split("/").pop().replace("_", " ") + ")", dateIn), lab("Hour", hourSel), planBtn, clearBtn);
     panel.appendChild(ctrl);
+    // options row: isochrone toggle (always), GPX export (after a plan)
+    const optRow = mk("div", "rt-opts");
+    const isoCb = document.createElement("input"); isoCb.type = "checkbox";
+    const isoLab = mk("label"); isoLab.append(isoCb, "Show isochrones");
+    const gpxMode = document.createElement("select"); gpxMode.setAttribute("aria-label", "GPX: which route");
+    MODE_OPTS.forEach(([k, l]) => gpxMode.appendChild(new Option(l, k)));
+    const gpxBtn = mk("button", "rt-btn", "Download GPX"); gpxBtn.type = "button";
+    const gpxWrap = mk("span", "rt-opts"); gpxWrap.hidden = true; gpxWrap.style.margin = "0"; gpxWrap.append(gpxMode, gpxBtn);
+    optRow.append(isoLab, gpxWrap);
+    panel.appendChild(optRow);
     const status = mk("div", "rt-status");
     panel.appendChild(status);
     const legend = mk("div", "rt-legend"); legend.hidden = true;
@@ -3211,6 +3340,10 @@ if (typeof module !== "undefined") module.exports = Router;
     function setStatus(t, err) { status.textContent = t || ""; status.className = "rt-status" + (err ? " err" : ""); }
 
     // ── Map layer ──
+    const isoLayer = el("g", {});
+    isoLayer.style.display = "none";                               // "Show isochrones" is off by default
+    isoCb.addEventListener("change", () => { isoLayer.style.display = isoCb.checked ? "" : "none"; });
+    mapApi.svg.appendChild(isoLayer);
     const layer = el("g", {});
     mapApi.svg.appendChild(layer);
     const pickLayer = el("g", {});
@@ -3242,6 +3375,14 @@ if (typeof module !== "undefined") module.exports = Router;
       srcInfo.replaceChildren(mk("div", "rt-sub", d || "Click the map to set the start, then the end (points snap to spots and stops within ~1 nm; pick sea, not land)."));
       mapApi.hintEl.textContent = twoPts.length === 0 ? "Click the start point\u2026" : twoPts.length === 1 ? "Click the end point\u2026" : "Click again to start over.";
     }
+    const shortStop = n => String(n || "").replace(/\s*\(.*\)\s*$/, "") || String(n || "");
+    // labels next to the stop markers; they avoid the other markers (S/E included) and, as far as possible, the track
+    function placeStopLabels(marks, track, used) {
+      const step = Math.max(1, Math.ceil(track.length / 160));
+      const obst = marks.map(m => ({ cx: m.cx, cy: m.cy, r: m.r, key: m.key }));
+      for (let i = 0; i < track.length; i += step) obst.push({ cx: track[i].x, cy: track[i].y, r: 1.2 });
+      mapApi.addLabels(layer, marks, obst, used);
+    }
     function endMarker(parent, lat, lon, isEnd) {
       const cx = mapApi.x(lon).toFixed(1), cy = mapApi.y(lat).toFixed(1);
       parent.appendChild(el("circle", { cx, cy, r: 5, class: "route-end", fill: isEnd ? "#ef4444" : "#22c55e" }));
@@ -3249,7 +3390,11 @@ if (typeof module !== "undefined") module.exports = Router;
     }
     function drawPicks() {
       pickLayer.replaceChildren();
-      if (source === "two" && !view) twoPts.forEach((p, i) => endMarker(pickLayer, p.lat, p.lon, i === 1));
+      if (source === "two" && !view) {
+        twoPts.forEach((p, i) => endMarker(pickLayer, p.lat, p.lon, i === 1));
+        const marks = twoPts.map((p, i) => ({ cx: mapApi.x(p.lon), cy: mapApi.y(p.lat), r: 5, key: i, text: shortStop(p.name), cls: "route-stop-label" }));
+        if (marks.length) mapApi.addLabels(pickLayer, marks, marks.map(m => ({ cx: m.cx, cy: m.cy, r: m.r, key: m.key })));
+      }
     }
 
     // ── Map interaction: route picks, track tooltips ──
@@ -3408,7 +3553,7 @@ if (typeof module !== "undefined") module.exports = Router;
     }
     planBtn.addEventListener("click", plan);
     function clearRoute(keepStatus) {
-      view = null; flat = []; layer.replaceChildren(); out.replaceChildren(); legend.hidden = true; clearBtn.hidden = true; hideTip();
+      view = null; flat = []; layer.replaceChildren(); isoLayer.replaceChildren(); out.replaceChildren(); legend.hidden = true; clearBtn.hidden = true; gpxWrap.hidden = true; hideTip();
       if (!keepStatus) setStatus("");
       drawPicks();
     }
@@ -3424,12 +3569,58 @@ if (typeof module !== "undefined") module.exports = Router;
     }
     const MODES = [["sail", "Sail-only"], ["motor", "Motor-sailing"]];
 
+    // isochrone fronts of a drawn leg: thin low-contrast lines, label "+N h" after the leg's departure
+    function drawIsochrones(route, k, label, labelItems) {
+      (route.isochrones || []).forEach(f => {
+        const xy = f.points.map(q => [mapApi.x(q[1]), mapApi.y(q[0])]);
+        if (xy.length < 2) return;
+        const gaps = xy.slice(1).map((q, i) => Math.hypot(q[0] - xy[i][0], q[1] - xy[i][1])).sort((a, b) => a - b);
+        const lim = Math.max(8, gaps[gaps.length >> 1] * 3);            // a big jump = a gap (land in the way): break the line
+        let seg = [xy[0]]; const segs = [seg];
+        for (let i = 1; i < xy.length; i++) {
+          if (Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]) > lim) segs.push(seg = []);
+          seg.push(xy[i]);
+        }
+        segs.forEach(sg => { if (sg.length > 1) isoLayer.appendChild(el("polyline", { class: "route-iso " + k, points: sg.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ") })); });
+        const hh = Math.round((f.tMs - route.departMs) / 3600000);
+        if (label && hh % 6 === 0) {                                   // a label every 6 h keeps the map readable
+          const mid = xy[xy.length >> 1];
+          labelItems.push({ cx: mid[0], cy: mid[1], r: 1.5, text: "+" + hh + " h", cls: "route-iso-text" });
+        }
+      });
+    }
+
+    // GPX download of the shown direction; select appears when both modes have a complete route
+    let gpxCtx = null;
+    function renderGpxControls(shown, stops) {
+      const okModes = MODE_OPTS.filter(([k]) => shown[k] && shown[k].ok);
+      gpxCtx = { shown, stops };
+      gpxWrap.hidden = !okModes.length;
+      Array.from(gpxMode.options).forEach(o => { o.hidden = o.disabled = !okModes.some(m => m[0] === o.value); });
+      if (okModes.length && !okModes.some(m => m[0] === gpxMode.value)) gpxMode.value = okModes[0][0];
+      gpxMode.hidden = okModes.length < 2;
+    }
+    function downloadGpx() {
+      if (!gpxCtx) return;
+      const m = gpxMode.value, r = gpxCtx.shown[m];
+      if (!r || !r.ok) return;
+      const first = r.legs[0], day = fmtISO.format(first.departMs), stops = gpxCtx.stops;
+      const nm = (stops[0].name + " to " + stops[stops.length - 1].name) + " \u00b7 " + day + " \u00b7 " + (m === "motor" ? "motor-sailing" : "sail-only");
+      const xml = Router.toGpx(gpxCtx.shown, { mode: m, name: nm });
+      const url = URL.createObjectURL(new Blob([xml], { type: "application/gpx+xml" }));
+      const a = document.createElement("a"); a.href = url; a.download = "route-" + day + "-" + m + ".gpx";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+    gpxBtn.addEventListener("click", downloadGpx);
+
     function render() {
       const res = view.res, isRev = view.dir === "reverse";
       const shown = isRev ? res.reverse : res.forward;
       const stops = isRev ? res.reverseStops : view.stops;
-      out.replaceChildren(); layer.replaceChildren(); flat = []; pickLayer.replaceChildren();
+      out.replaceChildren(); layer.replaceChildren(); isoLayer.replaceChildren(); flat = []; pickLayer.replaceChildren();
       legend.hidden = false; clearBtn.hidden = false;
+      renderGpxControls(shown, stops);
 
       // clockwise vs anticlockwise
       if (res.loop && res.reversible) {
@@ -3452,10 +3643,12 @@ if (typeof module !== "undefined") module.exports = Router;
       }
 
       // map drawing
+      const isoItems = [];
       MODES.forEach(([k, label]) => {
         const r = shown[k]; if (!r) return;
         r.legs.forEach(leg => {
           const tr = leg.route && leg.route.track; if (!tr || tr.length < 2) return;
+          drawIsochrones(leg.route, k, k === (shown.sail && shown.sail.ok ? "sail" : "motor"), isoItems);
           layer.appendChild(el("polyline", { class: "route-line " + k, points: tr.map(p => mapApi.x(p.lon).toFixed(1) + "," + mapApi.y(p.lat).toFixed(1)).join(" ") }));
           const t0 = tr[0].tMs, totalH = (tr[tr.length - 1].tMs - t0) / 3600000, every = Math.max(1, Math.ceil(totalH / 14));
           tr.forEach((p, i) => {
@@ -3470,10 +3663,16 @@ if (typeof module !== "undefined") module.exports = Router;
           });
         });
       });
+      const marks = [];
       stops.forEach((s, i) => {
-        if (i === 0 || i === stops.length - 1) { endMarker(layer, s.lat, s.lon, i > 0); return; }
-        layer.appendChild(el("circle", { cx: mapApi.x(s.lon).toFixed(1), cy: mapApi.y(s.lat).toFixed(1), r: 2.8, class: "route-stop" }));
+        const cx = mapApi.x(s.lon), cy = mapApi.y(s.lat), end = i === 0 || i === stops.length - 1;
+        if (end) endMarker(layer, s.lat, s.lon, i > 0);
+        else layer.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 2.8, class: "route-stop" }));
+        marks.push({ cx, cy, r: end ? 5 : 2.8, key: i, text: shortStop(s.name), cls: "route-stop-label" });
       });
+      const used = [];
+      placeStopLabels(marks, flat, used);
+      mapApi.addLabels(isoLayer, isoItems, marks.map(m => ({ cx: m.cx, cy: m.cy, r: m.r, key: m.key })), used);
 
       // tables
       MODES.forEach(([k, label]) => {
