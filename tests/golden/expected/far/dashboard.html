@@ -170,7 +170,9 @@
   .routing .rt-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-end; margin: 8px 0; }
   .routing label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; text-transform: uppercase;
     letter-spacing: .04em; color: var(--ink-muted); font-weight: 600; }
-  .routing select, .routing input[type=date] { background: var(--surface-page); border: 1px solid var(--border);
+  /* Form controls use the opaque --axis grey, not the translucent --border: Chromium (Edge,
+     Chrome) can paint a diagonal cross across native controls with a semi-transparent border. */
+  .routing select, .routing input[type=date] { background: var(--surface-page); border: 1px solid var(--axis);
     border-radius: 6px; color: var(--ink-primary); font-size: 13px; padding: 5px 8px; font-family: inherit; }
   .routing .rt-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
   .routing .rt-seg button { font: inherit; font-size: 12.5px; padding: 5px 12px; border: 0; cursor: pointer;
@@ -178,7 +180,7 @@
   .routing .rt-seg button + button { border-left: 1px solid var(--border); }
   .routing .rt-seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
   .routing .rt-btn { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 6px; cursor: pointer;
-    border: 1px solid var(--border); background: var(--surface-card); color: var(--ink-secondary); }
+    border: 1px solid var(--axis); background: var(--surface-card); color: var(--ink-secondary); }
   .routing .rt-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   .routing .rt-btn:disabled { opacity: .45; cursor: default; }
   .routing .rt-stops { margin: 4px 0 0; padding-left: 20px; font-size: 12.5px; }
