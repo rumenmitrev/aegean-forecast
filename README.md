@@ -217,6 +217,10 @@ Tune it in `area.json`'s optional `"trend"` block (every key has a default):
 | `fetch_coastline.py` | One-off tool: fetches real OSM coastline for the map card (rerun only when `area.json`'s spots change) |
 | `runs.csv` | Latest run's data, one row per place/day/tier (committed; the next run diffs against it) |
 | `history/` | One small gzipped file per run (~4 kB), committed -- see "Forecast history & trend" |
+| `forecast/gridblend.py` | Blends the last runs' hourly wind grids into the most-probable grid (see "Weather routing") |
+| `forecast/routing_data.py` | Downloads and caches the wind grid, writes `site/wind_grid.json`, builds the dashboard's routing block |
+| `cache/` | `cache/grids/`: the last few hourly wind grids (gzipped JSON). Gitignored; kept between CI runs by the Actions cache, like `charts/` |
+| `site/wind_grid.json` | The blended hourly wind grid the router reads; published next to `index.html` |
 | `charts/` | Downloaded ECMWF synoptic chart PNGs (both products, per trip day) + URL/summary cache; copied to `site/charts/` at write time. Gitignored; kept between CI runs by the Actions cache |
 | `dashboard.html` / `site/index.html` | Generated output, gitignored (`site/` is what GitHub Pages publishes) |
 | `site/charts/` | Chart PNGs published alongside `index.html` |
@@ -255,7 +259,7 @@ python3 tools/config_editor.py --port 9000 --config /path/to/other/area.json
 
 It runs only on your machine (bound to 127.0.0.1) and needs internet for the map tiles.
 
-## Weather routing (in progress)
+## Weather routing
 
 Goal: draw the fastest sea-only course for the boat between the route stops (or two points you
 click), on the most-probable forecast, as a **sail-only** route and a **motor-sailing** route
@@ -272,6 +276,10 @@ side by side. Advisory only -- not a navigation tool.
 | `boat.wave_penalty` | Upwind slowdown: speed x (1 - `per_m_hs` x Hs) when the wind angle is under `upwind_twa_max` |
 | `limits` | Wind / gust / wave height above which a leg is marked "wait or reconsider" |
 | `land_clearance_nm`, `waypoint_radius_nm`, `time_step_min`, `heading_step_deg` | Router settings: distance to stay off any coast, when a stop counts as reached, isochrone step and heading resolution |
+| `stops` | Optional list of harbours to sail between (see "Editing spots and route stops on a map"); without it the router uses the first spot -> the last spot |
+| `grid_step_deg` | Spacing of the hourly wind grid in degrees (default 0.2, about 12 nm). Smaller = finer but more downloads and a bigger file |
+| `grid_pad_hours` | The grid runs this many hours past the end of the trip so the last legs still have wind (default 12) |
+| `grid_keep_runs` | How many runs' grids are kept and blended (default 3) |
 
 **How it routes** (`router/router.js`): the isochrone method -- from the start, every
 `time_step_min` it tries every heading, moves the boat at its polar speed for the wind at that
@@ -281,9 +289,25 @@ then it traces the fastest path back. For each leg it also tries several departu
 stop's `depart` day and keeps the fastest. For a circular route it also sails the loop the other
 way round and reports which direction is faster with this forecast.
 
-**Status:** the routing engine is built and tested; it is not on the dashboard yet. Next: the
-pipeline publishes an hourly most-probable wind grid, and the map card draws both routes with a
-per-leg table (heading, wind angle, point of sail, ETA, limit warnings).
+**Wind grid.** From 15 days before the trip, every run downloads an hourly wind grid over the
+whole sailing area (the coastline's bounding box, every `grid_step_deg`) from the same models as
+the medium-range forecast, plus wave height. At each point and hour the models are combined:
+wind speed = mean of the models, direction = mean of the wind vectors (so north and south never
+average to "calm"), gust = the highest model, and the models' disagreement is kept alongside. The
+grid covers the trip and `grid_pad_hours` more, as far as the forecast reaches. Each run's grid is
+kept in `cache/grids/` (the last `grid_keep_runs`, for this trip only) and those runs are blended
+into one **most-probable grid**: a newer run counts more, with the same half-life as the forecast
+trend (`trend.half_life_hours`), and a run only counts for the hours it covers. The result is
+written to `site/wind_grid.json` and published with the dashboard (about 400 KB compressed for 8
+days at 0.2 degrees; the page loads it only when needed). The run prints one line about it (points,
+hours, models, runs blended, size). If the download fails the run carries on with the cached grids,
+or without a grid; it never stops the forecast. Before the window opens the dashboard data says
+when routing opens (about 15 days before the trip).
+
+**Status:** the routing engine is built and tested, and the pipeline now publishes the wind grid
+and the routing setup (boat, limits, stops, grid location) with the dashboard data. Next: the map
+card draws both routes with a per-leg table (heading, wind angle, point of sail, ETA, limit
+warnings).
 
 Try it now on a recorded real 72-hour forecast (first spot -> last spot):
 

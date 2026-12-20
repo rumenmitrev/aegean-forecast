@@ -195,6 +195,19 @@ def test_window_none_when_past_or_beyond():
     assert win(now, "2026-04-26", "2026-05-01", horizon_days=15) is None
 
 
+def test_window_pad_extends_end_but_not_past_horizon():
+    now = dt.datetime(2026, 4, 10, 8, 40, tzinfo=UTC)
+    _, e = win(now, "2026-04-17", "2026-04-22", pad_hours=12)
+    assert e == dt.datetime(2026, 4, 23, 9, 0, tzinfo=UTC)  # 21:00Z + 12 h
+    _, e = win(now, "2026-04-12", "2026-05-20", pad_hours=12, horizon_days=15)
+    assert e == dt.datetime(2026, 4, 25, 8, 0, tzinfo=UTC)  # still clipped to the horizon
+
+
+def test_window_none_when_trip_over_even_with_pad():
+    now = dt.datetime(2026, 4, 10, 8, tzinfo=UTC)
+    assert win(now, "2026-04-01", "2026-04-09", pad_hours=12) is None
+
+
 # ---- persistence -------------------------------------------------------------
 def sample():
     return {"lats": [35.95, 36.15], "lons": [23.75], "times": ["2026-04-20T00:00Z"],

@@ -100,7 +100,9 @@ def install_http(cfg, out_dir):
     import requests
     from requests import sessions
 
-    mode = cfg["mode"]                      # "record" | "replay"
+    mode = cfg["mode"]                      # "record" | "replay" | "record_missing"
+    # record_missing: replay what the cassette has, go live ONLY for misses and
+    # append them (cassette_path is read at start and rewritten at the end).
     cassette_path = cfg.get("cassette_path")
     inject = cfg.get("inject") or {}
     out_dir = pathlib.Path(out_dir)
@@ -110,7 +112,7 @@ def install_http(cfg, out_dir):
 
     store = {}      # key -> list of entries (recorded order)
     counters = {}
-    if mode == "replay" and cassette_path and pathlib.Path(cassette_path).exists():
+    if mode in ("replay", "record_missing") and cassette_path and pathlib.Path(cassette_path).exists():
         store = read_gz_json(cassette_path)["entries"]
 
     def injected(method, url, params):
@@ -138,7 +140,7 @@ def install_http(cfg, out_dir):
             if got is not None:
                 return got
         key = request_key(method, url, params, data)
-        if mode == "record":
+        if mode == "record" or (mode == "record_missing" and key not in store):
             try:
                 r = original(self, method, url, params=params, data=data, **kw)
             except (requests.ConnectionError, requests.Timeout) as e:
@@ -161,7 +163,7 @@ def install_http(cfg, out_dir):
             store.setdefault(key, []).append(entry)
             # hand back what a replay would hand back
             return _make_response(entry, url)
-        # replay
+        # replay (also record_missing for requests the cassette already has)
         entries = store.get(key)
         if not entries:
             with open(misses_log, "a", encoding="utf-8") as f:
@@ -177,7 +179,7 @@ def install_http(cfg, out_dir):
     sessions.Session.request = fake_request
 
     def finish():
-        if mode == "record":
+        if mode in ("record", "record_missing"):
             write_gz_json(cassette_path, {"version": 1, "entries": store})
     return finish
 

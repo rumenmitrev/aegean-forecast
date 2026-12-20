@@ -113,6 +113,14 @@ HISTORY_DIR = ROOT / "history"
 # area.json's optional "trend" block (overrides only; forecast.trend merges it
 # over its defaults -- config can't import trend, which imports util -> config).
 TREND_AREA = _area.get("trend", {})
+# Hourly wind grid for the weather router (forecast/routing_data.py): each
+# run's grid is cached here and the latest few are blended.
+GRID_CACHE_DIR = ROOT / "cache" / "grids"
+# area.json's "routing" block (boat, limits, settings, stops, grid_*).
+ROUTING = _area.get("routing", {})
+GRID_STEP_DEG = ROUTING.get("grid_step_deg", 0.2)
+GRID_PAD_HOURS = ROUTING.get("grid_pad_hours", 12)
+GRID_KEEP_RUNS = ROUTING.get("grid_keep_runs", 3)
 # Real OSM coastline for the map card -- built once per area by
 # fetch_coastline.py, not regenerated on every forecast run (unlike
 # everything else write_dashboard embeds).

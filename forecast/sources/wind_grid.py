@@ -58,16 +58,19 @@ def grid_points(bbox, step_deg):
     return _axis(bbox[1], bbox[3], step_deg), _axis(bbox[0], bbox[2], step_deg)
 
 
-def grid_window(now_utc, trip_start, trip_end, tz, horizon_days=MEDIUM_RANGE_DAYS):
+def grid_window(now_utc, trip_start, trip_end, tz, pad_hours=0, horizon_days=MEDIUM_RANGE_DAYS):
     """(start, end) UTC hours to fetch: the trip (local midnight of trip_start to
-    local midnight after trip_end) clipped to [now floored to the hour,
-    now + horizon_days]. None when the trip is past or starts beyond the horizon."""
+    local midnight after trip_end, plus pad_hours so late legs have wind data)
+    clipped to [now floored to the hour, now + horizon_days]. None when the trip
+    is over or starts beyond the horizon."""
     now = now_utc.astimezone(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
     t0 = dt.datetime.combine(trip_start, dt.time(), tzinfo=tz).astimezone(dt.timezone.utc)
     t1 = dt.datetime.combine(trip_end + dt.timedelta(days=1), dt.time(), tzinfo=tz) \
         .astimezone(dt.timezone.utc)
+    if t1 <= now:
+        return None
     start = max(t0, now)
-    end = min(t1, now + dt.timedelta(days=horizon_days))
+    end = min(t1 + dt.timedelta(hours=pad_hours), now + dt.timedelta(days=horizon_days))
     return (start, end) if end > start else None
 
 

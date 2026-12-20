@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Golden-output harness for the Aegean forecast pipeline.
 
-  python3 tests/golden/harness.py record [scenario...]
+  python3 tests/golden/harness.py record [--missing-only] [scenario...]
   python3 tests/golden/harness.py replay [scenario...] [--out DIR]
   python3 tests/golden/harness.py bless
 
@@ -30,7 +30,7 @@ from scenarios import SCENARIOS  # noqa: E402
 
 # top-level names not copied into the temp tree (plus __pycache__ anywhere)
 EXCLUDE_TOP = {".git", "charts", "site", "dashboard.html", "runs.csv", "anthropic_api_key.txt",
-               "tests", ".playwright-mcp", ".github", "history", ".pytest_cache", ".mypy_cache",
+               "tests", ".playwright-mcp", ".github", "history", "cache", ".pytest_cache", ".mypy_cache",
                ".ruff_cache", ".venv", "venv", "cron.log"}
 TREE_PLACEHOLDER = "<TREE>"
 
@@ -52,7 +52,10 @@ def scenario_area_text(sc):
         return v
 
     for key, val in sc["area"].items():
-        new, n = re.subn(rf'("{key}"\s*:\s*)"[^"]*"', lambda m: f'{m.group(1)}"{resolve(val)}"', text, count=1)
+        if isinstance(val, (int, float)):  # numeric setting, e.g. routing.grid_step_deg
+            new, n = re.subn(rf'("{key}"\s*:\s*)[0-9.]+', lambda m: f'{m.group(1)}{val}', text, count=1)
+        else:
+            new, n = re.subn(rf'("{key}"\s*:\s*)"[^"]*"', lambda m: f'{m.group(1)}"{resolve(val)}"', text, count=1)
         assert n == 1, f"area.json key {key!r} not found"
         text = new
     return text
@@ -178,7 +181,7 @@ def capture(tree, art, dest):
                       _hash_blob, text, flags=re.S)
         put("dashboard.html", text.encode("utf-8"))
     rows = []
-    for sub in ("site", "charts", "history"):
+    for sub in ("site", "charts", "history", "cache"):
         rows += _manifest(tree, sub)
     put("manifest.txt", ("\n".join(rows) + "\n" if rows else "").encode())
     if (tree / "charts" / "summaries.json").exists():
@@ -237,6 +240,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("record"); r.add_argument("scenarios", nargs="*")
+    r.add_argument("--missing-only", action="store_true",
+                   help="replay from the existing cassette; hit the live network only for requests "
+                        "it lacks and append those (existing recorded responses are kept)")
     p = sub.add_parser("replay"); p.add_argument("scenarios", nargs="*"); p.add_argument("--out")
     sub.add_parser("bless")
     args = ap.parse_args(argv)
@@ -250,13 +256,20 @@ def main(argv=None):
                 target = CASSETTES / f"{SCENARIOS[n]['cassette']}.json.gz"
                 CASSETTES.mkdir(exist_ok=True)
                 tmp = w / "cassette.json.gz"
-                tree, art = run_scenario(n, "record", w, cassette_override=tmp)
+                if args.missing_only:
+                    assert target.exists(), f"no cassette to extend: {target}"
+                    shutil.copy2(target, tmp)
+                    before = target.stat().st_size
+                tree, art = run_scenario(n, "record_missing" if args.missing_only else "record", w,
+                                         cassette_override=tmp)
                 sys.stdout.write(art["stdout"].decode()[-1500:])
                 sys.stderr.write(art["stderr"].decode()[-1500:])
                 if art["code"] != 0 or not tmp.exists():
                     sys.exit(f"record {n} failed (exit {art['code']})")
                 shutil.copy2(tmp, target)
                 print(f"recorded {n} -> {target} ({target.stat().st_size} bytes)")
+                if args.missing_only:
+                    print(f"  (was {before} bytes; appended the previously missing requests)")
     elif args.cmd == "replay":
         out = pathlib.Path(args.out) if args.out else pathlib.Path(tempfile.mkdtemp(prefix="golden-out-"))
         for n in args.scenarios or list(SCENARIOS):

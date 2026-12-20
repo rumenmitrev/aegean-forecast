@@ -15,6 +15,10 @@ cron.log
 # history; not durable data like runs.csv
 charts/
 
+# Wind-grid cache (last few hourly grids, blended each run); kept between
+# CI runs by the Actions cache, like charts/
+cache/
+
 .playwright-mcp/
 
 # Config editor backup and agent worktrees

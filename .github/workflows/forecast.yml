@@ -49,9 +49,13 @@ jobs:
       # Claude to describe a chart it already described). It's gitignored, so
       # it's carried between runs with the Actions cache: restore the newest
       # copy, and the post-job step saves this run's under a fresh key.
+      # cache/ holds the last few hourly wind grids (cache/grids/), which are
+      # blended into the most-probable grid the router uses; same mechanism.
       - uses: actions/cache@v4
         with:
-          path: charts
+          path: |
+            charts
+            cache
           key: charts-${{ github.run_id }}
           restore-keys: charts-
 

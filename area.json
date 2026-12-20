@@ -130,7 +130,7 @@
   // cover other seas, so this tier would just fail every run for one.
   "poseidon_enabled": true,
 
-  // ---- Weather routing (planned; not read by the pipeline yet) --------------
+  // ---- Weather routing ---------------------------------------------------------
   // The router plans the fastest sea-only course through the spots below, in
   // order (each spot is a waypoint, passed within waypoint_radius_nm), on
   // the most-probable hourly wind grid. Two routes are computed side by
@@ -186,7 +186,17 @@
     "land_clearance_nm": 0.5,
     "waypoint_radius_nm": 1.0,
     "time_step_min": 30,
-    "heading_step_deg": 5
+    "heading_step_deg": 5,
+    // Hourly wind grid the router sails on (published as site/wind_grid.json
+    // from 15 days before the trip). Grid spacing in degrees (0.2 = about
+    // 12 nm; smaller = finer but more downloads and a bigger file).
+    "grid_step_deg": 0.2,
+    // The grid runs this many hours past the end of the trip, so the last
+    // legs still have wind data.
+    "grid_pad_hours": 12,
+    // Each run's grid is kept in cache/grids/ and the latest runs are blended
+    // into the most-probable grid (newer runs count more). How many to keep.
+    "grid_keep_runs": 3
   },
 
   // ---- Forecast history and trend, optional -----------------------------------

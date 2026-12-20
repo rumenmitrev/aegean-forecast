@@ -17,7 +17,7 @@ import anthropic  # noqa: E402,F401  (import before the clock freezes)
 import requests  # noqa: E402,F401
 
 freezer = fakes.install_clock(cfg["instant"])
-fakes.install_sleep(real=cfg["http"]["mode"] == "record")
+fakes.install_sleep(real=cfg["http"]["mode"] in ("record", "record_missing"))
 finish = fakes.install_http(cfg["http"], out)
 fakes.install_claude(out)
 

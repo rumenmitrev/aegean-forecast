@@ -148,7 +148,7 @@ def build_trend_block(trends, dates, run_stamps=(), spots=None):
 def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_opens_note,
                              sea_records, sea_opens_note, poseidon_records, poseidon_opens_note,
                              tiers, sailing_summary, upper=None, convection=None, card_summaries=None,
-                             trend=None):
+                             trend=None, routing=None):
     dates = all_dates()
     params = {}
 
@@ -360,6 +360,8 @@ def build_dashboard_payload(run_stamp, wind_records, wind_source_label, wind_ope
     }
     if trend is not None and trend["run_stamps"]:
         payload["trend"] = build_trend_block(trend["trends"], dates, trend["run_stamps"])
+    if routing is not None:
+        payload["routing"] = routing
     return payload
 
 

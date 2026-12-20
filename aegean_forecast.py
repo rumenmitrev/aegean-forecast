@@ -70,11 +70,14 @@ Package layout (this file is the entry point: re-exports + main()):
     forecast/runlog.py   appends rows to runs.csv
     forecast/report.py   console tables and trip-wide summaries
     forecast/history.py  saves each run's forecast to history/ (one small file per run)
+    forecast/gridblend.py blend of the last runs' hourly wind grids (most probable)
+    forecast/routing_data.py wind grid fetch/cache/publish + payload["routing"]
     forecast/trend.py    most-probable value + stability/confidence from the saved runs
     forecast/ai.py       Claude calls (card/sailing/chart summaries, disagreement notes)
     forecast/render.py   dashboard payload building and HTML writing
 """
 import csv
+import json
 import pathlib
 import datetime as dt
 import sys
@@ -86,7 +89,8 @@ from forecast.config import (
     TRIP_START, TRIP_END, TRIP_TZ, CHART_PROJECTION, SITE_URL, SPOTS,
     EXTENDED_RANGE_DAYS, MEDIUM_RANGE_DAYS,
     CHART_PRODUCTS, CHARTS_DIR, RUNS_CSV, HISTORY_DIR, TREND_AREA, DASHBOARD_OUT, SITE_DIR,
-    SAILING_SUMMARY_MODEL,
+    SAILING_SUMMARY_MODEL, ROUTING, GRID_CACHE_DIR, GRID_STEP_DEG, GRID_PAD_HOURS, GRID_KEEP_RUNS,
+    COASTLINE_JSON,
     SPREAD_WIND_KT, SPREAD_DIR_DEG, DIR_FLAG_MIN_WIND_KT,
     MEDIUM_MODELS, MEDIUM_MODEL_LABELS, MEDIUM_MODELS_LABEL,
     KERNEL_STEP_DEG,
@@ -127,7 +131,7 @@ from forecast.records import (
     poseidon_run_rows,
 )
 # Forecast history and trend
-from forecast import history, trend
+from forecast import history, trend, routing_data
 # Dashboard rendering
 from forecast.render import (
     FILL_NOTES, cell_notes, build_param_block, build_direction_block, placeholder_block,
@@ -394,6 +398,19 @@ def main():
 
     trend_info = save_history_and_trend(run_stamp, wind_records, sea_records, wind_source_label)
 
+    grid_info = None
+    try:
+        bbox = json.loads(COASTLINE_JSON.read_text(encoding="utf-8"))["bbox"]
+        grid_info = routing_data.update_wind_grid(
+            dt.datetime.now(dt.timezone.utc), run_stamp, TRIP_START, TRIP_END, TRIP_TZ, bbox,
+            MEDIUM_MODELS, TREND_AREA, GRID_STEP_DEG, GRID_PAD_HOURS, GRID_KEEP_RUNS,
+            GRID_CACHE_DIR, SITE_DIR)
+    except Exception as e:
+        print(f"Wind grid: skipped ({e})", file=sys.stderr)
+    routing_payload = routing_data.build_routing_payload(
+        ROUTING, SPOTS, TRIP_START, grid_info,
+        routing_data.grid_note(days_out, MEDIUM_RANGE_DAYS, TRIP_START))
+
     print("Generating per-card summaries...")
     card_summaries = generate_card_summaries(wind_records, wind_source_label, sea_records, upper, convection)
     if card_summaries:
@@ -414,7 +431,7 @@ def main():
         poseidon_records=poseidon_records,
         poseidon_opens_note="HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip",
         tiers=tiers, sailing_summary=sailing_summary, upper=upper, convection=convection,
-        card_summaries=card_summaries, trend=trend_info,
+        card_summaries=card_summaries, trend=trend_info, routing=routing_payload,
     )
     write_dashboard(payload)
     print(f"\nDashboard written to {DASHBOARD_OUT} (publish dir: {SITE_DIR}/)")
