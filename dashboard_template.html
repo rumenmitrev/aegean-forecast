@@ -706,6 +706,11 @@ __COASTLINE_DATA_JSON__
   const DATA = JSON.parse(document.getElementById("dashboard-data").textContent);
   const COASTLINE = JSON.parse(document.getElementById("coastline-data").textContent);
   const PLACES = DATA.places;
+  // Spot positions: the CURRENT coordinates from area.json (payload spotCoords). coastline.json's
+  // `pins` are only a fallback for older payloads -- they are a snapshot from the last
+  // fetch_coastline.py run, so spots added, renamed or moved since then would be missing or
+  // drawn in their old place.
+  const SPOT_POS = Object.assign({}, (COASTLINE && COASTLINE.pins) || {}, DATA.spotCoords || {});
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTHS_FULL = ["January","February","March","April","May","June","July",
                         "August","September","October","November","December"];
@@ -903,8 +908,8 @@ __COASTLINE_DATA_JSON__
     });
     const placed = [];                                         // {place, cx, cy}
     PLACES.forEach(place => {
-      const pin = COASTLINE.pins[place];
-      if (!pin) return; // place added to SPOTS since fetch_coastline.py last ran
+      const pin = SPOT_POS[place];
+      if (!pin) return;
       const [lat, lon] = pin;
       const cx = x(lon), cy = y(lat);
       svg.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: PIN_R, class: "map-pin", fill: PLACE_VAR[place] }));
@@ -1018,8 +1023,8 @@ __COASTLINE_DATA_JSON__
     };
     api.showModeSwitch = () => { modeBox.hidden = false; };
     readout.append(modeBox, info, hint, clear);
-    const pinXY = PLACES.filter(p => COASTLINE.pins[p]).map(p => {
-      const [lat, lon] = COASTLINE.pins[p]; return { lat, lon, px: x(lon), py: y(lat) };
+    const pinXY = PLACES.filter(p => SPOT_POS[p]).map(p => {
+      const [lat, lon] = SPOT_POS[p]; return { lat, lon, px: x(lon), py: y(lat) };
     });
     const unitLon = u => minlon + u / W * (maxlon - minlon);
     const unitLat = u => minlat + (H - u) / H * (maxlat - minlat);
@@ -2789,7 +2794,7 @@ __COASTLINE_DATA_JSON__
         .sort((a, b) => Router.dist(a.lat, a.lon, geo.lat, geo.lon) - Router.dist(b.lat, b.lon, geo.lat, geo.lon))[0];
       if (near) p = { lat: near.lat, lon: near.lon, name: near.name };
       if (!p.name) {
-        const spot = Object.keys(COASTLINE.pins).find(k => Router.dist(COASTLINE.pins[k][0], COASTLINE.pins[k][1], p.lat, p.lon) < 0.05);
+        const spot = Object.keys(SPOT_POS).find(k => Router.dist(SPOT_POS[k][0], SPOT_POS[k][1], p.lat, p.lon) < 0.05);
         p.name = spot ? (DATA.labels[spot] ? DATA.labels[spot].short : spot) : pos(p.lat, p.lon);
       }
       if (view) clearRoute();

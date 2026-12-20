@@ -217,7 +217,7 @@ Tune it in `area.json`'s optional `"trend"` block (every key has a default):
 | `tests/` | Unit tests and the golden-master replay suite -- see "Tests" |
 | `area.json` | Everything specific to this area/trip: dates, timezone, spots, header text, chart region, published URL -- see "Setting up a new area" below |
 | `dashboard_template.html` | Static HTML/CSS/JS shell; `aegean_forecast.py` fills in the data (including header text and place labels, sourced from `area.json`) |
-| `fetch_coastline.py` | One-off tool: fetches real OSM coastline for the map card (rerun only when `area.json`'s spots change) |
+| `fetch_coastline.py` | One-off tool: fetches real OSM coastline for the map card (rerun when spots move outside the current map area; the map draws spots from their current coordinates, so adding, renaming or moving spots inside the map needs no rerun) |
 | `runs.csv` | Latest run's data, one row per place/day/tier (committed; the next run diffs against it) |
 | `history/` | One small gzipped file per run (~4 kB), committed -- see "Forecast history & trend" |
 | `forecast/gridblend.py` | Blends the last runs' hourly wind grids into the most-probable grid (see "Weather routing") |
