@@ -20,7 +20,7 @@
  *                                    -> {isSea(lat,lon), isClear(lat,lon), segmentClear(a, b, {allowNear:[pts],
  *                                       radiusNm}), ...}. coast = {bbox:[minLon,minLat,maxLon,maxLat],
  *                                       land:[polygon=[ring=[[lon,lat],...],...],...]}. Points outside the bbox
- *                                       are sea. Points are {lat, lon} (or [lat, lon] for allowNear).
+ *                                       (+0.02 deg) count as land: routes stay on the map. Points are {lat, lon} (or [lat, lon] for allowNear).
  *                                       Land never passes. Clearance-band cells pass only within radiusNm
  *                                       (default 2 nm) of an allowNear point (the harbours).
  * Router.route({from, to, departMs, field, boat, settings, land, mode})
@@ -219,7 +219,10 @@ var Router = (function () {
     }
     function val(lat, lon) {
       var ix = Math.floor((lon - minLon) / cellDeg), iy = Math.floor((lat - minLat) / cellDeg);
-      if (ix < 0 || ix >= nx || iy < 0 || iy >= ny) return 0;
+      // Outside the coastline's bbox nothing is known (no coastline, and the wind grid covers the
+      // same box): treat it as land, so a route or an isochrone front never leaves the map -- the
+      // real coast beyond it (e.g. the Turkish mainland) would otherwise count as open sea.
+      if (ix < 0 || ix >= nx || iy < 0 || iy >= ny) return 2;
       return m[iy * nx + ix];
     }
     function pt(p) { return Array.isArray(p) ? { lat: p[0], lon: p[1] } : p; }

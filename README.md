@@ -368,9 +368,9 @@ trip; before that it says when routing opens). Step by step:
    or *Motor-sailing* next to it) saves the shown route as `route-<departure date>-sail.gpx` (or
    `-motor`): one GPX route per leg, with a point for every hour plus the start and end (each with
    its time in UTC and a note: heading, wind speed, wind angle, point of sail, sail/motor), and the
-   full track. To use it: in **Navionics** open the Boating app's *Menu -> Tracks & Routes* (import
-   from a file or share the `.gpx` to the app); in **OpenCPN** use *Routes -> Import GPX*
-   (Ctrl+G) and pick the file. Hourly points are a guide, not safe waypoints: check them against
+   full track. GPX 1.1 is the standard exchange format, so chart plotters and navigation apps
+   (Navionics, OpenCPN, Orca, iSailor and others) can import it with their own GPX import or by
+   opening/sharing the `.gpx` file to the app; menu names differ between apps and versions. Hourly points are a guide, not safe waypoints: check them against
    your chart before use.
 
 Times are local to the area's timezone. The page must be served over http(s) (GitHub Pages is

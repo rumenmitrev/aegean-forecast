@@ -353,3 +353,12 @@ test("toGpx escapes & < > \" ' in names; failed legs are skipped", () => {
   const gb = Router.toGpx(bad, {});
   assertWellFormed(gb); assert.equal(count(gb, /<rte>/g), 0); assert.equal(count(gb, /<trk>/g), 0);
 });
+
+test("land mask: outside the coastline bbox counts as land (routes stay on the map)", () => {
+  const coast = { bbox: [24.0, 36.0, 25.0, 37.0], land: [] };
+  const lm = Router.makeLandMask(coast, 0.5);
+  assert.equal(lm.isSea(36.5, 24.5), true, "inside, no land");
+  assert.equal(lm.isSea(37.5, 24.5), false, "north of the bbox");
+  assert.equal(lm.isSea(36.5, 26.0), false, "east of the bbox");
+  assert.equal(lm.segmentClear({ lat: 36.5, lon: 24.5 }, { lat: 36.5, lon: 25.5 }), false, "segment leaving the map");
+});
