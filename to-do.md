@@ -10,7 +10,7 @@ editor, local preview.
 Before merging to `main` and pushing:
 1. CI: the workflow's test step must also `pip install shapely` (the coastline
    unit tests import fetch_coastline).
-2. Daily schedule (see below) + keep-alive step.
+2. Keep-alive + trip-window steps (done); schedule stays off until the user decides.
 3. Small improvements: router pruning (closest-to-destination per sector),
    isochrone overlay, GPX export of a planned route, stop names on the map,
    `tools/preview.py render` (re-render the page from the last data in
@@ -25,10 +25,10 @@ When data and Claude start (trip 16-23 Apr 2027, `"ai": "auto"`):
   weather routing -- and Claude switches on automatically.
 - ~2027-04-06/07: ECMWF synoptic charts; ~2027-04-10/11: HCMR Poseidon.
 
-## Daily schedule + keep-alive (part of the release)
+## Daily schedule (user decides later; workflow is manual-only for now)
 
-The workflow is manual-only (`workflow_dispatch`). Add a daily `schedule:` cron
-now, e.g. 07:00 UTC (09:00 Athens in winter, UTC+2; 10:00 after the 28 Mar
+The workflow is manual-only (`workflow_dispatch`). To automate, add a daily `schedule:` cron
+(the commented block at the top of the workflow), e.g. 07:00 UTC (09:00 Athens in winter, UTC+2; 10:00 after the 28 Mar
 2027 DST change, UTC+3 -- after the 00Z model runs are out), with a
 keep-alive step: GitHub disables scheduled workflows after 60 days without
 repository activity, and before EC46 opens (2027-03-01) a run produces no

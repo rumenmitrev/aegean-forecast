@@ -1,13 +1,14 @@
 name: Aegean forecast
 
 on:
-  # Daily at 07:00 UTC (09:00 Athens in winter, 10:00 from 28 Mar 2027), after
-  # the 00Z model runs are out. Before EC46 reaches the trip (~1 Mar 2027) a run
-  # fetches nothing and costs nothing; it just republishes the "opens ~date"
-  # page. Runs stop by themselves a few days after the trip (see the "Trip
-  # window" step); remove this block to stop them earlier.
-  schedule:
-    - cron: "0 7 * * *"
+  # Manual runs only for now (Actions -> Aegean forecast -> Run workflow).
+  # To run daily, add back (07:00 UTC = 09:00 Athens in winter, 10:00 from
+  # 28 Mar 2027, after the 00Z model runs are out):
+  #   schedule:
+  #     - cron: "0 7 * * *"
+  # The steps below are already prepared for that: scheduled runs stop three
+  # days after the trip ("Trip window"), and the keep-alive commit stops GitHub
+  # from disabling the schedule during the weeks before data starts (1 Mar 2027).
   workflow_dispatch:
     inputs:
       ai:

@@ -67,14 +67,14 @@ Every run:
 
 **Dashboard: https://rumenmitrev.github.io/aegean-forecast/** (GitHub Pages)
 
-Automated via a GitHub Actions workflow (`.github/workflows/forecast.yml`): it runs **daily at
-07:00 UTC** (09:00 Athens in winter, 10:00 from 28 Mar 2027), and can be run by hand any time with
+Automated via a GitHub Actions workflow (`.github/workflows/forecast.yml`), **manual for now**:
 **Actions -> Aegean forecast -> Run workflow**, or `gh workflow run forecast.yml -f ai=config`.
-Before the forecasts reach the trip a daily run fetches nothing and costs nothing; scheduled runs
-stop by themselves three days after `trip_end` (manual runs always work). Because a run with no
-new data commits nothing, the workflow commits a one-line `.github/keepalive` timestamp whenever
-the last commit is more than 45 days old -- GitHub switches off scheduled workflows after 60 days
-without repository activity.
+A daily schedule is prepared but switched off -- to turn it on, add the commented `schedule:`
+block back at the top of the workflow (07:00 UTC = 09:00 Athens in winter, 10:00 from 28 Mar
+2027). Ready for that: scheduled runs stop by themselves three days after `trip_end`, and since a
+run with no new data commits nothing, the workflow commits a one-line `.github/keepalive`
+timestamp whenever the last commit is more than 45 days old (GitHub switches off scheduled
+workflows after 60 days without repository activity).
 
 - **`run` job** -- first runs the tests (a failing test stops the run before anything is fetched or
   published), then the script, commits `runs.csv` and `history/` back to the repo (the next run
