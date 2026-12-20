@@ -2759,7 +2759,7 @@ __COASTLINE_DATA_JSON__
       row("Position", pos(p.lat, p.lon));
       row("Heading", hdg3(p.heading) + " \u00b7 " + p.speed.toFixed(1) + " kn \u00b7 " + (p.mode === "motor" ? "motoring" : "sailing"));
       row("Wind", Math.round(p.tws) + " kt from " + hdg3(p.twd) + (p.gust != null ? " (gust " + Math.round(p.gust) + ")" : ""));
-      row("TWA", Math.round(p.twa) + "\u00b0 " + (p.side === "P" ? "port" : "starboard") + " \u00b7 " + p.pointOfSail);
+      row("TWA", Math.round(p.twa) + "\u00b0 " + (p.side === "P" ? "port" : "starboard") + " \u00b7 " + (p.mode === "motor" ? "motoring" : p.pointOfSail));
       if (p.hs != null) row("Waves", "Hs " + p.hs.toFixed(1) + " m");
       tip.hidden = false;
       const cr = card.getBoundingClientRect();
@@ -3020,7 +3020,7 @@ __COASTLINE_DATA_JSON__
               if (j !== lastJ && (p.tMs - t0) % 3600000 !== 0) return;
               const row = b.insertRow();
               [T(p.tMs), j === lastJ ? "\u2013" : hdg3(p.heading), Math.round(p.tws) + " kt / " + hdg3(p.twd),
-               Math.round(p.twa) + "\u00b0" + (p.side || ""), p.pointOfSail, j === lastJ ? "\u2013" : p.speed.toFixed(1) + " kn",
+               Math.round(p.twa) + "\u00b0" + (p.side || ""), (p.mode === "motor" && j !== lastJ) ? "Motoring" : p.pointOfSail, j === lastJ ? "\u2013" : p.speed.toFixed(1) + " kn",
                j === lastJ ? "\u2013" : p.mode === "motor" ? "motor" : "sail"].forEach(x => row.insertCell().textContent = x);
             });
             hw.appendChild(t);
