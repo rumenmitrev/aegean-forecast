@@ -9,6 +9,7 @@ import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT))
 import preview  # noqa: E402
 
 
@@ -121,3 +122,77 @@ def test_shift_trip_moves_stop_departures_as_a_block():
     assert '"depart": "2026-12-22"' in out and '"depart": "2026-12-24"' in out
     assert '"trip_start": "2026-12-22"' in out and '"trip_end": "2026-12-29"' in out
     assert out.count('"depart"') == 2
+
+
+# ---- render (rebuild index.html without re-running the pipeline) ------------
+def _fake_repo(tmp_path, stops, boat="Test 1"):
+    """A minimal repo + a preview/tree as `build` would leave it, with an old payload."""
+    repo = tmp_path / "repo"
+    shutil_copy = __import__("shutil").copytree
+    shutil_copy(ROOT / "forecast", repo / "forecast", ignore=lambda d, n: [x for x in n if x == "__pycache__"])
+    (repo / "router").mkdir()
+    (repo / "router" / "router.js").write_text("/*router*/", encoding="utf-8")
+    (repo / "dashboard_template.html").write_text(
+        '<html><title>Sailing Forecast</title><script id="dashboard-data" type="application/json">\n'
+        '__DASHBOARD_DATA_JSON__\n</script><script>/*__ROUTER_JS__*/</script>'
+        '<script id="coastline-data" type="application/json">__COASTLINE_DATA_JSON__</script></html>',
+        encoding="utf-8")
+    area = (ROOT / "area.json").read_text(encoding="utf-8")
+    area = _set_routing(area, stops, boat)
+    (repo / "area.json").write_text(area, encoding="utf-8")
+    tree = repo / "preview" / "tree"
+    shutil_copy(repo / "forecast", tree / "forecast")
+    (tree / "site").mkdir()
+    (tree / "area.json").write_text(
+        preview.shift_trip(area, dt.date(2026, 12, 22), dt.date(2026, 12, 29)), encoding="utf-8")
+    old = {"routing": {"boat": {"name": "OLD"}, "stops": [{"name": "x"}], "grid": {"url": "wind_grid.json"},
+                       "gridNote": None}, "keep": "me"}
+    (tree / "site" / "index.html").write_text(
+        '<script id="dashboard-data" type="application/json">\n' + json.dumps(old) + "\n</script>",
+        encoding="utf-8")
+    return repo, tree
+
+
+def _set_routing(area_text, stops, boat):
+    from forecast.config import strip_json_comments
+    d = json.loads(strip_json_comments(area_text))
+    d["routing"]["stops"] = stops
+    d["routing"]["boat"]["name"] = boat
+    return json.dumps(d)
+
+
+STOPS = [{"name": "A", "lat": 37.0, "lon": 24.0, "depart": "2027-04-16"},
+         {"name": "B", "lat": 37.2, "lon": 24.3, "depart": "2027-04-18"},
+         {"name": "C", "lat": 37.4, "lon": 24.6}]
+
+
+def test_render_applies_new_stops_boat_and_shifts_dates(tmp_path, capsys):
+    repo, tree = _fake_repo(tmp_path, STOPS, boat="Sun Odyssey X")
+    preview.render(repo=repo)
+    payload = preview.read_payload(tree / "site" / "index.html")
+    r = payload["routing"]
+    assert payload["keep"] == "me"                          # rest of the payload untouched
+    assert [s["name"] for s in r["stops"]] == ["A", "B", "C"]
+    assert r["boat"]["name"] == "Sun Odyssey X"
+    assert r["stops"][0]["depart"] == "2026-12-22" and r["stops"][1]["depart"] == "2026-12-24"
+    assert r["grid"] == {"url": "wind_grid.json"}           # old grid info kept
+    html = (tree / "site" / "index.html").read_text(encoding="utf-8")
+    assert "/*router*/" in html
+    out = capsys.readouterr().out
+    assert "stops: 1 -> 3" in out and "boat: OLD -> Sun Odyssey X" in out and "last build" in out
+    assert not (tree / "_render_payload.json").exists()
+    # the real area.json is untouched
+    assert json.loads((repo / "area.json").read_text())["routing"]["stops"][0]["depart"] == "2027-04-16"
+
+
+def test_render_without_previous_build_is_a_clear_error(tmp_path):
+    with pytest.raises(SystemExit) as e:
+        preview.render(repo=tmp_path)
+    assert "preview.py build" in str(e.value)
+
+
+def test_read_payload_requires_data_block(tmp_path):
+    f = tmp_path / "i.html"
+    f.write_text("<html></html>", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        preview.read_payload(f)

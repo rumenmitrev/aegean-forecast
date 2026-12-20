@@ -380,6 +380,7 @@ numbers, preview it on the next days' forecast:
 ```
 python3 tools/preview.py                     # build on the next days' real forecast, then open it in Edge
 python3 tools/preview.py build --ai on       # same with Claude switched on (spends API credits)
+python3 tools/preview.py render              # re-render the last build with your current edits (seconds, no forecast refetch)
 python3 tools/preview.py serve               # reopen the last preview (http://localhost:8800/)
 python3 tools/preview.py build --fresh       # start over: new preview trip, no history
 ```
@@ -393,6 +394,11 @@ python3 tools/preview.py build --fresh       # start over: new preview trip, no 
   runs. A new window starts once that preview trip is over, or with `--fresh`.
 - It is served at `http://localhost:8800/` from WSL; when run under WSL it opens Microsoft Edge on
   Windows (`--no-open` to skip, `--port` to change the port).
+- `render` is the fast loop after editing `dashboard_template.html`, `router/router.js`, the
+  route stops or the boat in `area.json`: it rebuilds `preview/tree/site/index.html` from the data
+  embedded in the last build, using your current files (stop dates are shifted onto the preview
+  trip like `build` does), then you reload the page. Forecast numbers and AI texts stay those of
+  the last `build`; it errors if there is no previous build.
 - A build takes a few minutes (longer when ECMWF rate-limits). Claude is off unless `--ai on`; your
   key is used in place, never copied.
 
