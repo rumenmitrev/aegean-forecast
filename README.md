@@ -330,7 +330,9 @@ trip; before that it says when routing opens). Step by step:
    about 1 nm; pick sea, not land). The **Measure | Route** switch under the map decides what a
    map click does; the distance tool is unchanged in *Measure* mode.
 2. Pick the departure **date** (limited to the days the wind grid covers) and the **hour**, or
-   **Best of 06/08/10/12** to try those hours and keep the fastest.
+   **Best of 06/08/10/12** to try those hours and keep the fastest. For planned stops the date is
+   the first leg's: a dated schedule moves with it as a block (each later leg keeps its day offset
+   from the first, e.g. one leg a day), and undated legs leave when the previous one arrives.
 3. Press **Plan route**. The first time, the page downloads the wind grid (a progress count is
    shown) and builds the land mask; this is kept for further plans. The calculation runs in a
    background worker, so the page stays responsive.
