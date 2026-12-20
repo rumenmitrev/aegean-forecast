@@ -272,3 +272,84 @@ test("shiftStopDates moves a dated schedule as a block", () => {
   // across a month end
   assert.deepEqual(Router.shiftStopDates([{ depart: "2027-04-16" }, { depart: "2027-04-18" }], "2026-12-30").map(x => x.depart), ["2026-12-30", "2027-01-01"]);
 });
+
+// ---- isochrones + GPX ----------------------------------------------------------------------------------------
+test("isochrones: every 3 h by default, ordered by bearing, thinned, option respected", () => {
+  const from = { lat: 37, lon: 25 }, to = { lat: 37.8, lon: 25.4 };
+  const run = extra => Router.route(Object.assign({ from, to, departMs: T0, field: uniform(12, 300), boat, settings, land: null, mode: "sail" }, extra));
+  const r = run({});
+  assert.ok(r.ok, r.reason);
+  assert.ok(r.isochrones.length >= 2, "has fronts");
+  r.isochrones.forEach((f, i) => {
+    near((f.tMs - T0) / 3600000, 3 * (i + 1), 1e-9, "front time");
+    assert.ok(f.points.length >= 2 && f.points.length <= 90, "points " + f.points.length);
+    f.points.forEach(p => { assert.equal(p.length, 2); assert.ok(Number.isFinite(p[0]) && Number.isFinite(p[1])); });
+    // ordered by bearing around the start: signed bearing offset from the start->destination line is monotone
+    const base = Router.bearing(from.lat, from.lon, to.lat, to.lon);
+    const off = f.points.map(p => (((Router.bearing(from.lat, from.lon, p[0], p[1]) - base) % 360) + 540) % 360);
+    for (let k = 1; k < off.length; k++) assert.ok(off[k] >= off[k - 1] - 1e-6, "bearing order");
+  });
+  assert.ok(r.isochrones.every(f => f.tMs < r.arriveMs));
+  assert.equal(run({ isochroneEveryH: 0 }).isochrones.length, 0);
+  const h1 = run({ isochroneEveryH: 1 });
+  assert.ok(h1.isochrones.length > r.isochrones.length);
+  assert.ok(run({ isochroneMaxPoints: 5 }).isochrones.every(f => f.points.length <= 5));
+});
+
+// minimal well-formedness check: balanced tags, quoted attributes, no raw '&' / '<' in text
+function assertWellFormed(xml) {
+  const body = xml.replace(/^<\?xml[^>]*\?>\s*/, "");
+  const re = /<(\/?)([A-Za-z][\w:-]*)((?:\s+[\w:-]+="[^"<&]*")*)\s*(\/?)>|([^<]+)/g;
+  const stack = []; let m, pos = 0, roots = 0;
+  while ((m = re.exec(body))) {
+    assert.equal(m.index, pos, "unparsable markup at " + pos + ": " + body.slice(pos, pos + 40));
+    pos = re.lastIndex;
+    if (m[5] != null) { assert.ok(!/&(?!(amp|lt|gt|quot|apos);)/.test(m[5]), "raw & in text: " + m[5]); assert.ok(stack.length || !m[5].trim(), "text outside root"); continue; }
+    if (m[1]) { assert.equal(stack.pop(), m[2], "closing tag " + m[2]); } else if (!m[4]) { if (!stack.length) roots++; stack.push(m[2]); }
+  }
+  assert.equal(pos, body.length); assert.equal(stack.length, 0, "unclosed"); assert.equal(roots, 1);
+}
+const count = (s, re) => (s.match(re) || []).length;
+
+test("toGpx: well-formed GPX 1.1, one rte per leg, hourly points, track, times", () => {
+  const stops = [{ name: "A", lat: 37, lon: 25 }, { name: "B", lat: 37.4, lon: 25.3 }, { name: "C", lat: 37.9, lon: 25.2 }];
+  const rs = Router.routeStops({ stops, field: uniform(12, 300), boat, settings, land: null, mode: "both", departHours: [6], startMs: T0 });
+  assert.ok(rs.ok);
+  ["sail", "motor"].forEach(mode => {
+    const g = Router.toGpx(rs, { mode, name: "Test trip" });
+    assertWellFormed(g);
+    assert.match(g, /^<\?xml version="1.0" encoding="UTF-8"\?>\n<gpx version="1.1" /);
+    assert.ok(g.includes('xmlns="http://www.topografix.com/GPX/1/1"'));
+    const legs = rs[mode].legs;
+    assert.equal(count(g, /<rte>/g), 2);
+    assert.equal(count(g, /<trk>/g), 1);
+    const expectRte = legs.reduce((n, l) => { const tr = l.route.track, t0 = tr[0].tMs; return n + tr.filter((p, i) => i === 0 || i === tr.length - 1 || (p.tMs - t0) % 3600000 === 0).length; }, 0);
+    assert.equal(count(g, /<rtept /g), expectRte);
+    const trkN = legs.reduce((n, l) => n + l.route.track.length, 0) - (legs.length - 1);
+    assert.equal(count(g, /<trkpt /g), trkN, "track joins legs without a duplicate point");
+    assert.ok(g.includes("<name>Leg 1: A -&gt; B</name>") && g.includes("<name>Leg 2: B -&gt; C</name>"));
+    assert.ok(g.includes("<time>" + new Date(legs[0].route.track[0].tMs).toISOString() + "</time>"));
+    const times = [...g.matchAll(/<rtept [^>]*><time>([^<]+)<\/time>/g)].map(x => x[1]);
+    times.forEach(t => assert.match(t, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/));
+    assert.match(g, /<desc>HDG \d{3}\u00b0, TWS 12 kn, TWA \d+\u00b0 (port|stbd), [A-Za-z -]+, [\d.]+ kn, (sail|motor)<\/desc>/);
+    assert.ok(g.includes("<desc>Arrival</desc>"));
+  });
+  // single-mode result and a bare route() result also work
+  assert.ok(Router.toGpx(rs.sail, {}).includes("<rte>"));
+  const one = Router.route({ from: stops[0], to: stops[1], departMs: T0, field: uniform(12, 300), boat, settings, land: null });
+  const g1 = Router.toGpx(one, { name: "x", from: stops[0], to: stops[1] });
+  assertWellFormed(g1); assert.equal(count(g1, /<rte>/g), 1);
+});
+
+test("toGpx escapes & < > \" ' in names; failed legs are skipped", () => {
+  const nasty = `Tom & Jerry's <"Bay">`;
+  const stops = [{ name: nasty, lat: 37, lon: 25 }, { name: "B</name><x>", lat: 37.3, lon: 25.2 }];
+  const rs = Router.routeStops({ stops, field: uniform(12, 300), boat, settings, land: null, mode: "sail", departHours: [6], startMs: T0 });
+  const g = Router.toGpx(rs, { name: nasty });
+  assertWellFormed(g);
+  assert.ok(g.includes("Tom &amp; Jerry&apos;s &lt;&quot;Bay&quot;&gt;"));
+  assert.ok(!g.includes("<x>"));
+  const bad = { mode: "sail", legs: [{ from: stops[0], to: stops[1], route: { ok: false, track: [] } }] };
+  const gb = Router.toGpx(bad, {});
+  assertWellFormed(gb); assert.equal(count(gb, /<rte>/g), 0); assert.equal(count(gb, /<trk>/g), 0);
+});

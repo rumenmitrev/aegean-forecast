@@ -29,8 +29,12 @@
  *     heading_step_deg; optional max_hours=72, sectors=180); land may be null (open sea).
  *     -> {ok, reason?, mode, durationMin, distanceNm, motorMin, tacks, departMs, arriveMs,
  *         track:[{tMs, lat, lon, heading, tws, twd, gust, hs, twa, side, pointOfSail, speed, mode, overLimits}],
- *         overLimits:[{kind:"wind"|"gust"|"waves", limit, max, minutes, firstTMs}]}
+ *         overLimits:[{kind:"wind"|"gust"|"waves", limit, max, minutes, firstTMs}],
+ *         isochrones:[{tMs, points:[[lat, lon], ...]}]}
  *     A track point carries the conditions at the point and the heading/speed/mode of the segment LEAVING it.
+ *     isochrones = the pruned fronts every `isochroneEveryH` hours (option, default 3; 0 = none), each ordered
+ *     by bearing around the start so it draws as a polyline, thinned to <= `isochroneMaxPoints` (default 90)
+ *     points and rounded to 1e-4 deg (~10 m). Typical size: ~10 fronts x ~60 points per leg and mode.
  * Router.routeStops({stops, field, boat, settings, land, mode, departHours:[6,8,10,12], tz, startMs})
  *     stops [{name, lat, lon, depart?}] (depart = "YYYY-MM-DD" local date -> every departHours hour is tried and
  *     the fastest kept; or a full ISO datetime -> exactly that). tz = hours offset or IANA name (default UTC).
@@ -41,6 +45,12 @@
  *     when last stop == first (<0.1 nm) also routes the reversed intermediate order (dates stay positional)
  *     -> {loop, reversible, forward, reverse, comparison:{[mode]:{faster:"forward"|"reverse"|"equal",
  *         forwardMin, reverseMin, deltaMin}}}
+ * Router.toGpx(result, {mode, name})
+ *                                    -> GPX 1.1 string. result = a routeStops() result (single mode, or the "both"
+ *                                       one: `mode` "sail"|"motor" picks the side, default "sail") or a single
+ *                                       route() result. One <rte> per leg (a point at every whole hour of the leg
+ *                                       plus start and end; <time> UTC, <desc> = heading/TWS/TWA/point of sail/mode)
+ *                                       and one <trk> with the full track. All text is XML-escaped.
  * Router.stopsFromArea(area)         -> area.routing.stops, else first spot -> last spot.
  * Router.shiftStopDates(stops, date) -> same stops, schedule moved so stop 0 departs on `date`
  *                                       (other dated legs keep their day offsets).
@@ -271,6 +281,11 @@ var Router = (function () {
     }
 
     var root = { lat: from.lat, lon: from.lon, t: departMs, parent: null, side: null, tackMin: 0 };
+    // Pruning: per angular sector around the start->destination bearing keep the point FURTHEST FROM THE START.
+    // (Measured alternative -- keep the point closest to the destination -- was slower on 4 of 14 real routes,
+    // up to +5 % at 180 sectors, and broke the "island in the way" test; see README/commit notes.) Because the
+    // front can overshoot the destination this way, nodes within 3x reach also try a direct final run.
+    var isoEvery = o.isochroneEveryH == null ? 3 : o.isochroneEveryH, isoMax = o.isochroneMaxPoints || 90, isochrones = [];
     var front = [root], baseBrg = bearing(from.lat, from.lon, to.lat, to.lon), secW = 360 / nsec;
     var done = null, sawField = false, bestFin = null;
     function direct(n0, c0, d0) {
@@ -338,6 +353,11 @@ var Router = (function () {
       }
       if (bestFin && bestFin.arr <= root.t + (k + 1) * stepMs) { done = bestFin; break; }
       front = best.filter(Boolean);
+      if (isoEvery > 0 && front.length && ((k + 1) * step) % (isoEvery * 60) === 0) {
+        var keepEvery = Math.ceil(front.length / isoMax), ip = [];
+        for (var q2 = 0; q2 < front.length; q2 += keepEvery) ip.push([Math.round(front[q2].lat * 1e4) / 1e4, Math.round(front[q2].lon * 1e4) / 1e4]);
+        isochrones.push({ tMs: root.t + (k + 1) * stepMs, points: ip });
+      }
       if (!front.length) return fail(sawField ? "no feasible route (blocked by land, or no usable wind with sail-only)"
         : "departure/route is outside the forecast time range");
     }
@@ -379,7 +399,7 @@ var Router = (function () {
         overLimits: over });
     }
     return { ok: true, mode: mode, durationMin: (done.arr - departMs) / 60000, distanceNm: distNm, motorMin: motorMin,
-      tacks: tacks, departMs: departMs, arriveMs: done.arr, track: track,
+      tacks: tacks, departMs: departMs, arriveMs: done.arr, track: track, isochrones: isochrones,
       overLimits: Object.keys(ol).map(function (kk) { return ol[kk]; }) };
   }
 
@@ -464,6 +484,50 @@ var Router = (function () {
     });
     return { loop: true, reversible: true, forward: fwd, reverse: rv, reverseStops: rev, comparison: cmp };
   }
+  // ---- GPX export ---------------------------------------------------------------------------------------
+  function xmlEsc(v) {
+    return String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  function toGpx(result, opts) {
+    opts = opts || {};
+    var mode = opts.mode || "sail", r = result;
+    if (r && r.mode === "both") r = r[mode];
+    var legs = r && r.legs ? r.legs : (r && r.track ? [{ from: opts.from, to: opts.to, route: r }] : []);
+    legs = legs.filter(function (l) { return l.route && l.route.ok && l.route.track && l.route.track.length; });
+    var iso = function (ms) { return new Date(ms).toISOString(); };
+    var fx = function (v) { return v.toFixed(5); };
+    var pt = function (tag, p, inner) { return "<" + tag + " lat=\"" + fx(p.lat) + "\" lon=\"" + fx(p.lon) + "\">" + inner + "</" + tag + ">"; };
+    var out = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<gpx version=\"1.1\" creator=\"Aegean sailing forecast weather router\" xmlns=\"http://www.topografix.com/GPX/1/1\">"];
+    var name = opts.name || "Route", firstMs = legs.length ? legs[0].route.track[0].tMs : null;
+    out.push("<metadata><name>" + xmlEsc(name) + "</name>" + (firstMs != null ? "<time>" + iso(firstMs) + "</time>" : "") + "</metadata>");
+    var all = [];
+    legs.forEach(function (l, li) {
+      var tr = l.route.track, t0 = tr[0].tMs, last = tr.length - 1;
+      var lname = (legs.length > 1 ? "Leg " + (li + 1) + ": " : "") + (l.from && l.from.name ? l.from.name : "Start") + " -> " + (l.to && l.to.name ? l.to.name : "End");
+      out.push("<rte><name>" + xmlEsc(lname) + "</name><desc>" + xmlEsc(name + " (" + mode + (l.route.mode === "motor" ? ", engine when sailing is slow" : "") + ")") + "</desc>");
+      tr.forEach(function (p, i) {
+        var h = (p.tMs - t0) / 3600000;
+        if (i !== 0 && i !== last && Math.abs(h - Math.round(h)) > 1e-6) return;
+        var nm = i === 0 ? (l.from && l.from.name ? l.from.name : "Start") : i === last ? (l.to && l.to.name ? l.to.name : "End") : "+" + Math.round(h) + " h";
+        var desc = i === last ? "Arrival" :
+          "HDG " + String(Math.round(p.heading) % 360).padStart(3, "0") + "\u00b0, TWS " + Math.round(p.tws) + " kn, TWA " + Math.round(p.twa) +
+          "\u00b0 " + (p.side === "P" ? "port" : "stbd") + ", " + (p.mode === "motor" ? "Motoring" : p.pointOfSail) + ", " + p.speed.toFixed(1) + " kn, " + (p.mode === "motor" ? "motor" : "sail");
+        out.push(pt("rtept", p, "<time>" + iso(p.tMs) + "</time><name>" + xmlEsc(nm) + "</name><desc>" + xmlEsc(desc) + "</desc>"));
+      });
+      out.push("</rte>");
+      tr.forEach(function (p, i) { if (i > 0 || !all.length) all.push(p); });
+    });
+    if (all.length) {
+      out.push("<trk><name>" + xmlEsc(name + " (track)") + "</name><trkseg>");
+      all.forEach(function (p) { out.push(pt("trkpt", p, "<time>" + iso(p.tMs) + "</time>")); });
+      out.push("</trkseg></trk>");
+    }
+    out.push("</gpx>");
+    return out.join("\n") + "\n";
+  }
+
   function stopsFromArea(area) {
     var r = area.routing || {};
     if (r.stops && r.stops.length >= 2) return r.stops;
@@ -489,7 +553,7 @@ var Router = (function () {
 
   return { pointOfSail: pointOfSail, polarSpeed: polarSpeed, makeGridField: makeGridField, makeUniformField: makeUniformField,
     makeLandMask: makeLandMask, route: route, routeStops: routeStops, compareLoopDirections: compareLoopDirections,
-    stopsFromArea: stopsFromArea, shiftStopDates: shiftStopDates, dist: dist, bearing: bearing, moveTo: moveTo,
+    toGpx: toGpx, stopsFromArea: stopsFromArea, shiftStopDates: shiftStopDates, dist: dist, bearing: bearing, moveTo: moveTo,
     parseUtc: parseUtc, localToMs: localToMs };
 })();
 if (typeof module !== "undefined") module.exports = Router;
