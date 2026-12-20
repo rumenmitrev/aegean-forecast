@@ -261,3 +261,14 @@ test("9+10 real short-term forecast: first spot -> last spot, both modes", { ski
     console.log(`# TEST9 ${mode}: ${(r.durationMin / 60).toFixed(1)} h, ${r.distanceNm.toFixed(0)} nm, ${r.tacks} tacks, motor ${(r.motorMin / 60).toFixed(1)} h, overLimits ${r.overLimits.map(o => o.kind + ">" + o.limit).join(",") || "none"}, ${ms} ms (depart ${new Date(dep).toISOString()})`);
   });
 });
+
+test("shiftStopDates moves a dated schedule as a block", () => {
+  const st = [{ name: "A", depart: "2027-04-16" }, { name: "B", depart: "2027-04-17" }, { name: "C" }, { name: "D", depart: "2027-04-20" }, { name: "E" }];
+  const s = Router.shiftStopDates(st, "2026-12-22");
+  assert.deepEqual(s.map(x => x.depart), ["2026-12-22", "2026-12-23", undefined, "2026-12-26", undefined]);
+  assert.equal(st[0].depart, "2027-04-16", "input not mutated");
+  // undated first stop: only the first stop gets the date
+  assert.deepEqual(Router.shiftStopDates([{ name: "A" }, { name: "B", depart: "2027-04-17" }], "2026-12-22").map(x => x.depart), ["2026-12-22", "2027-04-17"]);
+  // across a month end
+  assert.deepEqual(Router.shiftStopDates([{ depart: "2027-04-16" }, { depart: "2027-04-18" }], "2026-12-30").map(x => x.depart), ["2026-12-30", "2027-01-01"]);
+});

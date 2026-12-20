@@ -2874,7 +2874,9 @@ __COASTLINE_DATA_JSON__
         stops = twoPts.map(p => ({ name: p.name, lat: p.lat, lon: p.lon }));
       }
       if (!dateIn.value) { setStatus("Pick a departure date.", true); return; }
-      stops[0].depart = dateIn.value;
+      // The chosen date is the first leg's; a dated schedule moves with it as a block
+      // (each later leg keeps its day offset from the first).
+      stops = Router.shiftStopDates(stops, dateIn.value);
       const hours = hourSel.value === "best" ? BEST : [+hourSel.value];
       planBtn.disabled = true; clearRoute(true);
       try {

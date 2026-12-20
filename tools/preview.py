@@ -68,7 +68,14 @@ def choose_trip(state, today, start_in_days=None, days=None, fresh=False):
 
 
 def shift_trip(text, start, end):
-    """Replace ONLY the trip_start / trip_end string values; every other byte stays."""
+    """Replace ONLY the trip_start / trip_end string values, and move every route stop's
+    "depart" date by the same number of days (so the flotilla's day-by-day schedule moves
+    with the trip as a block); every other byte stays."""
+    m = re.search(r'"trip_start"\s*:\s*"(\d{4}-\d\d-\d\d)"', text)
+    if m:
+        delta = start - dt.date.fromisoformat(m.group(1))
+        text = re.sub(r'("depart"\s*:\s*")(\d{4}-\d\d-\d\d)',
+                      lambda d: d.group(1) + (dt.date.fromisoformat(d.group(2)) + delta).isoformat(), text)
     for key, val in (("trip_start", start), ("trip_end", end)):
         text, n = re.subn(rf'("{key}"\s*:\s*)"[^"]*"', lambda m: f'{m.group(1)}"{val.isoformat()}"', text, count=1)
         if n != 1:

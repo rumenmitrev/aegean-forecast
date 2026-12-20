@@ -42,6 +42,8 @@
  *     -> {loop, reversible, forward, reverse, comparison:{[mode]:{faster:"forward"|"reverse"|"equal",
  *         forwardMin, reverseMin, deltaMin}}}
  * Router.stopsFromArea(area)         -> area.routing.stops, else first spot -> last spot.
+ * Router.shiftStopDates(stops, date) -> same stops, schedule moved so stop 0 departs on `date`
+ *                                       (other dated legs keep their day offsets).
  * Router.dist(aLat,aLon,bLat,bLon) (nm, local equirectangular), Router.bearing(...).
  */
 var Router = (function () {
@@ -469,8 +471,25 @@ var Router = (function () {
     return [{ name: sp[0].name, lat: sp[0].lat, lon: sp[0].lon }, { name: sp[sp.length - 1].name, lat: sp[sp.length - 1].lat, lon: sp[sp.length - 1].lon }];
   }
 
+  // Move a dated schedule as a block: the first stop departs on `firstDate` (YYYY-MM-DD) and
+  // every other dated stop keeps its day offset from the original first date. Stops without a
+  // date stay undated (they leave when the previous leg arrives). Returns new stop objects.
+  function shiftStopDates(stops, firstDate) {
+    var day = function (s) { return /^\d{4}-\d\d-\d\d/.test(s || "") ? Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) : null; };
+    var out = stops.map(function (s) { return Object.assign({}, s); });
+    if (!out.length || day(firstDate) === null) return out;
+    var base = day(out[0].depart), shift = base === null ? 0 : day(firstDate) - base;
+    out.forEach(function (s, i) {
+      var d = day(s.depart);
+      if (i === 0) s.depart = firstDate.slice(0, 10);
+      else if (d !== null && base !== null) s.depart = new Date(d + shift).toISOString().slice(0, 10) + s.depart.slice(10);
+    });
+    return out;
+  }
+
   return { pointOfSail: pointOfSail, polarSpeed: polarSpeed, makeGridField: makeGridField, makeUniformField: makeUniformField,
     makeLandMask: makeLandMask, route: route, routeStops: routeStops, compareLoopDirections: compareLoopDirections,
-    stopsFromArea: stopsFromArea, dist: dist, bearing: bearing, moveTo: moveTo, parseUtc: parseUtc, localToMs: localToMs };
+    stopsFromArea: stopsFromArea, shiftStopDates: shiftStopDates, dist: dist, bearing: bearing, moveTo: moveTo,
+    parseUtc: parseUtc, localToMs: localToMs };
 })();
 if (typeof module !== "undefined") module.exports = Router;

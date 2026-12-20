@@ -112,3 +112,12 @@ def test_parser_defaults():
     a = preview.parser().parse_args(["build"])
     assert (a.start_in_days, a.days, a.ai, a.fresh) == (None, None, "off", False)
     assert preview.parser().parse_args(["serve"]).port == 8800
+
+
+def test_shift_trip_moves_stop_departures_as_a_block():
+    text = ('{"trip_start": "2027-04-16", "trip_end": "2027-04-23",\n'
+            ' "routing": {"stops": [{"name": "A", "depart": "2027-04-16"}, {"name": "B", "depart": "2027-04-18"}, {"name": "C"}]}}')
+    out = preview.shift_trip(text, dt.date(2026, 12, 22), dt.date(2026, 12, 29))
+    assert '"depart": "2026-12-22"' in out and '"depart": "2026-12-24"' in out
+    assert '"trip_start": "2026-12-22"' in out and '"trip_end": "2026-12-29"' in out
+    assert out.count('"depart"') == 2
