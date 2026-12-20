@@ -67,8 +67,14 @@ Every run:
 
 **Dashboard: https://rumenmitrev.github.io/aegean-forecast/** (GitHub Pages)
 
-Automated via a GitHub Actions workflow (`.github/workflows/forecast.yml`, currently manual-only:
-**Actions -> Aegean forecast -> Run workflow**, or `gh workflow run forecast.yml -f ai=config`):
+Automated via a GitHub Actions workflow (`.github/workflows/forecast.yml`): it runs **daily at
+07:00 UTC** (09:00 Athens in winter, 10:00 from 28 Mar 2027), and can be run by hand any time with
+**Actions -> Aegean forecast -> Run workflow**, or `gh workflow run forecast.yml -f ai=config`.
+Before the forecasts reach the trip a daily run fetches nothing and costs nothing; scheduled runs
+stop by themselves three days after `trip_end` (manual runs always work). Because a run with no
+new data commits nothing, the workflow commits a one-line `.github/keepalive` timestamp whenever
+the last commit is more than 45 days old -- GitHub switches off scheduled workflows after 60 days
+without repository activity.
 
 - **`run` job** -- first runs the tests (a failing test stops the run before anything is fetched or
   published), then the script, commits `runs.csv` and `history/` back to the repo (the next run
@@ -79,7 +85,8 @@ Automated via a GitHub Actions workflow (`.github/workflows/forecast.yml`, curre
   "GitHub Actions") and puts the link on the run's summary page.
 
 The generated `dashboard.html` / `site/` are not kept in git -- Pages serves them straight from the
-run. Runs are serialized (one at a time) so two runs can't race on the commit or the deployment.
+run. Runs are serialized (one at a time) so two runs can't race on the commit or the deployment,
+and a run's commit is rebased onto anything pushed meanwhile before it is pushed.
 
 ### Claude on/off
 

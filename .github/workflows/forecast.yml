@@ -1,6 +1,13 @@
 name: Aegean forecast
 
 on:
+  # Daily at 07:00 UTC (09:00 Athens in winter, 10:00 from 28 Mar 2027), after
+  # the 00Z model runs are out. Before EC46 reaches the trip (~1 Mar 2027) a run
+  # fetches nothing and costs nothing; it just republishes the "opens ~date"
+  # page. Runs stop by themselves a few days after the trip (see the "Trip
+  # window" step); remove this block to stop them earlier.
+  schedule:
+    - cron: "0 7 * * *"
   workflow_dispatch:
     inputs:
       ai:
@@ -21,6 +28,9 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    outputs:
+      # false only for a scheduled run after the trip: then nothing is published
+      published: ${{ github.event_name != 'schedule' || steps.window.outputs.over != 'true' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +45,8 @@ jobs:
         with:
           node-version: "20"
 
-      - run: pip install requests anthropic pytest freezegun
+      # shapely: the unit tests cover fetch_coastline.py's geometry.
+      - run: pip install requests anthropic pytest freezegun shapely
 
       # Tests first: a failing test stops the run before anything is fetched,
       # committed or published.
@@ -59,7 +70,21 @@ jobs:
           key: charts-${{ github.run_id }}
           restore-keys: charts-
 
-      - run: python3 aegean_forecast.py
+      # Scheduled runs end a few days after the trip: nothing left to forecast.
+      # Manual runs always go ahead.
+      - name: Trip window
+        id: window
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt
+          from forecast.config import TRIP_END
+          over = dt.date.today() > TRIP_END + dt.timedelta(days=3)
+          print(f"over={'true' if over else 'false'}")
+          PY
+
+      - name: Forecast
+        if: github.event_name != 'schedule' || steps.window.outputs.over != 'true'
+        run: python3 aegean_forecast.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # Empty on scheduled runs (no inputs) -> area.json's "ai" applies.
@@ -70,21 +95,38 @@ jobs:
       # history/ (one small file per run) feeds the most-probable-forecast
       # trend. The dashboard itself is published straight from site/ by the
       # pages job below.
-      - name: Commit runs.csv and history
+      # Keep-alive: GitHub disables scheduled workflows after 60 days without
+      # repository activity, and before ~1 Mar 2027 runs produce no data to
+      # commit. So when the last commit is older than 45 days, commit a one-line
+      # timestamp (.github/keepalive) to keep the daily schedule alive.
+      - name: Commit runs.csv, history (and keep-alive)
+        if: github.event_name != 'schedule' || steps.window.outputs.over != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add runs.csv history
-          git diff --staged --quiet || git commit -m "Automated run: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          git push
+          git add runs.csv
+          if [ -d history ]; then git add history; fi
+          age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
+          if git diff --staged --quiet && [ "$age" -gt $((45*86400)) ]; then
+            date -u +%Y-%m-%dT%H:%M:%SZ > .github/keepalive
+            git add .github/keepalive
+          fi
+          if ! git diff --staged --quiet; then
+            git commit -m "Automated run: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            # someone may have pushed meanwhile: replay this commit on top
+            git pull --rebase --quiet
+            git push
+          fi
 
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.window.outputs.over != 'true'
         with:
           path: site
 
   # Stable public URL: https://rumenmitrev.github.io/aegean-forecast/
   pages:
     needs: run
+    if: needs.run.outputs.published == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
