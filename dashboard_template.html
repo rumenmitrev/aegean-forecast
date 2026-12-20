@@ -154,6 +154,12 @@
   .route-end { stroke: var(--ink-primary); stroke-width: 1.2; pointer-events: none; }
   .route-end-text { font: 700 7px "Public Sans", sans-serif; fill: var(--ink-primary); pointer-events: none;
                     text-anchor: middle; dominant-baseline: central; }
+  .route-iso { fill: none; stroke: var(--accent); stroke-width: 0.8; opacity: .5; pointer-events: none; stroke-linejoin: round; }
+  .route-iso.motor { stroke-dasharray: 2 2; }
+  .route-iso-text { fill: var(--accent); font: 600 6px "Public Sans", sans-serif;
+                    pointer-events: none; paint-order: stroke; stroke: var(--surface-card); stroke-width: 2; }
+  .route-stop-label { fill: var(--ink-primary); font: 700 7.5px "Public Sans", sans-serif; pointer-events: none;
+                      paint-order: stroke; stroke: var(--surface-card); stroke-width: 2.4; stroke-linejoin: round; }
   .route-hover { fill: none; stroke: var(--ink-primary); stroke-width: 1.4; pointer-events: none; }
   .route-tip { position: absolute; z-index: 20; pointer-events: none; background: var(--surface-card);
     border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.45;
@@ -177,6 +183,10 @@
   .routing .rt-btn { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 6px; cursor: pointer;
     border: 1px solid var(--axis); background: var(--surface-card); color: var(--ink-secondary); }
   .routing .rt-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .routing .rt-opts { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0; }
+  .routing .rt-opts label { flex-direction: row; align-items: center; gap: 6px; font-size: 12.5px; text-transform: none;
+    letter-spacing: 0; font-weight: 500; color: var(--ink-secondary); }
+  .routing .rt-opts select { font-size: 12.5px; padding: 4px 6px; }
   .routing .rt-btn:disabled { opacity: .45; cursor: default; }
   .routing .rt-stops { margin: 4px 0 0; padding-left: 20px; font-size: 12.5px; }
   .routing .rt-status { min-height: 18px; margin: 6px 0; font-size: 12.5px; }
@@ -199,6 +209,8 @@
   .routing .rt-hourly { overflow-x: auto; }
   @media (max-width: 480px) {
     .route-line { stroke-width: 3.2; } .route-tick { stroke-width: 1.8; } .route-end-text { font-size: 12px; }
+    .route-iso { stroke-width: 1.3; } .route-iso-text { font-size: 10px; stroke-width: 3.5; }
+    .route-stop-label { font-size: 13px; stroke-width: 4; }
     .routing td, .routing th { padding-right: 5px; font-size: 11.5px; }
   }
   .map-coast { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-linejoin: round; }
@@ -929,6 +941,7 @@ __COASTLINE_DATA_JSON__
       svg.appendChild(label);
       return label;
     });
+    let spotBoxes = [];
     function placeLabels() {
       const boxes = [];
       // Overlap score of a label box: area shared with other labels and pins
@@ -968,6 +981,7 @@ __COASTLINE_DATA_JSON__
         put(best);
         boxes.push(label.getBBox());
       });
+      spotBoxes = boxes;
     }
     placeLabels();
     // Text is measured with whatever font is loaded right now; the web font
@@ -1079,6 +1093,42 @@ __COASTLINE_DATA_JSON__
       if (m) api.onMove(new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()), ev);
     });
     svg.addEventListener("pointerleave", () => { if (api.onMove) api.onMove(null); });
+    // Same greedy placement as the spot labels, for extra labels (route stops):
+    // items [{cx, cy, r, text, cls, key}] get a <text> in `parent`; they avoid the
+    // spot labels, the spot pins, other items' labels and `obstacles` [{cx, cy, r, key}]
+    // (an item's own marker -- same key -- is exempt). Returns the text nodes.
+    api.addLabels = (parent, items, obstacles, used) => {   // `used`: caller's list of boxes already taken (kept up to date)
+      const boxes = spotBoxes.concat(used || []);
+      const circles = placed.map(p => ({ cx: p.cx, cy: p.cy, r: PIN_R })).concat(obstacles || []);
+      const ov = (b, x0, y0, x1, y1) =>
+        Math.max(0, Math.min(b.x + b.width + PAD, x1) - Math.max(b.x - PAD, x0)) *
+        Math.max(0, Math.min(b.y + b.height + PAD, y1) - Math.max(b.y - PAD, y0));
+      return items.map(it => {
+        const t = el("text", { class: it.cls || "map-pin-label" });
+        t.textContent = it.text; parent.appendChild(t);
+        const g = it.r + 3, d = g * 0.8;
+        const spots = [
+          { x: it.cx + g, y: it.cy, anchor: "start", base: "central" }, { x: it.cx - g, y: it.cy, anchor: "end", base: "central" },
+          { x: it.cx, y: it.cy - g, anchor: "middle", base: "auto" }, { x: it.cx, y: it.cy + g, anchor: "middle", base: "hanging" },
+          { x: it.cx + d, y: it.cy - d, anchor: "start", base: "auto" }, { x: it.cx + d, y: it.cy + d, anchor: "start", base: "hanging" },
+          { x: it.cx - d, y: it.cy - d, anchor: "end", base: "auto" }, { x: it.cx - d, y: it.cy + d, anchor: "end", base: "hanging" },
+        ];
+        const put = s => { t.setAttribute("x", s.x.toFixed(1)); t.setAttribute("y", s.y.toFixed(1));
+          t.setAttribute("text-anchor", s.anchor); t.setAttribute("dominant-baseline", s.base); };
+        let best = spots[0], bestScore = Infinity;
+        for (const s of spots) {
+          put(s);
+          const b = t.getBBox();
+          const sc = (b.x < 0 || b.y < 0 || b.x + b.width > W || b.y + b.height > H ? 1e6 : 0) +
+            boxes.reduce((a, o) => a + ov(b, o.x, o.y, o.x + o.width, o.y + o.height), 0) +
+            circles.reduce((a, c) => c.key != null && c.key === it.key ? a : a + ov(b, c.cx - c.r, c.cy - c.r, c.cx + c.r, c.cy + c.r), 0);
+          if (sc < bestScore) { best = s; bestScore = sc; }
+          if (sc === 0) break;
+        }
+        put(best); boxes.push(t.getBBox()); if (used) used.push(t.getBBox());
+        return t;
+      });
+    };
     api.unitLat = unitLat; api.unitLon = unitLon; api.PIN_SNAP = PIN_R * 3;
     api.pinXY = pinXY; api.measureLayer = measureLayer;
     clear.addEventListener("click", () => { pts.length = 0; drawMeasure(); });
@@ -2629,12 +2679,13 @@ __COASTLINE_DATA_JSON__
     CARD_HELP.routing = {
       title: "Weather routing",
       paras: [
-        "Advisory only, not for navigation. It finds the fastest sea-only course on the most-probable wind grid (a blend of the last forecast runs of several models), using an isochrone method: every half hour it works out where the boat could be, then keeps the furthest-advanced positions.",
+        "Advisory only, not for navigation. It finds the fastest sea-only course on the most-probable wind grid (a blend of the last forecast runs of several models), using an isochrone method: every half hour it works out where the boat could be, then keeps the furthest-advanced position in each direction.",
         "Boat: " + (boat.name || "the polar from area.json") + ". Speed comes from the boat's polar (area.json \"routing\" block) scaled by its cruising efficiency, and is reduced a little when sailing upwind into waves.",
         "Two answers are drawn: sail-only (solid line) and motor-sailing (dashed line), where the engine is switched on whenever sailing would be slower than " + (boat.motor_when_sail_below_kn != null ? boat.motor_when_sail_below_kn + " kn" : "the configured threshold") + ".",
         "The route keeps at least " + (R.settings && R.settings.land_clearance_nm != null ? R.settings.land_clearance_nm : "a safe") + " nm off the coast (except next to the start, the end and the stops) and never crosses land. Small rocks and islets below the coastline's resolution are not known to it, and currents are ignored.",
         "Departure: pick a date and hour, or \"Best of 06/08/10/12\" to try those hours and keep the fastest. If wind, gusts or waves exceed your limits (area.json) on part of a route, the table says \"wait or reconsider\" with the numbers; the route is still drawn so you can see it.",
-        "For a circular trip it also compares clockwise against anticlockwise."
+        "For a circular trip it also compares clockwise against anticlockwise.",
+        "\u201cShow isochrones\u201d draws, every 3 hours, how far the boat could get (thin grey lines labelled with the hours after departure). \u201cDownload GPX\u201d saves the shown route (one route per leg plus the full track) for a chart plotter or app."
       ]
     };
 
@@ -2685,6 +2736,7 @@ __COASTLINE_DATA_JSON__
     dateIn.value = firstDepart && firstDepart >= dateIn.min && firstDepart <= dateIn.max ? firstDepart : dateIn.min;
     const hourSel = document.createElement("select");
     const BEST = [6, 8, 10, 12];
+    const MODE_OPTS = [["sail", "Sail-only"], ["motor", "Motor-sailing"]];
     hourSel.appendChild(new Option("Best of 06/08/10/12", "best"));
     for (let h = 0; h < 24; h++) hourSel.appendChild(new Option(String(h).padStart(2, "0") + ":00", String(h)));
     const lab = (t, input) => { const l = mk("label", null, t); l.appendChild(input); return l; };
@@ -2692,6 +2744,16 @@ __COASTLINE_DATA_JSON__
     const clearBtn = mk("button", "rt-btn", "Clear route"); clearBtn.type = "button"; clearBtn.hidden = true;
     ctrl.append(lab("Departure date (" + TZ.split("/").pop().replace("_", " ") + ")", dateIn), lab("Hour", hourSel), planBtn, clearBtn);
     panel.appendChild(ctrl);
+    // options row: isochrone toggle (always), GPX export (after a plan)
+    const optRow = mk("div", "rt-opts");
+    const isoCb = document.createElement("input"); isoCb.type = "checkbox";
+    const isoLab = mk("label"); isoLab.append(isoCb, "Show isochrones");
+    const gpxMode = document.createElement("select"); gpxMode.setAttribute("aria-label", "GPX: which route");
+    MODE_OPTS.forEach(([k, l]) => gpxMode.appendChild(new Option(l, k)));
+    const gpxBtn = mk("button", "rt-btn", "Download GPX"); gpxBtn.type = "button";
+    const gpxWrap = mk("span", "rt-opts"); gpxWrap.hidden = true; gpxWrap.style.margin = "0"; gpxWrap.append(gpxMode, gpxBtn);
+    optRow.append(isoLab, gpxWrap);
+    panel.appendChild(optRow);
     const status = mk("div", "rt-status");
     panel.appendChild(status);
     const legend = mk("div", "rt-legend"); legend.hidden = true;
@@ -2711,6 +2773,10 @@ __COASTLINE_DATA_JSON__
     function setStatus(t, err) { status.textContent = t || ""; status.className = "rt-status" + (err ? " err" : ""); }
 
     // ── Map layer ──
+    const isoLayer = el("g", {});
+    isoLayer.style.display = "none";                               // "Show isochrones" is off by default
+    isoCb.addEventListener("change", () => { isoLayer.style.display = isoCb.checked ? "" : "none"; });
+    mapApi.svg.appendChild(isoLayer);
     const layer = el("g", {});
     mapApi.svg.appendChild(layer);
     const pickLayer = el("g", {});
@@ -2742,6 +2808,14 @@ __COASTLINE_DATA_JSON__
       srcInfo.replaceChildren(mk("div", "rt-sub", d || "Click the map to set the start, then the end (points snap to spots and stops within ~1 nm; pick sea, not land)."));
       mapApi.hintEl.textContent = twoPts.length === 0 ? "Click the start point\u2026" : twoPts.length === 1 ? "Click the end point\u2026" : "Click again to start over.";
     }
+    const shortStop = n => String(n || "").replace(/\s*\(.*\)\s*$/, "") || String(n || "");
+    // labels next to the stop markers; they avoid the other markers (S/E included) and, as far as possible, the track
+    function placeStopLabels(marks, track, used) {
+      const step = Math.max(1, Math.ceil(track.length / 160));
+      const obst = marks.map(m => ({ cx: m.cx, cy: m.cy, r: m.r, key: m.key }));
+      for (let i = 0; i < track.length; i += step) obst.push({ cx: track[i].x, cy: track[i].y, r: 1.2 });
+      mapApi.addLabels(layer, marks, obst, used);
+    }
     function endMarker(parent, lat, lon, isEnd) {
       const cx = mapApi.x(lon).toFixed(1), cy = mapApi.y(lat).toFixed(1);
       parent.appendChild(el("circle", { cx, cy, r: 5, class: "route-end", fill: isEnd ? "#ef4444" : "#22c55e" }));
@@ -2749,7 +2823,11 @@ __COASTLINE_DATA_JSON__
     }
     function drawPicks() {
       pickLayer.replaceChildren();
-      if (source === "two" && !view) twoPts.forEach((p, i) => endMarker(pickLayer, p.lat, p.lon, i === 1));
+      if (source === "two" && !view) {
+        twoPts.forEach((p, i) => endMarker(pickLayer, p.lat, p.lon, i === 1));
+        const marks = twoPts.map((p, i) => ({ cx: mapApi.x(p.lon), cy: mapApi.y(p.lat), r: 5, key: i, text: shortStop(p.name), cls: "route-stop-label" }));
+        if (marks.length) mapApi.addLabels(pickLayer, marks, marks.map(m => ({ cx: m.cx, cy: m.cy, r: m.r, key: m.key })));
+      }
     }
 
     // ── Map interaction: route picks, track tooltips ──
@@ -2908,7 +2986,7 @@ __COASTLINE_DATA_JSON__
     }
     planBtn.addEventListener("click", plan);
     function clearRoute(keepStatus) {
-      view = null; flat = []; layer.replaceChildren(); out.replaceChildren(); legend.hidden = true; clearBtn.hidden = true; hideTip();
+      view = null; flat = []; layer.replaceChildren(); isoLayer.replaceChildren(); out.replaceChildren(); legend.hidden = true; clearBtn.hidden = true; gpxWrap.hidden = true; hideTip();
       if (!keepStatus) setStatus("");
       drawPicks();
     }
@@ -2924,12 +3002,58 @@ __COASTLINE_DATA_JSON__
     }
     const MODES = [["sail", "Sail-only"], ["motor", "Motor-sailing"]];
 
+    // isochrone fronts of a drawn leg: thin low-contrast lines, label "+N h" after the leg's departure
+    function drawIsochrones(route, k, label, labelItems) {
+      (route.isochrones || []).forEach(f => {
+        const xy = f.points.map(q => [mapApi.x(q[1]), mapApi.y(q[0])]);
+        if (xy.length < 2) return;
+        const gaps = xy.slice(1).map((q, i) => Math.hypot(q[0] - xy[i][0], q[1] - xy[i][1])).sort((a, b) => a - b);
+        const lim = Math.max(8, gaps[gaps.length >> 1] * 3);            // a big jump = a gap (land in the way): break the line
+        let seg = [xy[0]]; const segs = [seg];
+        for (let i = 1; i < xy.length; i++) {
+          if (Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]) > lim) segs.push(seg = []);
+          seg.push(xy[i]);
+        }
+        segs.forEach(sg => { if (sg.length > 1) isoLayer.appendChild(el("polyline", { class: "route-iso " + k, points: sg.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ") })); });
+        const hh = Math.round((f.tMs - route.departMs) / 3600000);
+        if (label && hh % 6 === 0) {                                   // a label every 6 h keeps the map readable
+          const mid = xy[xy.length >> 1];
+          labelItems.push({ cx: mid[0], cy: mid[1], r: 1.5, text: "+" + hh + " h", cls: "route-iso-text" });
+        }
+      });
+    }
+
+    // GPX download of the shown direction; select appears when both modes have a complete route
+    let gpxCtx = null;
+    function renderGpxControls(shown, stops) {
+      const okModes = MODE_OPTS.filter(([k]) => shown[k] && shown[k].ok);
+      gpxCtx = { shown, stops };
+      gpxWrap.hidden = !okModes.length;
+      Array.from(gpxMode.options).forEach(o => { o.hidden = o.disabled = !okModes.some(m => m[0] === o.value); });
+      if (okModes.length && !okModes.some(m => m[0] === gpxMode.value)) gpxMode.value = okModes[0][0];
+      gpxMode.hidden = okModes.length < 2;
+    }
+    function downloadGpx() {
+      if (!gpxCtx) return;
+      const m = gpxMode.value, r = gpxCtx.shown[m];
+      if (!r || !r.ok) return;
+      const first = r.legs[0], day = fmtISO.format(first.departMs), stops = gpxCtx.stops;
+      const nm = (stops[0].name + " to " + stops[stops.length - 1].name) + " \u00b7 " + day + " \u00b7 " + (m === "motor" ? "motor-sailing" : "sail-only");
+      const xml = Router.toGpx(gpxCtx.shown, { mode: m, name: nm });
+      const url = URL.createObjectURL(new Blob([xml], { type: "application/gpx+xml" }));
+      const a = document.createElement("a"); a.href = url; a.download = "route-" + day + "-" + m + ".gpx";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+    gpxBtn.addEventListener("click", downloadGpx);
+
     function render() {
       const res = view.res, isRev = view.dir === "reverse";
       const shown = isRev ? res.reverse : res.forward;
       const stops = isRev ? res.reverseStops : view.stops;
-      out.replaceChildren(); layer.replaceChildren(); flat = []; pickLayer.replaceChildren();
+      out.replaceChildren(); layer.replaceChildren(); isoLayer.replaceChildren(); flat = []; pickLayer.replaceChildren();
       legend.hidden = false; clearBtn.hidden = false;
+      renderGpxControls(shown, stops);
 
       // clockwise vs anticlockwise
       if (res.loop && res.reversible) {
@@ -2952,10 +3076,12 @@ __COASTLINE_DATA_JSON__
       }
 
       // map drawing
+      const isoItems = [];
       MODES.forEach(([k, label]) => {
         const r = shown[k]; if (!r) return;
         r.legs.forEach(leg => {
           const tr = leg.route && leg.route.track; if (!tr || tr.length < 2) return;
+          drawIsochrones(leg.route, k, k === (shown.sail && shown.sail.ok ? "sail" : "motor"), isoItems);
           layer.appendChild(el("polyline", { class: "route-line " + k, points: tr.map(p => mapApi.x(p.lon).toFixed(1) + "," + mapApi.y(p.lat).toFixed(1)).join(" ") }));
           const t0 = tr[0].tMs, totalH = (tr[tr.length - 1].tMs - t0) / 3600000, every = Math.max(1, Math.ceil(totalH / 14));
           tr.forEach((p, i) => {
@@ -2970,10 +3096,16 @@ __COASTLINE_DATA_JSON__
           });
         });
       });
+      const marks = [];
       stops.forEach((s, i) => {
-        if (i === 0 || i === stops.length - 1) { endMarker(layer, s.lat, s.lon, i > 0); return; }
-        layer.appendChild(el("circle", { cx: mapApi.x(s.lon).toFixed(1), cy: mapApi.y(s.lat).toFixed(1), r: 2.8, class: "route-stop" }));
+        const cx = mapApi.x(s.lon), cy = mapApi.y(s.lat), end = i === 0 || i === stops.length - 1;
+        if (end) endMarker(layer, s.lat, s.lon, i > 0);
+        else layer.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 2.8, class: "route-stop" }));
+        marks.push({ cx, cy, r: end ? 5 : 2.8, key: i, text: shortStop(s.name), cls: "route-stop-label" });
       });
+      const used = [];
+      placeStopLabels(marks, flat, used);
+      mapApi.addLabels(isoLayer, isoItems, marks.map(m => ({ cx: m.cx, cy: m.cy, r: m.r, key: m.key })), used);
 
       // tables
       MODES.forEach(([k, label]) => {

@@ -307,7 +307,9 @@ VPP PDF, or paste its table from a `.pol` file into `boat.polar`.
 **How it routes** (`router/router.js`): the isochrone method -- from the start, every
 `time_step_min` it tries every heading, moves the boat at its polar speed for the wind at that
 place and hour, discards anything that touches land or the clearance band (harbour starts/ends
-excepted), keeps the most advanced point per direction, and repeats until the stop is reached;
+excepted), keeps the point furthest from the start in each direction (angular sector around the
+start-to-stop bearing; keeping the point closest to the stop instead was tried and was slower on
+some real routes), and repeats until the stop is reached;
 then it traces the fastest path back. For each leg it also tries several departure hours on the
 stop's `depart` day and keeps the fastest. For a circular route it also sails the loop the other
 way round and reports which direction is faster with this forecast.
@@ -347,7 +349,12 @@ trip; before that it says when routing opens). Step by step:
    sailing would be slower than `motor_when_sail_below_kn`), small ticks = hours on the water,
    green **S** / red **E** = start / end. Hover (or tap) a line for time, position, heading,
    speed, true wind speed/direction, true wind angle and point of sail, sail or motor, gust
-   and wave height. **Clear route** removes everything.
+   and wave height. Planned stops and the start/end of a two-point route carry their names on the
+   map (labels move out of the way of each other and of the spot labels). **Clear route** removes
+   everything.
+   Tick **Show isochrones** (off by default) to see how far the boat could get: thin blue lines,
+   one per 3 hours of the passage, labelled "+6 h", "+12 h"... after departure. Where an isochrone
+   is cut by land the line has a gap.
 5. Read the table (one block per leg, sail-only and motor-sailing side by side, plus totals
    for several legs): departure, ETA, duration, distance, tacks/gybes, motor hours, maximum
    wind/gust and wave height. **Limits** shows *within limits* or lines such as
@@ -357,6 +364,14 @@ trip; before that it says when routing opens). Step by step:
    sail/motor hour by hour.
 6. For a circular route a sentence compares clockwise and anticlockwise for each mode, and two
    buttons switch the drawn direction.
+7. **Download GPX** (appears after a successful plan; with both routes complete, pick *Sail-only*
+   or *Motor-sailing* next to it) saves the shown route as `route-<departure date>-sail.gpx` (or
+   `-motor`): one GPX route per leg, with a point for every hour plus the start and end (each with
+   its time in UTC and a note: heading, wind speed, wind angle, point of sail, sail/motor), and the
+   full track. To use it: in **Navionics** open the Boating app's *Menu -> Tracks & Routes* (import
+   from a file or share the `.gpx` to the app); in **OpenCPN** use *Routes -> Import GPX*
+   (Ctrl+G) and pick the file. Hourly points are a guide, not safe waypoints: check them against
+   your chart before use.
 
 Times are local to the area's timezone. The page must be served over http(s) (GitHub Pages is
 fine); opened as a plain file it cannot load the wind grid and says so.
@@ -364,7 +379,7 @@ fine); opened as a plain file it cannot load the wind grid and says so.
 Command-line check on a recorded real 72-hour forecast (first spot -> last spot):
 
 ```
-node --test router/                  # 15 tests: synthetic winds, real coastline, real forecast
+node --test router/                  # 19 tests: synthetic winds, isochrones, GPX, real coastline, real forecast
 node router/demo.js                  # writes router/out/demo_route.geojson (both routes)
 python3 router/fetch_grid_fixture.py # record a fresh forecast grid for the next days
 ```
