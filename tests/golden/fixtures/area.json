@@ -1,0 +1,301 @@
+// ============================================================================
+// area.json -- everything specific to THIS sailing area/trip lives here.
+// Point the pipeline at a different area or different dates by editing this
+// file only -- no code or HTML edits needed. See README.md's "Setting up a
+// new area" section for the full walkthrough.
+//
+// This file supports `//` line comments (like this one) despite the .json
+// extension -- aegean_forecast.py strips them (respecting string values)
+// before parsing, see strip_json_comments(). A strict JSON linter/schema
+// tool will flag these comments as invalid even though the pipeline reads
+// the file fine; trailing commas are still a real JSON error, comments or
+// not.
+// ============================================================================
+{
+  // ---- Trip window ---------------------------------------------------------
+  // ISO dates and an IANA timezone name (e.g. "America/Nassau" for the
+  // Bahamas). `timezone` alone drives every date computation in the
+  // pipeline (which days count as "the trip", the dashboard's "data
+  // captured" stamp) AND is passed to Open-Meteo as the API's timezone
+  // parameter -- this one field is the only place to change it.
+  "trip_start": "2027-04-16",
+  "trip_end": "2027-04-23",
+  "timezone": "Europe/Athens",
+
+  // ---- Claude AI summaries on/off --------------------------------------------
+  // Every Claude call (sailing summary, card summaries, disagreement notes,
+  // chart summaries) uses API credits.
+  //   "auto" -- only once the detailed medium-range forecast covers the trip
+  //             (<= 15 days out, and on through the trip); far-out EC46-only
+  //             runs skip Claude entirely
+  //   "on"   -- every run
+  //   "off"  -- never
+  // A single run can override this with the AI_MODE env var -- the GitHub
+  // workflow's "Run workflow" button has a dropdown for it.
+  "ai": "auto",
+
+  // ---- ECMWF synoptic chart tier (tier 4) -----------------------------------
+  // The opencharts region code covering this area. To find the valid list:
+  // call opencharts_product(CHART_PRODUCT, "2099-01-01T00:00:00Z") (an
+  // obviously-invalid date) from a `python3 -i` shell -- the error message
+  // lists every valid projection code. Pick the one that covers this area.
+  "chart_projection": "opencharts_south_east_europe",
+
+  // ---- Published URL, optional ----------------------------------------------
+  // Where the GitHub Actions "pages" job publishes the dashboard (GitHub
+  // Pages: https://<user>.github.io/<repo>/). Used for the page's share-
+  // preview tags and printed at the end of a run; publishing itself doesn't
+  // depend on it.
+  "site_url": "https://rumenmitrev.github.io/aegean-forecast/",
+
+  // ---- Dashboard header text -------------------------------------------------
+  // The tab title, small-caps eyebrow label, and the big <h1>. The route
+  // line shown under them (dates + place list) is generated automatically
+  // from trip_start/trip_end and each spot's "short" label below -- nothing
+  // to write by hand for that part.
+  "page_title": "Lavrion → Rhodes Forecast",
+  "eyebrow": "Cyclades & Dodecanese · sailing forecast 16-23 Apr",
+  "heading": "Lavrion · Syros · Naxos · Amorgos · Astypalaia · Kos · Symi · Rhodes",
+
+  // ---- Medium-range consensus models (tier 2) -------------------------------
+  // Which independent models are averaged (wind/temp/rain/direction) or
+  // worst-cased (gust) into the medium-range consensus tier, live from ~15
+  // days out. "code" is the exact Open-Meteo model identifier (fed to the
+  // API call and written to runs.csv's model column); "label" is the
+  // human-readable name shown in console output, the dashboard, and the
+  // Claude prompt. A different area might have better-skilled regional
+  // models worth using instead of these three global ones.
+  "medium_models": [
+    {"code": "ecmwf_ifs", "label": "ECMWF IFS"},
+    {"code": "gfs_seamless", "label": "NOAA GFS"},
+    {"code": "icon_seamless", "label": "DWD ICON"}
+  ],
+
+  // ---- Model-disagreement flagging (tier 2), all optional -------------------
+  // A place/day gets flagged when the medium-range models disagree by more
+  // than this much: spread_wind_kt (mean wind speed spread, in knots) or
+  // spread_dir_deg (direction spread, in degrees) -- direction disagreement
+  // only counts when wind is at least dir_flag_min_wind_kt (below that,
+  // direction is poorly defined in near-calm air). Defaults shown below; a
+  // calmer/steadier cruising ground might reasonably want tighter
+  // thresholds than this route's mix of open channel and sheltered coast.
+  "spread_wind_kt": 6,
+  "spread_dir_deg": 45,
+  "dir_flag_min_wind_kt": 5,
+
+  // ---- 500 hPa interpretation thresholds for the AI prompts, optional ------
+  // Seasonal, so set them for the trip month. Defaults (if this block is
+  // omitted) are the early-October values: ridge >5850 m, trough <5700 m,
+  // cold pool t500 < -20 C, normal -10 to -15 C.
+  // Mid-April values below are from two independent sources (checked Dec 2026):
+  //  - NCEP/NCAR reanalysis, April 1991-2020 mean, 35-37.5N 25-27.5E:
+  //    z500 5634-5668 m, t500 -19.4 to -18.0 C
+  //  - Radiosondes Athens 16716 + Heraklion 16754, 10-25 Apr 2015-2024
+  //    (56 soundings, Univ. of Wyoming archive): z500 mean 5678 m,
+  //    p10/p90 5580/5774 m; t500 mean -18.0 C, p25-p75 -19.2 to -16.5,
+  //    p10 -22.1, coldest -24.6 C
+  // So: ridge ~ above p90, trough ~ p10-15, cold pool just beyond p10,
+  // normal ~ the middle half.
+  "upper_air": {
+    "z500_ridge_m": 5770,
+    "z500_trough_m": 5600,
+    "t500_cold_pool_c": -23,
+    "t500_normal_c": "-16 to -20"
+  },
+
+  // ---- Medium-range/sea-state kernel, optional ------------------------------
+  // Each medium-range model (and the sea-state model) is sampled over a
+  // 3x3 grid of points spaced kernel_step_deg apart around every spot,
+  // instead of one point -- see README.md's "How the numbers are
+  // calculated". Default 0.15 is ~30x25 km at these latitudes; a tighter
+  // archipelago or sharper local terrain might want a smaller kernel than
+  // this route's mix of open water and coast.
+  "kernel_step_deg": 0.15,
+
+  // ---- Coastline map padding, optional ---------------------------------------
+  // How far past the spots (in degrees) fetch_coastline.py extends the map
+  // view -- see that script's --pad-lon/--pad-lat, which default to these.
+  // A tightly clustered set of spots wants less padding than a spread-out
+  // route.
+  "map_pad_lon": 0.45,
+  "map_pad_lat": 0.55,
+
+  // ---- HCMR Poseidon regional forecast (tier 5), optional -------------------
+  // A second, independent, Greece-specific opinion (wind + wave) from HCMR's
+  // own short-range regional model, shown alongside tier 4's ECMWF chart --
+  // additive, never a replacement for the tiers above. This is an
+  // UNOFFICIAL/undocumented endpoint (see POSEIDON_* in aegean_forecast.py)
+  // with no published stability guarantee, unlike every other source this
+  // pipeline uses. Set to false for a non-Greek area's copy -- HCMR doesn't
+  // cover other seas, so this tier would just fail every run for one.
+  "poseidon_enabled": true,
+
+  // ---- Weather routing ---------------------------------------------------------
+  // The router plans the fastest sea-only course through the spots below, in
+  // order (each spot is a waypoint, passed within waypoint_radius_nm), on
+  // the most-probable hourly wind grid. Two routes are computed side by
+  // side: sail only, and motor-sailing (engine on whenever sailing would be
+  // slower than motor_when_sail_below_kn). Advisory only -- not a
+  // navigation tool: small rocks/islets below the coastline's resolution
+  // are not known to it.
+  "routing": {
+    "boat": {
+      // Jeanneau Sun Odyssey 455 (2026 model, Marc Lombard design): the boat
+      // chartered for this trip. Polar = Jeanneau's own VPP for the DEEP KEEL
+      // (GTE, 2.30 m) with IN-MAST FURLING mainsail (Mat ENR), the usual charter
+      // spec. Source: Jeanneau "Polaires et vitesse VPP" PDF linked from the
+      // Sun Odyssey 455 page on jeanneau.com (app.jeanneau.com/inventory/32005),
+      // curves extracted from the PDF's vector drawing with
+      // tools/vpp_pdf_to_polar.py. The other four configurations (shoal keel,
+      // standard / performance mast) are in polars/jeanneau_so455_vpp.json --
+      // they differ by only 1-2 %. Labels there are Jeanneau's: GTE = deep
+      // keel, PTE = shoal keel (1.65 m); Mat ENR = in-mast furling, STD =
+      // standard mast, PERF = performance mast. Shoal-keel charter boat? Copy
+      // the "PTE - Mat ENR" table from there.
+      "name": "Jeanneau Sun Odyssey 455 (deep keel, in-mast furling) - Jeanneau VPP",
+      "loa_ft": 47,
+      // Boat speed in kn. Rows = true wind angle (deg off the bow), columns
+      // = true wind speed (kn). Angles below the first row are the no-go
+      // zone (speed 0); values between rows/columns are interpolated.
+      "polar": {
+        "twa": [40, 45, 52, 60, 70, 80, 90, 100, 110, 120, 135, 150, 165, 180],
+        "tws": [4, 6, 8, 10, 12, 14, 16, 20, 25],
+        "speed": [
+          [2.82, 4.25, 5.45, 6.42, 7.13, 7.51, 7.73, 7.97, 8.12],
+          [3.15, 4.70, 5.95, 6.95, 7.59, 7.88, 8.06, 8.28, 8.41],
+          [3.60, 5.24, 6.51, 7.45, 7.98, 8.24, 8.38, 8.60, 8.78],
+          [4.03, 5.76, 7.08, 7.82, 8.25, 8.54, 8.68, 8.91, 9.12],
+          [4.39, 6.17, 7.48, 8.14, 8.48, 8.77, 8.99, 9.25, 9.51],
+          [4.57, 6.37, 7.64, 8.29, 8.70, 8.94, 9.17, 9.55, 9.88],
+          [4.62, 6.54, 7.83, 8.42, 8.76, 9.11, 9.38, 9.80, 10.22],
+          [4.70, 6.60, 7.86, 8.51, 8.90, 9.17, 9.46, 10.00, 10.53],
+          [4.57, 6.43, 7.74, 8.45, 8.95, 9.33, 9.58, 10.05, 10.60],
+          [4.26, 6.10, 7.48, 8.26, 8.80, 9.28, 9.71, 10.30, 10.68],
+          [3.56, 5.26, 6.67, 7.70, 8.34, 8.84, 9.32, 10.31, 11.65],
+          [2.79, 4.22, 5.52, 6.67, 7.60, 8.21, 8.68, 9.56, 10.85],
+          [2.24, 3.40, 4.53, 5.58, 6.56, 7.43, 8.05, 8.96, 10.05],
+          [2.07, 3.14, 4.19, 5.20, 6.14, 7.03, 7.74, 8.71, 9.75]
+        ]
+      },
+      // Multiplier on the polar for real cruising trim. A builder's VPP is
+      // the ideal (clean hull, new sails, expert trim, flat water); a loaded
+      // charter boat with cruising sails, cautious reefing and a short-handed
+      // crew sails well below it. 0.85 = 85 % of the VPP; tune it after the
+      // first days on board (compare log speed with the polar).
+      "polar_efficiency": 0.85,
+      // Time lost per tack or gybe, minutes.
+      "manoeuvre_penalty_min": 2,
+      // Engine speed in flat water, kn; the motor-sailing route switches the
+      // engine on whenever sailing would be slower than the threshold.
+      "motor_speed_kn": 6.5,
+      "motor_when_sail_below_kn": 4.5,
+      // Sea-state slowdown when heading into the waves (true wind angle
+      // under upwind_twa_max): boat speed x (1 - per_m_hs x Hs in metres).
+      "wave_penalty": {"upwind_twa_max": 70, "per_m_hs": 0.08}
+    },
+    // Comfort/safety limits for this boat and crew: legs or hours above them
+    // are marked "wait or reconsider" -- the router still draws the route.
+    "limits": {"max_wind_kn": 25, "max_gust_kn": 33, "max_hs_m": 2.5},
+    // Router settings: stay this far off any coast, count a spot as passed
+    // within this radius, isochrone time step and heading resolution.
+    "land_clearance_nm": 0.5,
+    "waypoint_radius_nm": 1.0,
+    "time_step_min": 30,
+    "heading_step_deg": 5,
+    // Hourly wind grid the router sails on (published as site/wind_grid.json
+    // from 15 days before the trip). Grid spacing in degrees (0.2 = about
+    // 12 nm; smaller = finer but more downloads and a bigger file).
+    "grid_step_deg": 0.2,
+    // The grid runs this many hours past the end of the trip, so the last
+    // legs still have wind data.
+    "grid_pad_hours": 12,
+    // Each run's grid is kept in cache/grids/ and the latest runs are blended
+    // into the most-probable grid (newer runs count more). How many to keep.
+    "grid_keep_runs": 3
+  },
+
+  // ---- Forecast history and trend, optional -----------------------------------
+  // Every run saves its forecast to history/ (one small file per run). The
+  // "most probable" value for each trip day blends the last few runs: newer
+  // runs and the better source count more. All keys are optional; leaving the
+  // block out uses the values shown here.
+  "trend": {
+    // Use at most this many of the latest runs per trip day.
+    "max_runs": 8,
+    // Ignore runs older than this many days.
+    "max_age_days": 5,
+    // A run's weight halves every this many hours of age.
+    "half_life_hours": 24,
+    // How much each source counts next to the others (1.0 = full weight).
+    // "medium" = medium-range model consensus, "ec46" = extended-range mean.
+    "source_weights": {"medium": 1.0, "ec46": 0.3},
+    // Run-to-run change (same units as the field: kn, m, degrees, mm) above
+    // which a forecast counts as moved; also sets the spread that separates
+    // high from medium and low confidence.
+    "thresholds": {"wind_mean": 3, "wind_max": 3, "gust": 4, "wave": 0.3, "dir": 30, "rain": 2}
+  },
+
+  // ---- AI sailing summary context, optional ---------------------------------
+  // A paragraph of area-specific sailing effects (channel funneling, gap
+  // winds, which spots are sheltered) fed to the Claude prompt. Leave this
+  // field out entirely (or empty) for a new area until you've written a
+  // real one -- an empty/missing value just skips that paragraph, rather
+  // than feeding the model this area's effects for a place they don't
+  // exist in.
+  "local_knowledge": "Route and season: a one-way passage Lavrion -> Rhodes, 16-23 April, through the central Cyclades and the Dodecanese. Planned legs: 16 Apr Lavrion-Syros, 17 Syros-Mykonos, 18 Mykonos-Naxos, 19 Naxos-Amorgos, 20 Amorgos-Astypalaia, 21 Astypalaia-Kos, 22 Kos-Nisyros/Tilos-Symi, 23 Symi-Rhodes. Mid-April is BEFORE the meltemi season (the summer etesian northerlies usually set in from mid-May), so the week is driven by passing synoptic systems rather than a steady regime. The typical spring sequence: a depression tracking east across the central Mediterranean or the Aegean is preceded by S-SE winds (sirocco/ostria) that build a sea over the long southerly fetch from the Cretan Sea, often with Saharan-dust haze, poor visibility and rain, and can blow strong for up to about two days; behind the front the wind veers sharply to a fresh-to-strong N-NW as pressure rises over the Balkans. Between systems, expect light, variable winds: near-calm mornings, an afternoon thermal sea breeze from roughly 14:00-15:00 local, and calm nights. The sea is still cold (about 16-18 C), so a cold air mass behind a front makes the air much colder than the sea, which favours showers, squalls and gusty instability (cross-check the convection card); warm, moist southerlies over the cooler sea instead favour haze and low cloud. Acceleration zones on this route, which amplify any northerly (post-frontal or early meltemi-like) flow well above the open-sea gradient wind: the Kea Channel between Lavrion/Makronisos and Kea (22-30 kt NE has been reported there in a moderate meltemi, easing in the lee of Kea's southern tip), the Kea-Kythnos strait, the Tinos-Mykonos strait (rough, steep seas), and the Paros-Naxos channel, whose jet extends south toward Ios. Lee-side and downslope gusts: the south sides of Kea and Tinos; in the Dodecanese, strong gusting on the leeward sides of Kos (especially off its mountainous south and south-east coast), Nisyros, Tilos and Astypalaia. Seas are short and steep in the straits between Nisyros, Tilos and Symi; the channel between Symi and the Datca peninsula accelerates NW wind; around Rhodes the northerly flow turns W-NW, and the Rhodes Strait between Rhodes' north tip and the Turkish coast funnels it. Amorgos-Astypalaia and Astypalaia-Kos are the longest open-water legs (about 25-35 nm): their sea state comes from fetch rather than funnelling, from the N-NW across the Ikarian Sea or from the S across the open Cretan Sea, so they are the legs most worth timing around a frontal passage. SIROCCO RISK (the main spring hazard on this route): a strong S-SE wind (scirocco/ostria, often Bft 6-7, occasionally 8) blowing ahead of a depression moving east across the Mediterranean, most frequent in April-May, typically lasting 1-2 days and ending in a frontal passage with rain and a sharp veer to a fresh-to-strong N-NW. Recognise it in the data, not from the calendar: (1) wind direction S, SSE or SE at most spots, strengthening day over day; (2) temperatures noticeably warmer than the days around it; (3) 500 hPa flow from the SW or S with z500 falling, i.e. an upper trough approaching from the west; (4) wave direction swinging to S-SE with height and period building, worst on the open, south-exposed legs (Amorgos-Astypalaia, Astypalaia-Kos, Nisyros-Tilos-Symi) because the fetch runs across the open Cretan/Karpathian Sea; (5) then rain, a jump in models disagreeing on direction, and the shift to N-NW with a temperature drop as the front passes; a synoptic chart showing a low over Libya, the Ionian or the central Mediterranean with tight SE isobars over the Aegean confirms it. When these signals line up, call it out explicitly as a sirocco setup: name the days and legs affected, the likely peak, and when the veer to N-NW should come; when they don't, say in one line that no sirocco setup is showing. In a southerly, reverse the lee logic: north coasts become the sheltered side, and south-facing harbours and anchorages turn uncomfortable or untenable; haze from Saharan dust can cut visibility. Rule of thumb for this week: in N-NW flow, read a spot's 15 kt open-sea value as roughly 20-25+ kt in the channels above, and plan channel transits for the morning, before the afternoon thermal adds to the gradient wind.",
+
+  // ---- Official forecast sources for the "Before you go" footer ---------------
+  // List of {label, url} for authoritative sources a sailor should check before
+  // departing. Rendered as links in the footer. Plain text entries (no url field)
+  // appear as non-linked notes (e.g. Navtex / VHF details). Leave empty [] to
+  // omit the section entirely.
+  "official_sources": [
+    // Checked Dec 2026 in a browser: HNMS moved to a new portal (the old
+    // /emy/en/maritime/... links 404). Navtex letters per ITU's coast-station
+    // table and Greece's WMO report: Iraklion = H (covers this route),
+    // Kerkyra = K, Limnos = L.
+    {"label": "HNMS marine forecast (Greek seas)", "url": "https://www.emy.gr/en/marine?area=greek-seas"},
+    {"label": "HNMS marine warnings",              "url": "https://www.emy.gr/en/warnings?tab=sea-regions"},
+    {"label": "HCMR Poseidon sea forecasts",       "url": "https://poseidon.hcmr.gr"},
+    {"label": "Navtex 518 kHz — Iraklion (H)"},
+    {"label": "VHF Ch 16 — coast-station weather bulletins are announced here"}
+  ],
+
+  // ---- Spots ------------------------------------------------------------------
+  // The places this pipeline tracks, each with lat/lon plus explicit
+  // "short"/"short_mobile" labels -- shown in table headers, the legend,
+  // and map pins (short) or phone-width columns (short_mobile). Labels are
+  // never auto-abbreviated -- collision-prone and silently wrong for odd
+  // names (nothing would catch two spots both landing on the same 3
+  // letters) -- so write both by hand. Up to 21 spots need no other change;
+  // beyond that, extend dashboard_template.html's PALETTE_LIGHT/
+  // PALETTE_DARK color arrays (see README.md).
+  // Route: Lavrion -> Rhodes, 16-23 Apr 2027, one leg per day:
+  //   16 Lavrion -> Syros      17 Syros -> Mykonos     18 Mykonos -> Naxos
+  //   19 Naxos -> Amorgos      20 Amorgos -> Astypalaia
+  //   21 Astypalaia -> Kos     22 Kos -> Nisyros/Tilos -> Symi
+  //   23 Symi -> Rhodes
+  // One point per characteristic stretch of water -- a known funnel/strait,
+  // a lee-gust zone, or the middle of an exposed open crossing -- listed in
+  // sailing order. Spacing is deliberately >= ~25 km between neighbours:
+  // each spot is read as a ~30x25 km kernel (kernel_step_deg), so pins any
+  // closer would mostly sample the same sea and just duplicate each other.
+  // Channel points sit mid-channel (checked against the OSM coastline).
+  "spots": [
+    {"name": "Kea Channel (Lavrion/Makronisos–Kea)", "lat": 37.65, "lon": 24.20, "short": "Kea Ch.", "short_mobile": "KeC"},
+    {"name": "Kythnos–Syros (open water)", "lat": 37.45, "lon": 24.65, "short": "Kythnos–Syros", "short_mobile": "KSy"},
+    {"name": "Central Cyclades (Syros–Mykonos–Paros basin)", "lat": 37.35, "lon": 25.05, "short": "Central Cyc.", "short_mobile": "CeC"},
+    {"name": "Tinos–Mykonos strait", "lat": 37.53, "lon": 25.27, "short": "Tinos–Myk.", "short_mobile": "TiM"},
+    {"name": "Paros–Naxos channel", "lat": 37.06, "lon": 25.32, "short": "Paros–Naxos", "short_mobile": "PNx"},
+    {"name": "Small Cyclades (Koufonisia–Amorgos)", "lat": 36.90, "lon": 25.72, "short": "Small Cyc.", "short_mobile": "SmC"},
+    {"name": "Amorgos–Astypalaia crossing (open water)", "lat": 36.75, "lon": 26.00, "short": "Amorgos–Ast.", "short_mobile": "AmA"},
+    {"name": "Astypalaia (W approach)", "lat": 36.55, "lon": 26.20, "short": "Astyp.", "short_mobile": "Ast"},
+    {"name": "Astypalaia–Kos crossing (open water)", "lat": 36.58, "lon": 26.55, "short": "Ast.–Kos", "short_mobile": "AKo"},
+    {"name": "Kos W (off Kefalos)", "lat": 36.70, "lon": 26.81, "short": "Kos W", "short_mobile": "KoW"},
+    {"name": "Kos–Nisyros channel (Kos S-coast lee)", "lat": 36.71, "lon": 27.15, "short": "Kos–Nisyros", "short_mobile": "KNi"},
+    {"name": "Nisyros–Tilos strait", "lat": 36.52, "lon": 27.30, "short": "Nisyros–Tilos", "short_mobile": "NTi"},
+    {"name": "Tilos–Symi (open water S of Datça)", "lat": 36.50, "lon": 27.62, "short": "Tilos–Symi", "short_mobile": "TSy"},
+    {"name": "Symi E (Gialos approach)", "lat": 36.58, "lon": 27.90, "short": "Symi", "short_mobile": "Sym"},
+    {"name": "Rhodes Strait (N tip)", "lat": 36.52, "lon": 28.22, "short": "Rhodes", "short_mobile": "Rho"}
+  ]
+}

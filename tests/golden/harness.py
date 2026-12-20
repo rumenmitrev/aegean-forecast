@@ -42,8 +42,15 @@ def _ignore(directory, names):
     return ignored
 
 
+# The scenarios run on a FROZEN copy of area.json (spots, boat, texts), not the live one:
+# editing the real route/spots/boat must not invalidate the recorded HTTP cassettes or the
+# expected outputs. Refresh it deliberately (copy area.json here, re-record missing requests,
+# review, bless) when the scenarios should follow a config change.
+GOLDEN_AREA = pathlib.Path(__file__).resolve().parent / "fixtures" / "area.json"
+
+
 def scenario_area_text(sc):
-    text = (REPO / "area.json").read_text(encoding="utf-8")
+    text = GOLDEN_AREA.read_text(encoding="utf-8")
     today = dt.datetime.fromisoformat(sc["instant"]).date()
 
     def resolve(v):
@@ -62,7 +69,7 @@ def scenario_area_text(sc):
 
 
 def spot_coords(name):
-    text = (REPO / "area.json").read_text(encoding="utf-8")
+    text = GOLDEN_AREA.read_text(encoding="utf-8")
     # strip // comments the same way the pipeline does (string-aware)
     out, in_s, esc, i = [], False, False, 0
     while i < len(text):
