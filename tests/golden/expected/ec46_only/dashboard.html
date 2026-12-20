@@ -30,6 +30,8 @@
     --status-good:    #0ca30c;
     --map-sea:        #c2d4d8;
     --map-land:       #ebe4d3;
+    --route-sail:     #c2410c;
+    --route-motor:    #6d28d9;
     /* --place-N (N = 1..however many spots there are) are set by JS
        (applyPlacePalette(), from PALETTE_LIGHT/PALETTE_DARK below), not
        hardcoded here -- so adding a spot needs no CSS edit, up to the
@@ -53,6 +55,8 @@
       --status-good:    #0ca30c;
       --map-sea:        #12232b;
       --map-land:       #2b2a25;
+      --route-sail:     #fb923c;
+      --route-motor:    #c4b5fd;
     }
   }
   :root[data-theme="dark"] {
@@ -70,6 +74,8 @@
     --status-good:    #0ca30c;
     --map-sea:        #12232b;
     --map-land:       #2b2a25;
+    --route-sail:     #fb923c;
+    --route-motor:    #c4b5fd;
   }
 
   * { box-sizing: border-box; }
@@ -136,6 +142,67 @@
                         border: 1px solid var(--border); background: var(--surface-card); color: var(--ink-secondary); }
   @media (max-width: 480px) {
     .map-scale text, .map-measure-text { font-size: 15px; stroke-width: 4; }
+  }
+
+  /* Weather routing panel (inside the map card) */
+  .map-card { position: relative; }
+  .map-mode { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .map-mode button { border: 0; border-radius: 0; padding: 2px 10px; }
+  .map-mode button + button { border-left: 1px solid var(--border); }
+  .map-mode button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .route-line { fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .route-line.sail { stroke: var(--route-sail); }
+  .route-line.motor { stroke: var(--route-motor); stroke-dasharray: 5 3; }
+  .route-tick { stroke-width: 1; pointer-events: none; }
+  .route-tick.sail { stroke: var(--route-sail); } .route-tick.motor { stroke: var(--route-motor); }
+  .route-stop { fill: var(--surface-card); stroke: var(--ink-primary); stroke-width: 1.2; pointer-events: none; }
+  .route-end { stroke: var(--ink-primary); stroke-width: 1.2; pointer-events: none; }
+  .route-end-text { font: 700 7px "Public Sans", sans-serif; fill: var(--ink-primary); pointer-events: none;
+                    text-anchor: middle; dominant-baseline: central; }
+  .route-hover { fill: none; stroke: var(--ink-primary); stroke-width: 1.4; pointer-events: none; }
+  .route-tip { position: absolute; z-index: 20; pointer-events: none; background: var(--surface-card);
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.45;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.22); max-width: 260px; }
+  .route-tip b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; }
+  .routing { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-secondary); }
+  .routing h3 { margin: 0; font-size: 19px; font-weight: 700; font-family: "Barlow Condensed", sans-serif; color: var(--ink-primary); }
+  .routing .rt-sub { margin: 3px 0 10px; color: var(--ink-muted); font-size: 12.5px; }
+  .routing .rt-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-end; margin: 8px 0; }
+  .routing label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--ink-muted); font-weight: 600; }
+  .routing select, .routing input[type=date] { background: var(--surface-page); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--ink-primary); font-size: 13px; padding: 5px 8px; font-family: inherit; }
+  .routing .rt-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .routing .rt-seg button { font: inherit; font-size: 12.5px; padding: 5px 12px; border: 0; cursor: pointer;
+    background: var(--surface-card); color: var(--ink-secondary); }
+  .routing .rt-seg button + button { border-left: 1px solid var(--border); }
+  .routing .rt-seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .routing .rt-btn { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface-card); color: var(--ink-secondary); }
+  .routing .rt-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .routing .rt-btn:disabled { opacity: .45; cursor: default; }
+  .routing .rt-stops { margin: 4px 0 0; padding-left: 20px; font-size: 12.5px; }
+  .routing .rt-status { min-height: 18px; margin: 6px 0; font-size: 12.5px; }
+  .routing .rt-status.err { color: #c0391a; font-weight: 600; }
+  .routing .rt-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0; font-size: 12px; }
+  .routing .rt-legend svg { vertical-align: middle; margin-right: 5px; width: 30px; height: 10px; display: inline-block; }
+  .routing .rt-cmp { margin: 8px 0; padding: 8px 10px; background: var(--accent-wash); border-radius: 6px; color: var(--ink-primary); }
+  .routing .rt-leg-title { margin: 14px 0 4px; font-weight: 700; color: var(--ink-primary); font-size: 13.5px; }
+  .routing table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .routing th { text-align: left; color: var(--ink-muted); font-weight: 500; font-size: 11px; text-transform: uppercase;
+    letter-spacing: .04em; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--border); }
+  .routing td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--gridline); color: var(--ink-primary);
+    font-family: "IBM Plex Mono", ui-monospace, monospace; vertical-align: top; }
+  .routing td:first-child { font-family: inherit; color: var(--ink-secondary); white-space: nowrap; }
+  .routing .rt-warn { color: #c0391a; font-family: "Public Sans", sans-serif; font-weight: 600; }
+  :root[data-theme="dark"] .routing .rt-warn { color: #e8a162; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .routing .rt-warn { color: #e8a162; } }
+  .routing details { margin: 6px 0; }
+  .routing summary { cursor: pointer; font-size: 12.5px; color: var(--accent); }
+  .routing .rt-hourly { overflow-x: auto; }
+  @media (max-width: 480px) {
+    .route-line { stroke-width: 3.2; } .route-tick { stroke-width: 1.8; } .route-end-text { font-size: 12px; }
+    .routing td, .routing th { padding-right: 5px; font-size: 11.5px; }
   }
   .map-coast { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-linejoin: round; }
   .map-pin { stroke: var(--surface-card); stroke-width: 0.75; }
@@ -632,6 +699,486 @@ sha256:9ac89544e5f50295fc52dbb483183bd87c9f1e46f252a59eb09d13c3bb4cce16
 sha256:1df8dd3299783494630a6aabc2b8c60528a63fb23ccde7eab1e9547fdc862157
 </script>
 
+<!-- The weather router (router/router.js), inlined by write_dashboard() in place of the
+     placeholder below; also read back as text to build the routing Web Worker. -->
+<script id="router-src">/*
+ * Sailing weather router -- plain script, no imports, no dependencies.
+ * Defines one global `Router` (also module.exports under Node).
+ *
+ * API
+ * ---
+ * Router.pointOfSail(twa)            -> "Close-hauled" (<40) | "Close reach" (<70) | "Beam reach" (<110)
+ *                                       | "Broad reach" (<150) | "Run"   (same thresholds/labels as the dashboard)
+ * Router.polarSpeed(boat, twa, tws)  -> knots. Bilinear in the polar table, twa symmetric 0-180, 0 below the
+ *                                       first twa row (no-go zone), tws below the first column scaled linearly
+ *                                       to 0 kn at 0 kn, above the last column clamped; x boat.polar_efficiency.
+ * Router.makeGridField(grid)         -> field(lat, lon, tMs) -> {tws, twd, gust, hs} | null (outside the time
+ *                                       range). grid = {lats:[asc], lons:[asc], times:[ISO UTC], tws:[t][i][j] kn,
+ *                                       twd:[t][i][j] deg FROM, gust?, hs? (m)}. Bilinear space, linear time,
+ *                                       direction via u/v components, clamped at the spatial edges, null cells are
+ *                                       skipped (hs/gust null when all four corners are null).
+ *                                       field.tStartMs / field.tEndMs give the covered time range.
+ * Router.makeUniformField(fn)        -> field from fn(lat, lon, tMs) -> {tws, twd, gust?, hs?} (tests).
+ * Router.makeLandMask(coast, clearanceNm, cellDeg=0.005)
+ *                                    -> {isSea(lat,lon), isClear(lat,lon), segmentClear(a, b, {allowNear:[pts],
+ *                                       radiusNm}), ...}. coast = {bbox:[minLon,minLat,maxLon,maxLat],
+ *                                       land:[polygon=[ring=[[lon,lat],...],...],...]}. Points outside the bbox
+ *                                       are sea. Points are {lat, lon} (or [lat, lon] for allowNear).
+ *                                       Land never passes. Clearance-band cells pass only within radiusNm
+ *                                       (default 2 nm) of an allowNear point (the harbours).
+ * Router.route({from, to, departMs, field, boat, settings, land, mode})
+ *     from/to {lat, lon}; mode "sail" | "motor" (motor = sail, engine on when sail < motor_when_sail_below_kn);
+ *     boat = routing.boat; settings = routing (limits, land_clearance_nm, waypoint_radius_nm, time_step_min,
+ *     heading_step_deg; optional max_hours=72, sectors=180); land may be null (open sea).
+ *     -> {ok, reason?, mode, durationMin, distanceNm, motorMin, tacks, departMs, arriveMs,
+ *         track:[{tMs, lat, lon, heading, tws, twd, gust, hs, twa, side, pointOfSail, speed, mode, overLimits}],
+ *         overLimits:[{kind:"wind"|"gust"|"waves", limit, max, minutes, firstTMs}]}
+ *     A track point carries the conditions at the point and the heading/speed/mode of the segment LEAVING it.
+ * Router.routeStops({stops, field, boat, settings, land, mode, departHours:[6,8,10,12], tz, startMs})
+ *     stops [{name, lat, lon, depart?}] (depart = "YYYY-MM-DD" local date -> every departHours hour is tried and
+ *     the fastest kept; or a full ISO datetime -> exactly that). tz = hours offset or IANA name (default UTC).
+ *     Legs without a date start when the previous leg arrives (first one: startMs, else field start).
+ *     mode "sail"|"motor" -> {ok, mode, legs:[{index, from, to, departMs, arriveMs, tried:[...], route}], totals}
+ *     mode "both" -> {mode:"both", ok, sail:<as above>, motor:<as above>}
+ * Router.compareLoopDirections(opts as routeStops)
+ *     when last stop == first (<0.1 nm) also routes the reversed intermediate order (dates stay positional)
+ *     -> {loop, reversible, forward, reverse, comparison:{[mode]:{faster:"forward"|"reverse"|"equal",
+ *         forwardMin, reverseMin, deltaMin}}}
+ * Router.stopsFromArea(area)         -> area.routing.stops, else first spot -> last spot.
+ * Router.dist(aLat,aLon,bLat,bLon) (nm, local equirectangular), Router.bearing(...).
+ */
+var Router = (function () {
+  "use strict";
+  var D2R = Math.PI / 180, R2D = 180 / Math.PI;
+
+  // ---- geometry (flat-earth, cos(mid-lat) scaling: accurate to <0.2% at these scales) ------------------
+  function dist(la1, lo1, la2, lo2) {
+    var dy = (la2 - la1) * 60, dx = (lo2 - lo1) * 60 * Math.cos((la1 + la2) * 0.5 * D2R);
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function bearing(la1, lo1, la2, lo2) {
+    var dy = la2 - la1, dx = (lo2 - lo1) * Math.cos((la1 + la2) * 0.5 * D2R);
+    return (Math.atan2(dx, dy) * R2D + 360) % 360;
+  }
+  function moveTo(lat, lon, hdg, dNm) {
+    var h = hdg * D2R, dlat = dNm * Math.cos(h) / 60;
+    var lat2 = lat + dlat;
+    return { lat: lat2, lon: lon + dNm * Math.sin(h) / (60 * Math.cos((lat + lat2) * 0.5 * D2R)) };
+  }
+  function angDiff(a, b) { var d = Math.abs(((a - b) % 360 + 360) % 360); return d > 180 ? 360 - d : d; }
+
+  function pointOfSail(a) {
+    if (a < 40) return "Close-hauled";
+    if (a < 70) return "Close reach";
+    if (a < 110) return "Beam reach";
+    if (a < 150) return "Broad reach";
+    return "Run";
+  }
+
+  // ---- polar --------------------------------------------------------------------------------------------
+  function bracket(arr, x) { // -> [i0, i1, frac]
+    var n = arr.length;
+    if (x <= arr[0]) return [0, 0, 0];
+    if (x >= arr[n - 1]) return [n - 1, n - 1, 0];
+    var i = 0;
+    while (arr[i + 1] < x) i++;
+    return [i, i + 1, (x - arr[i]) / (arr[i + 1] - arr[i])];
+  }
+  function polarSpeed(boat, twa, tws) {
+    var p = boat.polar, eff = boat.polar_efficiency == null ? 1 : boat.polar_efficiency;
+    twa = Math.abs(twa) % 360; if (twa > 180) twa = 360 - twa;
+    if (!(tws > 0) || twa < p.twa[0]) return 0;
+    var a = bracket(p.twa, twa), w = bracket(p.tws, tws), S = p.speed;
+    var v = (S[a[0]][w[0]] * (1 - w[2]) + S[a[0]][w[1]] * w[2]) * (1 - a[2]) +
+            (S[a[1]][w[0]] * (1 - w[2]) + S[a[1]][w[1]] * w[2]) * a[2];
+    if (tws < p.tws[0]) v = v * tws / p.tws[0]; // bracket clamped to col 0 -> scale down to 0 kn
+    return v * eff;
+  }
+
+  // ---- wind/sea fields ----------------------------------------------------------------------------------
+  function parseUtc(s) {
+    if (typeof s === "number") return s;
+    return Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(s) ? s : s + "Z");
+  }
+  function makeUniformField(fn) {
+    var f = function (lat, lon, t) {
+      var c = fn(lat, lon, t); if (!c) return null;
+      return { tws: c.tws, twd: c.twd, gust: c.gust == null ? c.tws : c.gust, hs: c.hs == null ? 0 : c.hs };
+    };
+    f.tStartMs = -Infinity; f.tEndMs = Infinity;
+    return f;
+  }
+  function makeGridField(g) {
+    var times = g.times.map(parseUtc), nt = times.length, lats = g.lats, lons = g.lons;
+    var f = function (lat, lon, t) {
+      if (t < times[0] || t > times[nt - 1]) return null;
+      var k0 = 0, k1 = 0, ft = 0;
+      if (nt > 1) {
+        var lo = 0, hi = nt - 1;
+        while (hi - lo > 1) { var m = (lo + hi) >> 1; if (times[m] <= t) lo = m; else hi = m; }
+        k0 = lo; k1 = hi; ft = (t - times[lo]) / (times[hi] - times[lo]);
+      }
+      var ib = bracket(lats, lat), jb = bracket(lons, lon);
+      var sw = 0, ss = 0, fx = 0, fy = 0, gs = 0, gw = 0, hh = 0, hw = 0;
+      for (var a = 0; a < 2; a++) {
+        var wt = a ? ft : 1 - ft; if (wt <= 0) continue;
+        var k = a ? k1 : k0;
+        for (var b = 0; b < 2; b++) {
+          var wi = b ? ib[2] : 1 - ib[2]; if (wi <= 0) continue;
+          var i = b ? ib[1] : ib[0];
+          for (var c = 0; c < 2; c++) {
+            var wj = c ? jb[2] : 1 - jb[2]; if (wj <= 0) continue;
+            var j = c ? jb[1] : jb[0], w = wt * wi * wj;
+            var s = g.tws[k][i][j], d = g.twd[k][i][j];
+            if (s != null && d != null) {
+              sw += w; ss += w * s;
+              fx += w * s * Math.sin(d * D2R); fy += w * s * Math.cos(d * D2R);
+            }
+            if (g.gust) { var gv = g.gust[k][i][j]; if (gv != null) { gw += w; gs += w * gv; } }
+            if (g.hs) { var hv = g.hs[k][i][j]; if (hv != null) { hw += w; hh += w * hv; } }
+          }
+        }
+      }
+      if (sw <= 0) return null;
+      var tws = ss / sw;
+      var twd = (Math.atan2(fx, fy) * R2D + 360) % 360;
+      return { tws: tws, twd: twd, gust: gw > 0 ? gs / gw : tws, hs: hw > 0 ? hh / hw : null };
+    };
+    f.tStartMs = times[0]; f.tEndMs = times[nt - 1];
+    return f;
+  }
+
+  // ---- land mask ----------------------------------------------------------------------------------------
+  // cell values: 0 clear sea, 1 sea inside the clearance band, 2 land.
+  function makeLandMask(coast, clearanceNm, cellDeg) {
+    cellDeg = cellDeg || 0.005; clearanceNm = clearanceNm || 0;
+    var b = coast.bbox, pad = 0.02;
+    var minLon = b[0] - pad, minLat = b[1] - pad;
+    var nx = Math.ceil((b[2] + pad - minLon) / cellDeg), ny = Math.ceil((b[3] + pad - minLat) / cellDeg);
+    var m = new Uint8Array(nx * ny);
+    function mark(x, y) {
+      var ix = Math.floor((x - minLon) / cellDeg), iy = Math.floor((y - minLat) / cellDeg);
+      if (ix >= 0 && ix < nx && iy >= 0 && iy < ny) m[iy * nx + ix] = 2;
+    }
+    (coast.land || []).forEach(function (poly) {
+      var rows = {};
+      poly.forEach(function (ring) {
+        var n = ring.length;
+        for (var e = 0; e < n; e++) {
+          var p = ring[e], q = ring[(e + 1) % n];
+          var x0 = p[0], y0 = p[1], x1 = q[0], y1 = q[1];
+          var st = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) / (cellDeg * 0.5));
+          if (st < 1) st = 1;
+          for (var s = 0; s <= st; s++) mark(x0 + (x1 - x0) * s / st, y0 + (y1 - y0) * s / st);
+          if (y0 === y1) continue;
+          var ya = Math.min(y0, y1), yb = Math.max(y0, y1);
+          var r0 = Math.ceil((ya - minLat) / cellDeg - 0.5), r1 = Math.ceil((yb - minLat) / cellDeg - 0.5) - 1;
+          for (var r = r0; r <= r1; r++) {
+            if (r < 0 || r >= ny) continue;
+            var yc = minLat + (r + 0.5) * cellDeg;
+            var x = x0 + (x1 - x0) * (yc - y0) / (y1 - y0);
+            (rows[r] || (rows[r] = [])).push(x);
+          }
+        }
+      });
+      for (var key in rows) {
+        var xs = rows[key].sort(function (u, v) { return u - v; }), r = +key;
+        for (var k = 0; k + 1 < xs.length; k += 2) {
+          var c0 = Math.max(0, Math.ceil((xs[k] - minLon) / cellDeg - 0.5));
+          var c1 = Math.min(nx - 1, Math.ceil((xs[k + 1] - minLon) / cellDeg - 0.5) - 1);
+          for (var c = c0; c <= c1; c++) m[r * nx + c] = 2;
+        }
+      }
+    });
+    if (clearanceNm > 0) {
+      var midLat = (b[1] + b[3]) / 2;
+      var ry = clearanceNm / 60 / cellDeg + 0.5, rx = clearanceNm / (60 * Math.cos(midLat * D2R)) / cellDeg + 0.5;
+      var ryi = Math.ceil(ry), rxi = Math.ceil(rx);
+      for (var y = 0; y < ny; y++) for (var x = 0; x < nx; x++) {
+        if (m[y * nx + x] !== 2) continue;
+        var edge = x === 0 || y === 0 || x === nx - 1 || y === ny - 1 ||
+          m[y * nx + x - 1] !== 2 || m[y * nx + x + 1] !== 2 || m[(y - 1) * nx + x] !== 2 || m[(y + 1) * nx + x] !== 2;
+        if (!edge) continue;
+        for (var dy = -ryi; dy <= ryi; dy++) {
+          var yy = y + dy; if (yy < 0 || yy >= ny) continue;
+          for (var dx = -rxi; dx <= rxi; dx++) {
+            var xx = x + dx; if (xx < 0 || xx >= nx) continue;
+            if ((dx / rx) * (dx / rx) + (dy / ry) * (dy / ry) <= 1 && m[yy * nx + xx] === 0) m[yy * nx + xx] = 1;
+          }
+        }
+      }
+    }
+    function val(lat, lon) {
+      var ix = Math.floor((lon - minLon) / cellDeg), iy = Math.floor((lat - minLat) / cellDeg);
+      if (ix < 0 || ix >= nx || iy < 0 || iy >= ny) return 0;
+      return m[iy * nx + ix];
+    }
+    function pt(p) { return Array.isArray(p) ? { lat: p[0], lon: p[1] } : p; }
+    function segmentClear(a, b2, opts) {
+      var dlat = b2.lat - a.lat, dlon = b2.lon - a.lon;
+      var n = Math.ceil(Math.max(Math.abs(dlat), Math.abs(dlon)) / (cellDeg * 0.5));
+      if (n < 1) n = 1;
+      var allow = opts && opts.allowNear ? opts.allowNear.map(pt) : null;
+      var rad = opts && opts.radiusNm != null ? opts.radiusNm : 2;
+      for (var i = 0; i <= n; i++) {
+        var lat = a.lat + dlat * i / n, lon = a.lon + dlon * i / n, v = val(lat, lon);
+        if (v === 0) continue;
+        if (v === 2 || !allow) return false;
+        var ok = false;
+        for (var k = 0; k < allow.length; k++) if (dist(lat, lon, allow[k].lat, allow[k].lon) <= rad) { ok = true; break; }
+        if (!ok) return false;
+      }
+      return true;
+    }
+    return {
+      cellDeg: cellDeg, clearanceNm: clearanceNm, nx: nx, ny: ny, cells: m,
+      isSea: function (lat, lon) { return val(lat, lon) !== 2; },
+      isClear: function (lat, lon) { return val(lat, lon) === 0; },
+      segmentClear: segmentClear
+    };
+  }
+
+  // ---- single-leg isochrone router ----------------------------------------------------------------------
+  function route(o) {
+    var boat = o.boat, S = o.settings || {}, land = o.land, field = o.field, mode = o.mode || "sail";
+    var step = S.time_step_min || 30, hstep = S.heading_step_deg || 5, rad = S.waypoint_radius_nm || 1;
+    var pen = boat.manoeuvre_penalty_min || 0, limits = S.limits || {};
+    var maxSteps = Math.ceil((S.max_hours || 72) * 60 / step), nsec = S.sectors || 180;
+    var motorKn = boat.motor_speed_kn || 0, motorBelow = boat.motor_when_sail_below_kn || 0;
+    var wp = boat.wave_penalty || { upwind_twa_max: 0, per_m_hs: 0 };
+    var from = { lat: o.from.lat, lon: o.from.lon }, to = { lat: o.to.lat, lon: o.to.lon };
+    var departMs = o.departMs, stepMs = step * 60000;
+    function fail(reason) { return { ok: false, reason: reason, mode: mode, track: [], overLimits: [] }; }
+    if (land && !land.isSea(from.lat, from.lon)) return fail("start point is on land");
+    if (land && !land.isSea(to.lat, to.lon)) return fail("destination is on land");
+    var allow = { allowNear: [from, to] };
+    var clear = land ? function (a, b) { return land.segmentClear(a, b, allow); } : function () { return true; };
+
+    var vmax = 0;
+    boat.polar.speed.forEach(function (r) { r.forEach(function (v) { if (v > vmax) vmax = v; }); });
+    vmax = Math.max(vmax * (boat.polar_efficiency == null ? 1 : boat.polar_efficiency), motorKn);
+    var reach = vmax * step / 60;
+
+    function boatSpeed(c, hdg) {
+      var twa = angDiff(c.twd, hdg);
+      var side = ((c.twd - hdg + 360) % 360) < 180 ? "P" : "S";
+      var wf = twa < wp.upwind_twa_max ? Math.max(0, 1 - wp.per_m_hs * (c.hs || 0)) : 1;
+      var s = polarSpeed(boat, twa, c.tws) * wf, md = "sail";
+      if (mode === "motor" && s < motorBelow) {
+        var ms = motorKn * wf;
+        if (ms > s) { s = ms; md = "motor"; }
+      }
+      return { speed: s, mode: md, twa: twa, side: side };
+    }
+
+    var root = { lat: from.lat, lon: from.lon, t: departMs, parent: null, side: null, tackMin: 0 };
+    var front = [root], baseBrg = bearing(from.lat, from.lon, to.lat, to.lon), secW = 360 / nsec;
+    var done = null, sawField = false, bestFin = null;
+    function direct(n0, c0, d0) {
+      var hd = bearing(n0.lat, n0.lon, to.lat, to.lon), cur = n0, c = c0, rem = d0, nodes = [], guard = 0;
+      while (guard++ < 12) {
+        var bs = boatSpeed(c, hd);
+        if (bs.speed <= 0) return null;
+        var pm = bs.mode === "sail" && cur.side && bs.side !== cur.side ? pen : 0;
+        var chunk = bs.speed * Math.max(0, step - pm) / 60, side = bs.mode === "sail" ? bs.side : cur.side;
+        if (chunk >= rem) {
+          var tmin = rem / bs.speed * 60 + pm;
+          nodes.push({ lat: to.lat, lon: to.lon, t: cur.t + tmin * 60000, hdg: hd, speed: bs.speed, mode: bs.mode, side: side, pm: pm, tmin: tmin });
+          return { arr: cur.t + tmin * 60000, nodes: nodes, from: n0 };
+        }
+        var q = moveTo(cur.lat, cur.lon, hd, chunk);
+        cur = { lat: q.lat, lon: q.lon, t: cur.t + stepMs, hdg: hd, speed: bs.speed, mode: bs.mode, side: side, pm: pm, tmin: step };
+        nodes.push(cur);
+        rem -= chunk;
+        c = field(cur.lat, cur.lon, cur.t);
+        if (!c) return null;
+      }
+      return null;
+    }
+
+    for (var k = 0; k < maxSteps && !done; k++) {
+      var best = new Array(nsec), cnt = 0;
+      for (var fi = 0; fi < front.length; fi++) {
+        var n = front[fi], c = field(n.lat, n.lon, n.t);
+        if (!c) continue;
+        sawField = true;
+        var d = dist(n.lat, n.lon, to.lat, to.lon);
+        // finish: direct final run to the destination (integrated in step-sized chunks, field re-read per chunk)
+        if (d <= reach * 3 || d <= rad) {
+          var fin = null;
+          if (d < 1e-6) fin = { arr: n.t, nodes: [], from: n };
+          else if (clear(n, to)) fin = direct(n, c, d);
+          if (!fin && d <= rad) fin = { arr: n.t, nodes: [], from: n };
+          if (fin && (!bestFin || fin.arr < bestFin.arr)) bestFin = fin;
+        }
+        var any = false;
+        for (var h = 0; h < 360; h += hstep) {
+          var b = boatSpeed(c, h);
+          if (b.speed <= 0) continue;
+          any = true;
+          var p2 = b.mode === "sail" && n.side && b.side !== n.side ? pen : 0;
+          var dnm = b.speed * Math.max(0, step - p2) / 60;
+          if (dnm <= 0) continue;
+          var q = moveTo(n.lat, n.lon, h, dnm);
+          if (!clear(n, q)) continue;
+          var sec = Math.floor((((bearing(from.lat, from.lon, q.lat, q.lon) - baseBrg) % 360 + 540) % 360) / secW) % nsec;
+          var dd = dist(from.lat, from.lon, q.lat, q.lon);
+          var cur = best[sec];
+          if (!cur || dd > cur.dd) {
+            if (!cur) cnt++;
+            best[sec] = { lat: q.lat, lon: q.lon, t: n.t + stepMs, parent: n, hdg: h, speed: b.speed, mode: b.mode,
+              side: b.mode === "sail" ? b.side : n.side, pm: p2, tmin: step, dd: dd };
+          }
+        }
+        if (!any) { // calm / no-go everywhere: drift in place for one step
+          var sec0 = Math.floor((((bearing(from.lat, from.lon, n.lat, n.lon) - baseBrg) % 360 + 540) % 360) / secW) % nsec;
+          var dd0 = dist(from.lat, from.lon, n.lat, n.lon);
+          if (!best[sec0] || dd0 > best[sec0].dd) best[sec0] = { lat: n.lat, lon: n.lon, t: n.t + stepMs, parent: n,
+            hdg: n.hdg == null ? 0 : n.hdg, speed: 0, mode: "drift", side: n.side, pm: 0, tmin: step, dd: dd0 };
+        }
+      }
+      if (bestFin && bestFin.arr <= root.t + (k + 1) * stepMs) { done = bestFin; break; }
+      front = best.filter(Boolean);
+      if (!front.length) return fail(sawField ? "no feasible route (blocked by land, or no usable wind with sail-only)"
+        : "departure/route is outside the forecast time range");
+    }
+    if (!done) return fail(sawField ? "no arrival within " + (S.max_hours || 72) + " h" : "outside the forecast time range");
+
+    // ---- back-trace ----
+    var chain = [], nd = done.from;
+    while (nd) { chain.unshift(nd); nd = nd.parent; }
+    var prevN = done.from;
+    done.nodes.forEach(function (x) { x.parent = prevN; prevN = x; });
+    var pts = chain.concat(done.nodes);
+    // leaving-segment info for point i comes from point i+1
+    function seg(i) {
+      var nx = pts[i + 1];
+      if (!nx) return null;
+      return { hdg: nx.hdg, speed: nx.speed, mode: nx.mode, pm: nx.pm, tmin: nx.tmin, d: dist(pts[i].lat, pts[i].lon, nx.lat, nx.lon) };
+    }
+    var track = [], distNm = 0, motorMin = 0, tacks = 0, ol = {};
+    function addOver(kind, limit, val, mins, t) {
+      var o2 = ol[kind] || (ol[kind] = { kind: kind, limit: limit, max: 0, minutes: 0, firstTMs: t });
+      if (val > o2.max) o2.max = val; o2.minutes += mins;
+    }
+    for (var i = 0; i < pts.length; i++) {
+      var pnt = pts[i], sg = seg(i), c2 = field(pnt.lat, pnt.lon, pnt.t) || { tws: 0, twd: 0, gust: 0, hs: null };
+      var hdg = sg ? sg.hdg : (i > 0 ? seg(i - 1).hdg : bearing(from.lat, from.lon, to.lat, to.lon));
+      var twa = angDiff(c2.twd, hdg), side = ((c2.twd - hdg + 360) % 360) < 180 ? "P" : "S";
+      var over = [];
+      var mins = sg ? sg.tmin : 0;
+      if (limits.max_wind_kn && c2.tws > limits.max_wind_kn) { over.push("wind"); addOver("wind", limits.max_wind_kn, c2.tws, mins, pnt.t); }
+      if (limits.max_gust_kn && c2.gust > limits.max_gust_kn) { over.push("gust"); addOver("gust", limits.max_gust_kn, c2.gust, mins, pnt.t); }
+      if (limits.max_hs_m && c2.hs != null && c2.hs > limits.max_hs_m) { over.push("waves"); addOver("waves", limits.max_hs_m, c2.hs, mins, pnt.t); }
+      if (sg) {
+        distNm += sg.d;
+        if (sg.mode === "motor") motorMin += sg.tmin;
+        if (sg.pm > 0) tacks++;
+      }
+      track.push({ tMs: pnt.t, lat: pnt.lat, lon: pnt.lon, heading: hdg, tws: c2.tws, twd: c2.twd, gust: c2.gust, hs: c2.hs,
+        twa: twa, side: side, pointOfSail: pointOfSail(twa), speed: sg ? sg.speed : 0, mode: sg ? sg.mode : "arrived",
+        overLimits: over });
+    }
+    return { ok: true, mode: mode, durationMin: (done.arr - departMs) / 60000, distanceNm: distNm, motorMin: motorMin,
+      tacks: tacks, departMs: departMs, arriveMs: done.arr, track: track,
+      overLimits: Object.keys(ol).map(function (kk) { return ol[kk]; }) };
+  }
+
+  // ---- stops / multi-leg --------------------------------------------------------------------------------
+  function tzOffsetMin(tz, ms) { // minutes east of UTC
+    if (typeof tz === "number") return tz * 60;
+    if (!tz || tz === "UTC") return 0;
+    var f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric",
+      day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" });
+    var p = {}; f.formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = +x.value; });
+    return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000) / 60000;
+  }
+  function localToMs(date, hour, tz) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(date);
+    var local = Date.UTC(+m[1], +m[2] - 1, +m[3], 0, 0, 0) + hour * 3600000, ms = local;
+    for (var i = 0; i < 3; i++) ms = local - tzOffsetMin(tz, ms) * 60000;
+    return ms;
+  }
+  function sumTotals(legs, firstDep) {
+    var t = { durationMin: 0, distanceNm: 0, motorMin: 0, tacks: 0, elapsedMin: 0, ok: legs.length > 0 };
+    legs.forEach(function (l) {
+      if (!l.route || !l.route.ok) { t.ok = false; return; }
+      t.durationMin += l.route.durationMin; t.distanceNm += l.route.distanceNm;
+      t.motorMin += l.route.motorMin; t.tacks += l.route.tacks;
+    });
+    var last = legs[legs.length - 1];
+    if (t.ok && last) t.elapsedMin = (last.arriveMs - firstDep) / 60000;
+    return t;
+  }
+  function routeStopsMode(o, mode) {
+    var stops = o.stops, hours = o.departHours || [6, 8, 10, 12], legs = [], prev = o.startMs;
+    if (prev == null) prev = o.field.tStartMs;
+    var firstDep = null;
+    for (var i = 0; i + 1 < stops.length; i++) {
+      var a = stops[i], b = stops[i + 1], tried = [], best = null, cands = [];
+      var base = { from: a, to: b, field: o.field, boat: o.boat, settings: o.settings, land: o.land, mode: mode };
+      if (a.depart && /^\d{4}-\d\d-\d\d$/.test(a.depart)) {
+        hours.forEach(function (h) { cands.push({ ms: localToMs(a.depart, h, o.tz), label: h }); });
+        var later = cands.filter(function (c) { return c.ms >= prev; });
+        if (later.length) cands = later; else cands = [{ ms: prev, label: "after previous leg" }];
+      } else if (a.depart) cands = [{ ms: parseUtc(a.depart) - (/(Z|[+-]\d\d:?\d\d)$/.test(a.depart) ? 0 : tzOffsetMin(o.tz, parseUtc(a.depart)) * 60000), label: "fixed" }];
+      else cands = [{ ms: prev, label: "on arrival" }];
+      cands.forEach(function (c) {
+        var r = route(Object.assign({}, base, { departMs: c.ms }));
+        tried.push({ departHour: c.label, departMs: c.ms, ok: r.ok, durationMin: r.ok ? r.durationMin : null, reason: r.reason });
+        if (r.ok && (!best || r.durationMin < best.durationMin)) best = r;
+      });
+      var leg = { index: i, from: a, to: b, tried: tried, route: best || { ok: false, reason: (tried[0] && tried[0].reason) || "no route", track: [], overLimits: [] } };
+      if (best) { leg.departMs = best.departMs; leg.arriveMs = best.arriveMs; prev = best.arriveMs; if (firstDep == null) firstDep = best.departMs; }
+      legs.push(leg);
+      if (!best) break;
+    }
+    var out = { mode: mode, legs: legs, totals: sumTotals(legs, firstDep) };
+    out.ok = out.totals.ok && legs.length === stops.length - 1;
+    return out;
+  }
+  function routeStops(o) {
+    if (!o.stops || o.stops.length < 2) throw new Error("routeStops needs at least 2 stops");
+    if ((o.mode || "sail") === "both") {
+      var s = routeStopsMode(o, "sail"), m = routeStopsMode(o, "motor");
+      return { mode: "both", ok: s.ok && m.ok, sail: s, motor: m };
+    }
+    return routeStopsMode(o, o.mode || "sail");
+  }
+  function compareLoopDirections(o) {
+    var st = o.stops, n = st.length;
+    var loop = n >= 3 && dist(st[0].lat, st[0].lon, st[n - 1].lat, st[n - 1].lon) < 0.1;
+    var fwd = routeStops(o);
+    if (!loop) return { loop: false, reversible: false, forward: fwd };
+    var mid = st.slice(1, n - 1).reverse();
+    var rev = [st[0]].concat(mid, [st[n - 1]]).map(function (s, i) { // dates stay positional
+      return Object.assign({}, s, { depart: st[i].depart });
+    });
+    if (n - 2 < 2) return { loop: true, reversible: false, forward: fwd };
+    var rv = routeStops(Object.assign({}, o, { stops: rev }));
+    var cmp = {};
+    (o.mode === "both" ? ["sail", "motor"] : [o.mode || "sail"]).forEach(function (md) {
+      var f = o.mode === "both" ? fwd[md] : fwd, r = o.mode === "both" ? rv[md] : rv;
+      if (!f.ok || !r.ok) { cmp[md] = { faster: null, reason: "one direction has no route" }; return; }
+      var fm = f.totals.durationMin, rm = r.totals.durationMin;
+      cmp[md] = { faster: Math.abs(fm - rm) < 1 ? "equal" : fm < rm ? "forward" : "reverse", forwardMin: fm, reverseMin: rm, deltaMin: rm - fm };
+    });
+    return { loop: true, reversible: true, forward: fwd, reverse: rv, reverseStops: rev, comparison: cmp };
+  }
+  function stopsFromArea(area) {
+    var r = area.routing || {};
+    if (r.stops && r.stops.length >= 2) return r.stops;
+    var sp = area.spots;
+    return [{ name: sp[0].name, lat: sp[0].lat, lon: sp[0].lon }, { name: sp[sp.length - 1].name, lat: sp[sp.length - 1].lat, lon: sp[sp.length - 1].lon }];
+  }
+
+  return { pointOfSail: pointOfSail, polarSpeed: polarSpeed, makeGridField: makeGridField, makeUniformField: makeUniformField,
+    makeLandMask: makeLandMask, route: route, routeStops: routeStops, compareLoopDirections: compareLoopDirections,
+    stopsFromArea: stopsFromArea, dist: dist, bearing: bearing, moveTo: moveTo, parseUtc: parseUtc, localToMs: localToMs };
+})();
+if (typeof module !== "undefined") module.exports = Router;
+</script>
+
 <script>
 (function () {
   "use strict";
@@ -813,7 +1360,7 @@ sha256:1df8dd3299783494630a6aabc2b8c60528a63fb23ccde7eab1e9547fdc862157
 
   function buildMap() {
     const card = document.getElementById("map-card");
-    if (!COASTLINE) return; // stays hidden -- new area, fetch_coastline.py not run yet
+    if (!COASTLINE) return null; // stays hidden -- new area, fetch_coastline.py not run yet
 
     const [minlon, minlat, maxlon, maxlat] = COASTLINE.bbox;
     const W = 640;
@@ -926,7 +1473,30 @@ sha256:1df8dd3299783494630a6aabc2b8c60528a63fb23ccde7eab1e9547fdc862157
     const info = document.createElement("span");
     const clear = document.createElement("button");
     clear.type = "button"; clear.textContent = "Clear"; clear.hidden = true;
-    readout.append(info, clear);
+    // Click mode: "measure" (distance tool) or "route" (pick start/end for the
+    // weather router). The switch stays hidden unless the routing panel enables it.
+    const api = { mode: "measure", svg, x, y, W, H, onClick: null, onMove: null, snapTargets: [], layerAnchor: null };
+    const modeBox = document.createElement("span");
+    modeBox.className = "map-mode"; modeBox.hidden = true;
+    const modeBtns = {};
+    [["measure", "Measure"], ["route", "Route"]].forEach(([m, label]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", String(m === "measure"));
+      b.addEventListener("click", () => api.setMode(m));
+      modeBtns[m] = b; modeBox.appendChild(b);
+    });
+    const hint = document.createElement("span");
+    hint.hidden = true;
+    api.hintEl = hint;
+    api.setMode = m => {
+      api.mode = m;
+      Object.keys(modeBtns).forEach(k => modeBtns[k].setAttribute("aria-pressed", String(k === m)));
+      measureLayer.style.display = m === "measure" ? "" : "none";
+      info.hidden = m !== "measure"; hint.hidden = m === "measure";
+      clear.hidden = m !== "measure" || pts.length === 0;
+    };
+    api.showModeSwitch = () => { modeBox.hidden = false; };
+    readout.append(modeBox, info, hint, clear);
     const pinXY = PLACES.filter(p => COASTLINE.pins[p]).map(p => {
       const [lat, lon] = COASTLINE.pins[p]; return { lat, lon, px: x(lon), py: y(lat) };
     });
@@ -953,7 +1523,7 @@ sha256:1df8dd3299783494630a6aabc2b8c60528a63fb23ccde7eab1e9547fdc862157
         t.textContent = `${d.toFixed(1)} nm`;
         measureLayer.appendChild(t);
       });
-      clear.hidden = pts.length === 0;
+      clear.hidden = pts.length === 0 || api.mode !== "measure";
       if (!pts.length) {
         info.textContent = "Click the map to measure distances (points snap to the spots).";
       } else if (pts.length === 1) {
@@ -971,15 +1541,28 @@ sha256:1df8dd3299783494630a6aabc2b8c60528a63fb23ccde7eab1e9547fdc862157
       const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
       const snapR = PIN_R * 3;                                 // generous target on phones too
       const near = pinXY.find(p => Math.hypot(p.px - pt.x, p.py - pt.y) <= snapR);
-      pts.push(near ? { lat: near.lat, lon: near.lon } : { lat: unitLat(pt.y), lon: unitLon(pt.x) });
+      const geo = near ? { lat: near.lat, lon: near.lon } : { lat: unitLat(pt.y), lon: unitLon(pt.x) };
+      if (api.onClick && api.onClick(pt, geo, !!near, ev)) return;   // routing panel handled it
+      if (api.mode !== "measure") return;
+      pts.push(geo);
       drawMeasure();
     });
+    svg.addEventListener("pointermove", ev => {
+      if (!api.onMove) return;
+      const m = svg.getScreenCTM();
+      if (m) api.onMove(new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()), ev);
+    });
+    svg.addEventListener("pointerleave", () => { if (api.onMove) api.onMove(null); });
+    api.unitLat = unitLat; api.unitLon = unitLon; api.PIN_SNAP = PIN_R * 3;
+    api.pinXY = pinXY; api.measureLayer = measureLayer;
     clear.addEventListener("click", () => { pts.length = 0; drawMeasure(); });
     drawMeasure();
 
     card.appendChild(svg);
     card.appendChild(readout);
     card.hidden = false;
+    api.card = card;
+    return api;
   }
 
   function buildStatusStrip() {
@@ -2481,10 +3064,478 @@ sha256:1df8dd3299783494630a6aabc2b8c60528a63fb23ccde7eab1e9547fdc862157
     return card;
   }
 
+  // ─── Weather routing (router/router.js inlined above; see README) ───────────
+
+  // Runs inside a Web Worker (source = router + this function) or, if Workers
+  // are unavailable, in the page itself -- same code either way.
+  function routerTaskMain(scope) {
+    var field = null, land = null;
+    scope.onmessage = function (e) {
+      var m = e.data;
+      try {
+        if (m.type === "init") {
+          field = Router.makeGridField(m.grid);
+          land = Router.makeLandMask(m.coast, m.clearanceNm, 0.005);
+          scope.postMessage({ id: m.id, ok: true, tStartMs: field.tStartMs, tEndMs: field.tEndMs });
+        } else if (m.type === "plan") {
+          var o = { stops: m.stops, field: field, boat: m.boat, settings: m.settings, land: land, mode: "both",
+                    departHours: m.departHours, tz: m.tz };
+          scope.postMessage({ id: m.id, ok: true, result: Router.compareLoopDirections(o) });
+        }
+      } catch (err) {
+        scope.postMessage({ id: m.id, ok: false, message: String((err && err.message) || err) });
+      }
+    };
+  }
+
+  function buildRouting(mapApi) {
+    const R = DATA.routing;
+    if (!mapApi || !R || typeof Router === "undefined") return;     // older payload / no coastline / no router
+    const card = mapApi.card;
+    const TZ = DATA.timezone || "UTC";
+    const boat = R.boat || {};
+    const panel = document.createElement("div");
+    panel.className = "routing";
+    card.appendChild(panel);
+
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+    CARD_HELP.routing = {
+      title: "Weather routing",
+      paras: [
+        "Advisory only, not for navigation. It finds the fastest sea-only course on the most-probable wind grid (a blend of the last forecast runs of several models), using an isochrone method: every half hour it works out where the boat could be, then keeps the furthest-advanced positions.",
+        "Boat: " + (boat.name || "the polar from area.json") + ". Speed comes from the boat's polar (area.json \"routing\" block) scaled by its cruising efficiency, and is reduced a little when sailing upwind into waves.",
+        "Two answers are drawn: sail-only (solid line) and motor-sailing (dashed line), where the engine is switched on whenever sailing would be slower than " + (boat.motor_when_sail_below_kn != null ? boat.motor_when_sail_below_kn + " kn" : "the configured threshold") + ".",
+        "The route keeps at least " + (R.settings && R.settings.land_clearance_nm != null ? R.settings.land_clearance_nm : "a safe") + " nm off the coast (except next to the start, the end and the stops) and never crosses land. Small rocks and islets below the coastline's resolution are not known to it, and currents are ignored.",
+        "Departure: pick a date and hour, or \"Best of 06/08/10/12\" to try those hours and keep the fastest. If wind, gusts or waves exceed your limits (area.json) on part of a route, the table says \"wait or reconsider\" with the numbers; the route is still drawn so you can see it.",
+        "For a circular trip it also compares clockwise against anticlockwise."
+      ]
+    };
+
+    const head = mk("div", "card-title-row");
+    head.appendChild(mk("h3", null, "Weather routing \u2014 advisory, not for navigation"));
+    head.appendChild(makeInfoBtn("routing"));
+    panel.appendChild(head);
+
+    if (!R.grid) {
+      panel.appendChild(mk("p", "rt-sub", R.gridNote || "Routing wind grid not available this run."));
+      return;
+    }
+
+    const fmtDay = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" });
+    const fmtHM = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    const fmtISO = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+    const T = ms => fmtDay.format(ms) + " " + fmtHM.format(ms);
+    const HM = ms => fmtHM.format(ms);
+    const dur = min => { const m = Math.round(min); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") + " min"; };
+    const hrs = min => (min / 60).toFixed(1).replace(/\.0$/, "");
+    const pos = (lat, lon) => Math.abs(lat).toFixed(2) + "\u00b0" + (lat >= 0 ? "N" : "S") + " " + Math.abs(lon).toFixed(2) + "\u00b0" + (lon >= 0 ? "E" : "W");
+    const hdg3 = h => String(Math.round(h) % 360).padStart(3, "0") + "\u00b0";
+
+    const gridStartMs = Router.parseUtc(R.grid.start), gridEndMs = Router.parseUtc(R.grid.end);
+    panel.appendChild(mk("p", "rt-sub", "Fastest sea-only course on the most-probable wind grid \u00b7 boat: " + (boat.name || "polar from area.json") +
+      " \u00b7 grid " + T(gridStartMs) + " \u2192 " + T(gridEndMs) + " local (" + TZ + ")"));
+
+    // ── Controls ──
+    let source = "stops";                                         // "stops" | "two"
+    const twoPts = [];                                             // [{lat, lon, name}]
+    const srcRow = mk("div", "rt-row");
+    const seg = mk("span", "rt-seg");
+    const segBtns = {};
+    [["stops", "Planned stops"], ["two", "Two points"]].forEach(([k, label]) => {
+      const b = mk("button", null, label); b.type = "button";
+      b.addEventListener("click", () => setSource(k));
+      segBtns[k] = b; seg.appendChild(b);
+    });
+    srcRow.appendChild(seg);
+    panel.appendChild(srcRow);
+    const srcInfo = mk("div", "rt-stops-wrap");
+    panel.appendChild(srcInfo);
+
+    const ctrl = mk("div", "rt-row");
+    const dateIn = document.createElement("input"); dateIn.type = "date";
+    dateIn.min = fmtISO.format(gridStartMs); dateIn.max = fmtISO.format(gridEndMs);
+    const firstDepart = R.stops[0] && /^\d{4}-\d\d-\d\d/.test(R.stops[0].depart || "") ? R.stops[0].depart.slice(0, 10) : null;
+    dateIn.value = firstDepart && firstDepart >= dateIn.min && firstDepart <= dateIn.max ? firstDepart : dateIn.min;
+    const hourSel = document.createElement("select");
+    const BEST = [6, 8, 10, 12];
+    hourSel.appendChild(new Option("Best of 06/08/10/12", "best"));
+    for (let h = 0; h < 24; h++) hourSel.appendChild(new Option(String(h).padStart(2, "0") + ":00", String(h)));
+    const lab = (t, input) => { const l = mk("label", null, t); l.appendChild(input); return l; };
+    const planBtn = mk("button", "rt-btn primary", "Plan route"); planBtn.type = "button";
+    const clearBtn = mk("button", "rt-btn", "Clear route"); clearBtn.type = "button"; clearBtn.hidden = true;
+    ctrl.append(lab("Departure date (" + TZ.split("/").pop().replace("_", " ") + ")", dateIn), lab("Hour", hourSel), planBtn, clearBtn);
+    panel.appendChild(ctrl);
+    const status = mk("div", "rt-status");
+    panel.appendChild(status);
+    const legend = mk("div", "rt-legend"); legend.hidden = true;
+    const legItem = (cls, label) => {
+      const sp = mk("span");
+      const s = el("svg", { width: 30, height: 10, viewBox: "0 0 30 10" });
+      s.appendChild(el("line", { x1: 1, y1: 5, x2: 29, y2: 5, stroke: "var(--route-" + cls + ")", "stroke-width": 2.5,
+                                  "stroke-dasharray": cls === "motor" ? "6 4" : "none", "stroke-linecap": "round" }));
+      sp.append(s, label); return sp;
+    };
+    legend.append(legItem("sail", "Sail-only"), legItem("motor", "Motor-sailing (engine when sailing is too slow)"),
+                  mk("span", null, "ticks = hours on the water \u00b7 hover or tap a line for details"));
+    panel.appendChild(legend);
+    const out = mk("div", "rt-out");
+    panel.appendChild(out);
+
+    function setStatus(t, err) { status.textContent = t || ""; status.className = "rt-status" + (err ? " err" : ""); }
+
+    // ── Map layer ──
+    const layer = el("g", {});
+    mapApi.svg.appendChild(layer);
+    const pickLayer = el("g", {});
+    mapApi.svg.appendChild(pickLayer);
+    const hoverMark = el("circle", { r: 3.6, class: "route-hover" }); hoverMark.style.display = "none";
+    mapApi.svg.appendChild(hoverMark);
+    const tip = mk("div", "route-tip"); tip.hidden = true; card.appendChild(tip);
+    let flat = [];                                                 // hover/tap targets {x, y, p, modeName}
+    const snapList = () => (source === "stops" ? R.stops : []).concat(mapApi.pinXY).map(s => ({ lat: s.lat, lon: s.lon, name: s.name || null }));
+
+    function setSource(k) {
+      source = k;
+      Object.keys(segBtns).forEach(q => segBtns[q].setAttribute("aria-pressed", String(q === k)));
+      srcInfo.replaceChildren();
+      if (k === "stops") {
+        const ol = mk("ol", "rt-stops");
+        R.stops.forEach(s => ol.appendChild(mk("li", null, s.name)));
+        srcInfo.appendChild(ol);
+        if (R.circular) srcInfo.appendChild(mk("div", "rt-sub", "Circular route \u2014 clockwise and anticlockwise are compared."));
+        mapApi.hintEl.textContent = "Route mode is for \u201cTwo points\u201d: switch the source above.";
+      } else {
+        mapApi.setMode("route");
+        refreshTwo();
+      }
+      drawPicks();
+    }
+    function refreshTwo() {
+      const d = twoPts.map((p, i) => (i ? "End" : "Start") + ": " + p.name).join(" \u00b7 ");
+      srcInfo.replaceChildren(mk("div", "rt-sub", d || "Click the map to set the start, then the end (points snap to spots and stops within ~1 nm; pick sea, not land)."));
+      mapApi.hintEl.textContent = twoPts.length === 0 ? "Click the start point\u2026" : twoPts.length === 1 ? "Click the end point\u2026" : "Click again to start over.";
+    }
+    function endMarker(parent, lat, lon, isEnd) {
+      const cx = mapApi.x(lon).toFixed(1), cy = mapApi.y(lat).toFixed(1);
+      parent.appendChild(el("circle", { cx, cy, r: 5, class: "route-end", fill: isEnd ? "#ef4444" : "#22c55e" }));
+      const t = el("text", { x: cx, y: cy, class: "route-end-text" }); t.textContent = isEnd ? "E" : "S"; parent.appendChild(t);
+    }
+    function drawPicks() {
+      pickLayer.replaceChildren();
+      if (source === "two" && !view) twoPts.forEach((p, i) => endMarker(pickLayer, p.lat, p.lon, i === 1));
+    }
+
+    // ── Map interaction: route picks, track tooltips ──
+    function nearestTrackPoint(pt, maxD) {
+      let best = null, bd = maxD;
+      for (const f of flat) { const d = Math.hypot(f.x - pt.x, f.y - pt.y); if (d < bd) { bd = d; best = f; } }
+      return best;
+    }
+    function showTip(f, ev) {
+      const p = f.p;
+      tip.replaceChildren();
+      const row = (k, v) => { const d = mk("div"); d.append(k + " ", mk("b", null, v)); tip.appendChild(d); };
+      const h = mk("div"); h.appendChild(mk("b", null, f.modeName + " \u00b7 " + T(p.tMs))); tip.appendChild(h);
+      row("Position", pos(p.lat, p.lon));
+      row("Heading", hdg3(p.heading) + " \u00b7 " + p.speed.toFixed(1) + " kn \u00b7 " + (p.mode === "motor" ? "motoring" : "sailing"));
+      row("Wind", Math.round(p.tws) + " kt from " + hdg3(p.twd) + (p.gust != null ? " (gust " + Math.round(p.gust) + ")" : ""));
+      row("TWA", Math.round(p.twa) + "\u00b0 " + (p.side === "P" ? "port" : "starboard") + " \u00b7 " + (p.mode === "motor" ? "motoring" : p.pointOfSail));
+      if (p.hs != null) row("Waves", "Hs " + p.hs.toFixed(1) + " m");
+      tip.hidden = false;
+      const cr = card.getBoundingClientRect();
+      let left = ev.clientX - cr.left + 14, top = ev.clientY - cr.top + 14;
+      left = Math.min(left, cr.width - tip.offsetWidth - 6); if (left < 6) left = 6;
+      if (top + tip.offsetHeight > cr.height - 4) top = ev.clientY - cr.top - tip.offsetHeight - 14;
+      tip.style.left = left + "px"; tip.style.top = Math.max(top, 4) + "px";
+      hoverMark.setAttribute("cx", f.x.toFixed(1)); hoverMark.setAttribute("cy", f.y.toFixed(1)); hoverMark.style.display = "";
+    }
+    function hideTip() { tip.hidden = true; hoverMark.style.display = "none"; }
+    mapApi.onMove = (pt, ev) => {
+      if (!pt) { hideTip(); return; }
+      if (ev.pointerType === "touch") return;
+      const f = flat.length ? nearestTrackPoint(pt, 6) : null;
+      if (f) showTip(f, ev); else hideTip();
+    };
+    mapApi.onClick = (pt, geo, snapped, ev) => {
+      const f = flat.length ? nearestTrackPoint(pt, 6) : null;
+      if (f) { showTip(f, ev); return true; }
+      hideTip();
+      if (mapApi.mode !== "route") return false;
+      if (source !== "two") { setStatus("Switch the source to \u201cTwo points\u201d to pick points on the map."); return true; }
+      let p = { lat: geo.lat, lon: geo.lon, name: null };
+      const near = snapList().filter(s => Router.dist(s.lat, s.lon, geo.lat, geo.lon) <= 1)
+        .sort((a, b) => Router.dist(a.lat, a.lon, geo.lat, geo.lon) - Router.dist(b.lat, b.lon, geo.lat, geo.lon))[0];
+      if (near) p = { lat: near.lat, lon: near.lon, name: near.name };
+      if (!p.name) {
+        const spot = Object.keys(COASTLINE.pins).find(k => Router.dist(COASTLINE.pins[k][0], COASTLINE.pins[k][1], p.lat, p.lon) < 0.05);
+        p.name = spot ? (DATA.labels[spot] ? DATA.labels[spot].short : spot) : pos(p.lat, p.lon);
+      }
+      if (view) clearRoute();
+      if (twoPts.length >= 2) twoPts.length = 0;
+      twoPts.push(p);
+      setStatus("");
+      refreshTwo(); drawPicks();
+      return true;
+    };
+
+    // ── Compute backend: Web Worker from a Blob of the router source, else main thread ──
+    const routerSrc = document.getElementById("router-src").textContent;
+    let backend = null, callId = 0;
+    function makeBackend(forceMain) {
+      const pending = new Map();
+      const done = e => { const m = e.data, p = pending.get(m.id); if (p) { pending.delete(m.id); m.ok ? p.res(m) : p.rej(new Error(m.message)); } };
+      let worker = null, local = null;
+      if (!forceMain) {
+        try {
+          const src = routerSrc + "\n;(" + routerTaskMain.toString() + ")(self);";
+          worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+          worker.onmessage = done;
+          worker.onerror = ev => { const err = new Error("worker failed: " + (ev.message || "error")); err.workerFailed = true; pending.forEach(p => p.rej(err)); pending.clear(); };
+        } catch (err) { worker = null; }
+      }
+      function viaMain(msg) {
+        if (!local) { local = { postMessage: m => setTimeout(() => done({ data: m }), 0) }; routerTaskMain(local); }
+        setTimeout(() => local.onmessage({ data: msg }), 20);        // let the UI paint the status first
+      }
+      return {
+        usesWorker: !!worker,
+        call(msg) {
+          const id = ++callId; msg.id = id;
+          return new Promise((res, rej) => { pending.set(id, { res, rej }); worker ? worker.postMessage(msg) : viaMain(msg); });
+        }
+      };
+    }
+
+    let ready = null, gridCache = null;                            // grid + field/land are built once and cached
+    async function loadGrid() {
+      const url = new URL(R.grid.url, location.href); url.searchParams.set("v", DATA.runStamp || "");
+      let resp;
+      try { resp = await fetch(url); } catch (e) { throw new Error("Could not load the wind grid (" + e.message + "). Open the page over http(s), not from a file."); }
+      if (!resp.ok) throw new Error("Could not load the wind grid (HTTP " + resp.status + ").");
+      const total = +resp.headers.get("content-length") || 0;
+      if (!resp.body || !resp.body.getReader) return resp.json();
+      const rd = resp.body.getReader(), chunks = []; let got = 0;
+      for (;;) {
+        const { done, value } = await rd.read(); if (done) break;
+        chunks.push(value); got += value.length;
+        setStatus("Loading wind grid\u2026 " + (got / 1e6).toFixed(1) + (total ? " / " + (total / 1e6).toFixed(1) : "") + " MB");
+      }
+      const all = new Uint8Array(got); let o = 0; chunks.forEach(c => { all.set(c, o); o += c.length; });
+      return JSON.parse(new TextDecoder().decode(all));
+    }
+    function initMsg() {
+      return { type: "init", grid: gridCache, coast: { bbox: COASTLINE.bbox, land: COASTLINE.land || [] },
+               clearanceNm: R.settings && R.settings.land_clearance_nm != null ? R.settings.land_clearance_nm : 0.5 };
+    }
+    function ensureReady() {
+      if (ready) return ready;
+      ready = (async () => {
+        if (!gridCache) gridCache = await loadGrid();
+        setStatus("Preparing land mask\u2026");
+        backend = makeBackend(false);
+        try { return await backend.call(initMsg()); }
+        catch (e) {
+          if (!backend.usesWorker) throw e;
+          backend = makeBackend(true);                               // worker unusable -> same work in the page
+          return await backend.call(initMsg());
+        }
+      })();
+      ready.catch(() => { ready = null; });                          // allow a retry
+      return ready;
+    }
+
+    // ── Plan ──
+    let view = null;                                               // last result + chosen direction
+    async function plan() {
+      let stops;
+      if (source === "stops") stops = R.stops.map(s => Object.assign({}, s));
+      else {
+        if (twoPts.length < 2) { setStatus("Pick a start and an end point on the map first.", true); return; }
+        stops = twoPts.map(p => ({ name: p.name, lat: p.lat, lon: p.lon }));
+      }
+      if (!dateIn.value) { setStatus("Pick a departure date.", true); return; }
+      stops[0].depart = dateIn.value;
+      const hours = hourSel.value === "best" ? BEST : [+hourSel.value];
+      planBtn.disabled = true; clearRoute(true);
+      try {
+        await ensureReady();
+        setStatus("Computing the route\u2026");
+        const t0 = performance.now();
+        const msg = () => ({ type: "plan", stops, departHours: hours, tz: TZ, boat: R.boat, settings: Object.assign({}, R.settings, { limits: R.limits }) });
+        let r;
+        try { r = await backend.call(msg()); }
+        catch (e) {
+          if (!backend.usesWorker || !e.workerFailed) throw e;
+          backend = makeBackend(true); await backend.call(initMsg()); r = await backend.call(msg());
+        }
+        view = { res: r.result, stops, dir: "forward" };
+        const cmp = r.result.comparison;
+        if (cmp && cmp.sail && cmp.sail.faster === "reverse") view.dir = "reverse";
+        setStatus(""); render();
+        console.debug("route computed in " + Math.round(performance.now() - t0) + " ms" + (backend.usesWorker ? " (worker)" : " (main thread)"));
+      } catch (e) {
+        setStatus(e.message || String(e), true);
+      } finally { planBtn.disabled = false; }
+    }
+    planBtn.addEventListener("click", plan);
+    function clearRoute(keepStatus) {
+      view = null; flat = []; layer.replaceChildren(); out.replaceChildren(); legend.hidden = true; clearBtn.hidden = true; hideTip();
+      if (!keepStatus) setStatus("");
+      drawPicks();
+    }
+    clearBtn.addEventListener("click", () => { clearRoute(); });
+
+    // ── Rendering ──
+    const isCW = stops => { let a = 0; for (let i = 0; i < stops.length; i++) { const p = stops[i], q = stops[(i + 1) % stops.length]; a += p.lon * q.lat - q.lon * p.lat; } return a < 0; };
+    function warnText(o) {
+      const h = " for " + hrs(o.minutes) + " h" + (o.firstTMs != null ? " from " + HM(o.firstTMs) : "");
+      if (o.kind === "wind") return "wait or reconsider: wind up to " + Math.round(o.max) + " kt" + h + " (limit " + o.limit + ")";
+      if (o.kind === "gust") return "wait or reconsider: gusts up to " + Math.round(o.max) + " kt" + h + " (limit " + o.limit + ")";
+      return "wait or reconsider: waves up to " + o.max.toFixed(1) + " m Hs" + h + " (limit " + o.limit + ")";
+    }
+    const MODES = [["sail", "Sail-only"], ["motor", "Motor-sailing"]];
+
+    function render() {
+      const res = view.res, isRev = view.dir === "reverse";
+      const shown = isRev ? res.reverse : res.forward;
+      const stops = isRev ? res.reverseStops : view.stops;
+      out.replaceChildren(); layer.replaceChildren(); flat = []; pickLayer.replaceChildren();
+      legend.hidden = false; clearBtn.hidden = false;
+
+      // clockwise vs anticlockwise
+      if (res.loop && res.reversible) {
+        const fwdName = isCW(view.stops) ? "clockwise" : "anticlockwise", revName = fwdName === "clockwise" ? "anticlockwise" : "clockwise";
+        const parts = MODES.map(([k, label]) => {
+          const c = res.comparison[k];
+          if (!c || !c.faster) return label + ": no complete route in one direction";
+          if (c.faster === "equal") return label + ": both directions take the same time";
+          const fast = c.faster === "forward" ? fwdName : revName;
+          return label + ": " + fast + " is faster by " + dur(Math.abs(c.deltaMin)) + " (" + dur(Math.min(c.forwardMin, c.reverseMin)) + " vs " + dur(Math.max(c.forwardMin, c.reverseMin)) + ")";
+        });
+        const box = mk("div", "rt-cmp");
+        box.appendChild(mk("div", null, "Clockwise vs anticlockwise \u2014 " + parts.join(" \u00b7 ")));
+        const sw = mk("span", "rt-seg"); sw.style.marginTop = "6px";
+        [["forward", fwdName + " (as planned)"], ["reverse", revName]].forEach(([k, label]) => {
+          const b = mk("button", null, "Show " + label); b.type = "button"; b.setAttribute("aria-pressed", String(view.dir === k));
+          b.addEventListener("click", () => { view.dir = k; render(); }); sw.appendChild(b);
+        });
+        box.appendChild(sw); out.appendChild(box);
+      }
+
+      // map drawing
+      MODES.forEach(([k, label]) => {
+        const r = shown[k]; if (!r) return;
+        r.legs.forEach(leg => {
+          const tr = leg.route && leg.route.track; if (!tr || tr.length < 2) return;
+          layer.appendChild(el("polyline", { class: "route-line " + k, points: tr.map(p => mapApi.x(p.lon).toFixed(1) + "," + mapApi.y(p.lat).toFixed(1)).join(" ") }));
+          const t0 = tr[0].tMs, totalH = (tr[tr.length - 1].tMs - t0) / 3600000, every = Math.max(1, Math.ceil(totalH / 14));
+          tr.forEach((p, i) => {
+            const x = mapApi.x(p.lon), y = mapApi.y(p.lat);
+            flat.push({ x, y, p, modeName: label });
+            const h = (p.tMs - t0) / 3600000;
+            if (i > 0 && i < tr.length - 1 && Math.abs(h - Math.round(h)) < 1e-6 && Math.round(h) % every === 0) {
+              // tick perpendicular to the heading (screen: east = +x, north = -y)
+              const a = (p.heading || 0) * Math.PI / 180, nx = Math.cos(a), ny = Math.sin(a), L = 2.6;
+              layer.appendChild(el("line", { class: "route-tick " + k, x1: (x - nx * L).toFixed(1), y1: (y - ny * L).toFixed(1), x2: (x + nx * L).toFixed(1), y2: (y + ny * L).toFixed(1) }));
+            }
+          });
+        });
+      });
+      stops.forEach((s, i) => {
+        if (i === 0 || i === stops.length - 1) { endMarker(layer, s.lat, s.lon, i > 0); return; }
+        layer.appendChild(el("circle", { cx: mapApi.x(s.lon).toFixed(1), cy: mapApi.y(s.lat).toFixed(1), r: 2.8, class: "route-stop" }));
+      });
+
+      // tables
+      MODES.forEach(([k, label]) => {
+        const r = shown[k];
+        if (r && r.ok) return;
+        const leg = r && r.legs.find(l => !l.route.ok);
+        out.appendChild(mk("div", "rt-status err", label + ": no route \u2014 " + ((leg && leg.route.reason) || "no complete route") + "."));
+      });
+      const nLegs = Math.max(...MODES.map(([k]) => (shown[k] ? shown[k].legs.length : 0)));
+      for (let i = 0; i < nLegs; i++) {
+        const lg = MODES.map(([k]) => shown[k] && shown[k].legs[i]);
+        const ref = lg.find(Boolean); if (!ref) continue;
+        const routes = lg.map(l => (l && l.route && l.route.ok) ? l.route : null);
+        if (!routes[0] && !routes[1]) continue;
+        out.appendChild(mk("div", "rt-leg-title", (nLegs > 1 ? "Leg " + (i + 1) + ": " : "") + ref.from.name + " \u2192 " + ref.to.name));
+        const rowsDef = [
+          ["Depart", r => T(r.departMs)], ["ETA", r => T(r.arriveMs)], ["Duration", r => dur(r.durationMin)],
+          ["Distance", r => r.distanceNm.toFixed(1) + " nm"], ["Tacks / gybes", r => String(r.tacks)],
+          ["Motor hours", r => hrs(r.motorMin) + " h"],
+          ["Max wind / gust", r => Math.round(Math.max(...r.track.map(p => p.tws))) + " / " + Math.round(Math.max(...r.track.map(p => p.gust || 0))) + " kt"],
+          ["Max Hs", r => { const v = r.track.filter(p => p.hs != null).map(p => p.hs); return v.length ? Math.max(...v).toFixed(1) + " m" : "\u2013"; }]
+        ];
+        const table = document.createElement("table");
+        const th = table.createTHead().insertRow(); ["", "Sail-only", "Motor-sailing"].forEach(t => th.appendChild(mk("th", null, t)));
+        const tb = table.createTBody();
+        rowsDef.forEach(([name, fn]) => {
+          const tr = tb.insertRow(); tr.insertCell().textContent = name;
+          routes.forEach(r => { tr.insertCell().textContent = r ? fn(r) : "\u2013"; });
+        });
+        const wr = tb.insertRow(); wr.insertCell().textContent = "Limits";
+        routes.forEach(r => {
+          const c = wr.insertCell();
+          if (!r) { c.textContent = "\u2013"; return; }
+          if (!r.overLimits.length) { c.textContent = "within limits"; return; }
+          r.overLimits.forEach(o => { c.appendChild(mk("div", "rt-warn", warnText(o))); });
+        });
+        out.appendChild(table);
+
+        // hourly detail (built when first opened)
+        const det = document.createElement("details");
+        det.appendChild(mk("summary", null, "Hourly table"));
+        const hw = mk("div", "rt-hourly");
+        det.addEventListener("toggle", () => {
+          if (!det.open || hw.childElementCount) return;
+          MODES.forEach(([k, label], mi) => {
+            const r = routes[mi]; if (!r) return;
+            hw.appendChild(mk("div", "rt-leg-title", label));
+            const t = document.createElement("table");
+            const h = t.createTHead().insertRow();
+            ["Time", "Heading", "Wind", "TWA", "Point of sail", "Speed", "Mode"].forEach(x => h.appendChild(mk("th", null, x)));
+            const b = t.createTBody(), t0 = r.track[0].tMs, lastJ = r.track.length - 1;
+            r.track.forEach((p, j) => {
+              if (j !== lastJ && (p.tMs - t0) % 3600000 !== 0) return;
+              const row = b.insertRow();
+              [T(p.tMs), j === lastJ ? "\u2013" : hdg3(p.heading), Math.round(p.tws) + " kt / " + hdg3(p.twd),
+               Math.round(p.twa) + "\u00b0" + (p.side || ""), (p.mode === "motor" && j !== lastJ) ? "Motoring" : p.pointOfSail, j === lastJ ? "\u2013" : p.speed.toFixed(1) + " kn",
+               j === lastJ ? "\u2013" : p.mode === "motor" ? "motor" : "sail"].forEach(x => row.insertCell().textContent = x);
+            });
+            hw.appendChild(t);
+          });
+        });
+        det.appendChild(hw); out.appendChild(det);
+      }
+
+      if (nLegs > 1) {
+        out.appendChild(mk("div", "rt-leg-title", "Totals"));
+        const table = document.createElement("table");
+        const th = table.createTHead().insertRow(); ["", "Sail-only", "Motor-sailing"].forEach(t => th.appendChild(mk("th", null, t)));
+        const tb = table.createTBody();
+        [["Time under way", t => dur(t.durationMin)], ["Elapsed (incl. waits)", t => dur(t.elapsedMin)], ["Distance", t => t.distanceNm.toFixed(1) + " nm"],
+         ["Tacks / gybes", t => String(t.tacks)], ["Motor hours", t => hrs(t.motorMin) + " h"]].forEach(([name, fn]) => {
+          const tr = tb.insertRow(); tr.insertCell().textContent = name;
+          MODES.forEach(([k]) => { tr.insertCell().textContent = shown[k] && shown[k].ok ? fn(shown[k].totals) : "\u2013"; });
+        });
+        out.appendChild(table);
+      }
+      out.appendChild(mk("p", "rt-sub", "Departure options tried per leg: " + (hourSel.value === "best" ? "06/08/10/12 (fastest kept)" : hourSel.value.padStart(2, "0") + ":00") +
+        ". Advisory only \u2014 no currents, no unknown small rocks; check the real conditions before you go."));
+    }
+
+    setSource("stops");
+    mapApi.showModeSwitch();
+    mapApi.setMode("measure");
+  }
+
   buildHeader();
   buildFooter();
   buildSummary();
-  buildMap();
+  const mapApi = buildMap();
+  buildRouting(mapApi);
   buildStatusStrip();
 
   const cardsEl = document.getElementById("cards");
