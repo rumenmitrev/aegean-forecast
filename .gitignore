@@ -24,3 +24,6 @@ cache/
 # Config editor backup and agent worktrees
 area.json.bak
 .claude/
+
+# Local dashboard preview (tools/preview.py)
+preview/

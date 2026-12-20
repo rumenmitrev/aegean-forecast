@@ -209,6 +209,7 @@ Tune it in `area.json`'s optional `"trend"` block (every key has a default):
 | `forecast/history.py` | Saves each run's forecast as one small file in `history/` and reads the earlier runs back |
 | `forecast/trend.py` | Blends the saved runs into a most-probable value per trip day, with a stability and confidence read-out |
 | `forecast/render.py` | Builds the dashboard payload and writes `dashboard.html` / `site/` |
+| `tools/preview.py` | Local preview of the dashboard on the next days' real forecast, opened in Edge -- see "Local preview" |
 | `tools/config_editor.py` | Local map editor for `area.json`'s forecast spots and route stops -- see "Editing spots and route stops on a map" |
 | `router/` | Weather router (JavaScript, runs in the browser and in Node) -- see "Weather routing" |
 | `tests/` | Unit tests and the golden-master replay suite -- see "Tests" |
@@ -346,6 +347,30 @@ python3 router/fetch_grid_fixture.py # record a fresh forecast grid for the next
 
 Known limitations: advisory only; no currents or tides; islets smaller than the coastline's resolution (~0.3 nm)
 are unknown to it; the route can only be as good as the forecast.
+
+## Local preview (open it in Edge)
+
+The real trip is months beyond any forecast, so to see the whole dashboard working on real
+numbers, preview it on the next days' forecast:
+
+```
+python3 tools/preview.py                     # build on the next days' real forecast, then open it in Edge
+python3 tools/preview.py build --ai on       # same with Claude switched on (spends API credits)
+python3 tools/preview.py serve               # reopen the last preview (http://localhost:8800/)
+python3 tools/preview.py build --fresh       # start over: new preview trip, no history
+```
+
+- It runs the real pipeline in a throwaway copy of the project (`preview/`, not committed) with
+  only `trip_start`/`trip_end` moved to the next days (default: starting in 2 days, 8 days long;
+  change with `--start-in-days` / `--days`). Your `area.json`, `runs.csv`, `history/`, `charts/`,
+  `cache/` and `site/` are never touched.
+- The preview remembers its trip window and its own history, so building again on later days
+  behaves like the real run-up to the trip: the trend card fills in and the AI summary compares
+  runs. A new window starts once that preview trip is over, or with `--fresh`.
+- It is served at `http://localhost:8800/` from WSL; when run under WSL it opens Microsoft Edge on
+  Windows (`--no-open` to skip, `--port` to change the port).
+- A build takes a few minutes (longer when ECMWF rate-limits). Claude is off unless `--ai on`; your
+  key is used in place, never copied.
 
 ## Tests
 
