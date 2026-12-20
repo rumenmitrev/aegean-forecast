@@ -301,12 +301,13 @@
   // Channel points sit mid-channel (checked against the OSM coastline).
   "spots": [
     {"name": "Kea Channel (Lavrion/Makronisos–Kea)", "lat": 37.65, "lon": 24.20, "short": "Kea Ch.", "short_mobile": "KeC"},
-    {"name": "Kythnos–Syros (open water)", "lat": 37.45, "lon": 24.65, "short": "Kythnos–Syros", "short_mobile": "KSy"},
+    {"name": "Kythnos–Syros (open water)", "lat": 37.5081, "lon": 24.6286, "short": "Kythnos–Syros", "short_mobile": "KSy"},
     {"name": "Central Cyclades (Syros–Paros basin)", "lat": 37.35, "lon": 25.05, "short": "Central Cyc.", "short_mobile": "CeC"},
+    {"name": "Naxos N approach (N of Paros)", "lat": 37.2272, "lon": 25.2377, "short": "Naxos N", "short_mobile": "NxN"},
     {"name": "Paros–Naxos channel", "lat": 37.06, "lon": 25.32, "short": "Paros–Naxos", "short_mobile": "PNx"},
     {"name": "Small Cyclades (Koufonisia–Amorgos)", "lat": 36.90, "lon": 25.72, "short": "Small Cyc.", "short_mobile": "SmC"},
     {"name": "Amorgos–Astypalaia crossing (open water)", "lat": 36.75, "lon": 26.00, "short": "Amorgos–Ast.", "short_mobile": "AmA"},
-    {"name": "Astypalaia (W approach)", "lat": 36.55, "lon": 26.20, "short": "Astyp.", "short_mobile": "Ast"},
+    {"name": "Astypalaia (W approach)", "lat": 36.6507, "lon": 26.2202, "short": "Astyp.", "short_mobile": "Ast"},
     {"name": "Astypalaia–Tilos W (open water E of Astypalaia)", "lat": 36.53, "lon": 26.58, "short": "Ast.–Tilos W", "short_mobile": "ATW"},
     {"name": "Astypalaia–Tilos E (open water S of Kos)", "lat": 36.48, "lon": 26.85, "short": "Ast.–Tilos E", "short_mobile": "ATE"},
     {"name": "Nisyros–Tilos strait", "lat": 36.52, "lon": 27.30, "short": "Nisyros–Tilos", "short_mobile": "NTi"},
