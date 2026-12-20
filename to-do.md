@@ -25,6 +25,17 @@ When data and Claude start (trip 16-23 Apr 2027, `"ai": "auto"`):
   weather routing -- and Claude switches on automatically.
 - ~2027-04-06/07: ECMWF synoptic charts; ~2027-04-10/11: HCMR Poseidon.
 
+## Daily schedule + keep-alive (part of the release)
+
+The workflow is manual-only (`workflow_dispatch`). Add a daily `schedule:` cron
+now, e.g. 07:00 UTC (10:00 Athens in winter, 10:00 after the 28 Mar 2027 DST
+change too, since Athens moves to UTC+3 -- 07:00 UTC = 10:00 EEST), with a
+keep-alive step: GitHub disables scheduled workflows after 60 days without
+repository activity, and before EC46 opens (2027-03-01) a run produces no
+data and so no commits. The step commits a tiny `.github/keepalive` timestamp
+whenever the last commit is older than ~45 days. Runs before 2027-03-01 are
+cheap (no fetches, Claude off) and just republish the "opens ~date" page.
+
 ## Map ideas (keep generic -- data/area.json-driven only)
 
 - Wind arrows per spot with a day selector (from the existing series)
