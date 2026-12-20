@@ -244,11 +244,11 @@ Tune it in `area.json`'s optional `"trend"` block (every key has a default):
 Instead of typing coordinates, pick them on a map:
 
 ```
-python3 tools/config_editor.py            # then open http://127.0.0.1:8765/
+python3 tools/config_editor.py            # opens http://localhost:8765/ in Edge (under WSL); Ctrl-C stops it
 python3 tools/config_editor.py --port 9000 --config /path/to/other/area.json
 ```
 
-- Choose a mode (**Add forecast spot** / **Add route stop** / **Select**) and click the map; drag
+- It opens in **Select** mode (clicks don't add anything). Choose **Add forecast spot** or **Add route stop** and click the map; drag
   markers to move them. The side panel edits names, `short`/`short_mobile` labels and depart
   dates, reorders and deletes; **Close loop** appends a copy of the first stop.
 - Checks before saving: required fields, unique spot names/labels, valid non-decreasing dates; a

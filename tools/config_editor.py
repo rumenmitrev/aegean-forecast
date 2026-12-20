@@ -216,10 +216,18 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--config", default=str(REPO / "area.json"))
+    ap.add_argument("--no-open", action="store_true", help="don't open the browser (Edge under WSL)")
     a = ap.parse_args(argv)
     editor = Editor(a.config)
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(editor))
-    print("area.json editor: http://127.0.0.1:%d/   (editing %s)" % (srv.server_address[1], editor.config), flush=True)
+    try:
+        srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(editor))
+    except OSError:
+        raise SystemExit(f"port {a.port} is busy -- is the editor already running? Or pick another with --port")
+    url = "http://localhost:%d/" % srv.server_address[1]
+    print("area.json editor: %s   (editing %s; Ctrl-C to stop)" % (url, editor.config), flush=True)
+    if not a.no_open:
+        from preview import open_browser  # same Edge-from-WSL logic as the dashboard preview
+        open_browser(url)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

@@ -248,5 +248,5 @@ $('#rebuild').onclick = async () => {
   $('#rebuild').disabled = false;
 };
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
-setMode('spot'); load();
+setMode('select'); load();   // start in Select: a stray click must not add a point
 </script></body></html>
