@@ -28,8 +28,8 @@ When data and Claude start (trip 16-23 Apr 2027, `"ai": "auto"`):
 ## Daily schedule + keep-alive (part of the release)
 
 The workflow is manual-only (`workflow_dispatch`). Add a daily `schedule:` cron
-now, e.g. 07:00 UTC (10:00 Athens in winter, 10:00 after the 28 Mar 2027 DST
-change too, since Athens moves to UTC+3 -- 07:00 UTC = 10:00 EEST), with a
+now, e.g. 07:00 UTC (09:00 Athens in winter, UTC+2; 10:00 after the 28 Mar
+2027 DST change, UTC+3 -- after the 00Z model runs are out), with a
 keep-alive step: GitHub disables scheduled workflows after 60 days without
 repository activity, and before EC46 opens (2027-03-01) a run produces no
 data and so no commits. The step commits a tiny `.github/keepalive` timestamp
