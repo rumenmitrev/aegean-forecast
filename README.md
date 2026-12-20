@@ -209,6 +209,7 @@ Tune it in `area.json`'s optional `"trend"` block (every key has a default):
 | `forecast/history.py` | Saves each run's forecast as one small file in `history/` and reads the earlier runs back |
 | `forecast/trend.py` | Blends the saved runs into a most-probable value per trip day, with a stability and confidence read-out |
 | `forecast/render.py` | Builds the dashboard payload and writes `dashboard.html` / `site/` |
+| `tools/vpp_pdf_to_polar.py` / `polars/` | Turns a builder's VPP polar PDF into polar tables (needs `pip install pymupdf`); `polars/jeanneau_so455_vpp.json` holds all five Sun Odyssey 455 configurations -- see "Boat polar" |
 | `tools/preview.py` | Local preview of the dashboard on the next days' real forecast, opened in Edge -- see "Local preview" |
 | `tools/config_editor.py` | Local map editor for `area.json`'s forecast spots and route stops -- see "Editing spots and route stops on a map" |
 | `router/` | Weather router (JavaScript, runs in the browser and in Node) -- see "Weather routing" |
@@ -270,7 +271,7 @@ side by side. Advisory only -- not a navigation tool.
 
 | Key | Meaning |
 |---|---|
-| `boat.polar` | Boat speed (kn) by true wind angle (rows, `twa`) and true wind speed (columns, `tws`). Ships with an approximate generic 45 ft cruising monohull; replace it with your boat's own table, same layout. Angles below the first row are the no-go zone |
+| `boat.polar` | Boat speed (kn) by true wind angle (rows, `twa`) and true wind speed (columns, `tws`). Set to the trip's charter boat, a **Jeanneau Sun Odyssey 455** (deep keel, in-mast furling), from Jeanneau's own VPP -- see "Boat polar" below. Angles below the first row are the no-go zone |
 | `boat.polar_efficiency` | Multiplier for real cruising trim (0.85 = 85 % of the polar) |
 | `boat.manoeuvre_penalty_min` | Minutes lost per tack or gybe |
 | `boat.motor_speed_kn`, `boat.motor_when_sail_below_kn` | Motor-sailing route: engine on at this speed whenever sailing would be slower than the threshold |
@@ -281,6 +282,19 @@ side by side. Advisory only -- not a navigation tool.
 | `grid_step_deg` | Spacing of the hourly wind grid in degrees (default 0.2, about 12 nm). Smaller = finer but more downloads and a bigger file |
 | `grid_pad_hours` | The grid runs this many hours past the end of the trip so the last legs still have wind (default 12) |
 | `grid_keep_runs` | How many runs' grids are kept and blended (default 3) |
+
+**Boat polar.** The router sails a **Jeanneau Sun Odyssey 455** (the chartered boat), using
+Jeanneau's own VPP: the "Polaires et vitesse VPP" PDF linked from the Sun Odyssey 455 page on
+jeanneau.com. That PDF holds five configurations: deep keel (GTE, 2.30 m) or shoal keel (PTE,
+1.65 m), each with an in-mast furling (ENR) or standard (STD) mast, plus a performance mast (PERF)
+for the deep keel. They differ by only 1-2 %; `area.json` uses **deep keel + in-mast furling**,
+the usual charter spec, and all five tables are in `polars/jeanneau_so455_vpp.json`. The curves
+were read from the PDF's vector drawing (not by eye) with `tools/vpp_pdf_to_polar.py`, and
+checked against the ORC certificates of its predecessor, the Sun Odyssey 440: the 455 comes out
+5-15 % faster, as expected for a longer, newer hull and a builder's prediction. A VPP is the ideal
+(clean hull, new sails, expert trim), so `polar_efficiency` (0.85) scales it down for a loaded
+charter boat; tune it once you see real log speeds. Another boat: run the tool on its builder's
+VPP PDF, or paste its table from a `.pol` file into `boat.polar`.
 
 **How it routes** (`router/router.js`): the isochrone method -- from the start, every
 `time_step_min` it tries every heading, moves the boat at its polar speed for the wind at that

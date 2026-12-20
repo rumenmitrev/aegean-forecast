@@ -2,7 +2,27 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { Router, loadArea, loadCoast, latestFixture } = require("./common.js");
 
-const area = loadArea(), R = area.routing, boat = R.boat, settings = R;
+const area = loadArea(), R = area.routing, settings = R;
+// Router-logic tests use a FIXED test boat (the original generic 45 ft table), so they keep
+// testing the algorithm when area.json's real boat polar changes. The real-coastline and
+// real-forecast tests (8, 9, 10) use area.json's actual boat (`realBoat`).
+const realBoat = R.boat;
+const boat = {
+  name: "test boat (generic 45 ft table)", polar_efficiency: 0.85, manoeuvre_penalty_min: 2,
+  motor_speed_kn: 6.5, motor_when_sail_below_kn: 4.5, wave_penalty: { upwind_twa_max: 70, per_m_hs: 0.08 },
+  polar: {
+    twa: [40, 52, 60, 75, 90, 110, 120, 135, 150, 165, 180],
+    tws: [4, 6, 8, 10, 12, 14, 16, 20, 25],
+    speed: [
+      [2.4, 4.0, 5.0, 5.7, 6.1, 6.3, 6.4, 6.5, 6.3], [3.2, 5.0, 6.1, 6.8, 7.1, 7.3, 7.4, 7.5, 7.4],
+      [3.5, 5.3, 6.4, 7.1, 7.4, 7.6, 7.7, 7.8, 7.8], [3.8, 5.6, 6.7, 7.4, 7.7, 7.9, 8.0, 8.2, 8.3],
+      [3.9, 5.7, 6.8, 7.5, 7.9, 8.1, 8.3, 8.6, 8.8], [3.8, 5.6, 6.8, 7.5, 7.9, 8.3, 8.6, 9.0, 9.4],
+      [3.5, 5.3, 6.6, 7.4, 7.9, 8.3, 8.6, 9.2, 9.7], [3.0, 4.7, 6.0, 7.0, 7.6, 8.0, 8.4, 9.0, 9.8],
+      [2.6, 4.0, 5.2, 6.3, 7.0, 7.6, 8.0, 8.7, 9.4], [2.3, 3.5, 4.6, 5.7, 6.5, 7.1, 7.6, 8.4, 9.0],
+      [2.2, 3.3, 4.3, 5.4, 6.3, 6.9, 7.4, 8.2, 8.8],
+    ],
+  },
+};
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg || ""} ${a} vs ${b} (tol ${tol})`);
 const T0 = Date.UTC(2026, 3, 20, 6, 0);
 const uniform = (tws, twd) => Router.makeUniformField(() => ({ tws, twd }));
@@ -212,7 +232,7 @@ function assertSeaClear(track, from, to) {
 test("8 real coastline, uniform N 15 kn: first spot -> last spot", () => {
   const from = { lat: A.lat, lon: A.lon }, to = { lat: B.lat, lon: B.lon };
   const t = Date.now();
-  const r = Router.route({ from, to, departMs: T0, field: uniform(15, 0), boat, settings, land, mode: "sail" });
+  const r = Router.route({ from, to, departMs: T0, field: uniform(15, 0), boat: realBoat, settings, land, mode: "sail" });
   const ms = Date.now() - t;
   assert.ok(r.ok, r.reason);
   assertSeaClear(r.track, from, to);
@@ -229,7 +249,7 @@ test("9+10 real short-term forecast: first spot -> last spot, both modes", { ski
   const dep = field.tStartMs + 6 * 3600e3;
   ["sail", "motor"].forEach(mode => {
     const t = Date.now();
-    const r = Router.route({ from, to, departMs: dep, field, boat, settings, land, mode });
+    const r = Router.route({ from, to, departMs: dep, field, boat: realBoat, settings, land, mode });
     const ms = Date.now() - t;
     assert.ok(r.ok, mode + ": " + r.reason);
     assertSeaClear(r.track, from, to);
