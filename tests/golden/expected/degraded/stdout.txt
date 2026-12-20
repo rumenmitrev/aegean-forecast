@@ -526,6 +526,7 @@ Fetching convection indicators (CAPE, T850, SST)...
   (no convection data)
 History: saved 2026-12-20T0930p0200.json.gz
 Trend: 1 run(s) used; confidence high 0, medium 657, low 0.
+Wind grid: 6x11 points, 205 h, models ecmwf_ifs/gfs_seamless/icon_seamless, 1 run(s) blended, 330 kB (90 kB compressed) -> wind_grid.json
 Generating per-card summaries...
   Got summaries for: wind_mean, wind_max, gust, wave, convection
 ##### Sailing summary (claude-opus-5-5, read the numbers above too) #####
