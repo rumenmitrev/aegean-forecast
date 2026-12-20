@@ -80,7 +80,8 @@ def test_add_remove_reorder_spots():
     new = act.splice_config(REAL, spots)
     d = check(REAL, new)
     assert d["spots"] == spots
-    assert new.count('"short_mobile":') - REAL.count('"short_mobile":') == len(spots) - 15
+    n_real = len(act.extract_points(REAL)[0])
+    assert new.count('"short_mobile":') - REAL.count('"short_mobile":') == len(spots) - n_real
     # everything outside the array is untouched
     i = REAL.index('"spots"')
     assert new[:i] == REAL[:i]

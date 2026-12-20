@@ -1,9 +1,10 @@
 # Aegean Forecast
 
 A config-driven sailing-forecast pipeline for a Greek sailing route. Currently
-set up (`area.json`) for a one-way passage Lavrion -> Rhodes through the
-Cyclades and Dodecanese, 16-23 April 2027 (15 points along the route: the
-channels, straits and open crossings each day's leg passes through).
+set up (`area.json`) for a flotilla passage on a Jeanneau Sun Odyssey 455, Lavrion -> Ermoupoli
+(Syros) -> Naxos -> Astypalaia -> Tilos -> Symi -> Rhodes, 16-23 April 2027: 13 forecast points
+on the channels, straits and open crossings the legs pass through, and the seven harbours as
+weather-routing stops.
 Every run:
 
 1. Pulls ECMWF EC46 extended-range, medium-range consensus (ECMWF IFS / NOAA

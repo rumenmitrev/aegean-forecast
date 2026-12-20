@@ -55,7 +55,7 @@
   // to write by hand for that part.
   "page_title": "Lavrion → Rhodes Forecast",
   "eyebrow": "Cyclades & Dodecanese · sailing forecast 16-23 Apr",
-  "heading": "Lavrion · Syros · Naxos · Amorgos · Astypalaia · Kos · Symi · Rhodes",
+  "heading": "Lavrion · Syros · Naxos · Astypalaia · Tilos · Symi · Rhodes",
 
   // ---- Medium-range consensus models (tier 2) -------------------------------
   // Which independent models are averaged (wind/temp/rain/direction) or
@@ -139,6 +139,26 @@
   // navigation tool: small rocks/islets below the coastline's resolution
   // are not known to it.
   "routing": {
+    // Route stops: the harbours/anchorages the boat sails between (each
+    // consecutive pair is one leg; optional "depart" = ISO date the leg
+    // starting at that stop leaves; last == first makes a circular route).
+    // Not to be confused with "spots" below, which are FORECAST points where
+    // weather is sampled.
+    // Flotilla route, April 2027 (Sun Odyssey 455): Lavrion -> Ermoupoli ~55 nm,
+    // -> Naxos ~30 nm, -> Astypalaia ~65 nm, -> Tilos ~55 nm, -> Symi ~30 nm,
+    // -> Rhodes ~25 nm (flotilla's sailing distances). Each stop sits just
+    // outside its harbour entrance, in open water. The "depart" dates are
+    // PROVISIONAL (one leg a day from 16 Apr) -- set them to the flotilla's
+    // schedule; a leg without a date starts when the previous one arrives.
+    "stops": [
+      {"name": "Lavrion", "lat": 37.7184, "lon": 24.0722, "depart": "2027-04-16"},
+      {"name": "Ermoupoli (Syros)", "lat": 37.441, "lon": 24.9539, "depart": "2027-04-17"},
+      {"name": "Naxos", "lat": 37.101, "lon": 25.3637, "depart": "2027-04-18"},
+      {"name": "Astypalaia (Skala)", "lat": 36.5471, "lon": 26.3669, "depart": "2027-04-19"},
+      {"name": "Tilos (Livadia)", "lat": 36.4188, "lon": 27.3953, "depart": "2027-04-20"},
+      {"name": "Symi (Gialos)", "lat": 36.6285, "lon": 27.8422, "depart": "2027-04-21"},
+      {"name": "Rhodes (Mandraki)", "lat": 36.4566, "lon": 28.2337}
+    ],
     "boat": {
       // Jeanneau Sun Odyssey 455 (2026 model, Marc Lombard design): the boat
       // chartered for this trip. Polar = Jeanneau's own VPP for the DEEP KEEL
@@ -242,7 +262,7 @@
   // real one -- an empty/missing value just skips that paragraph, rather
   // than feeding the model this area's effects for a place they don't
   // exist in.
-  "local_knowledge": "Route and season: a one-way passage Lavrion -> Rhodes, 16-23 April, through the central Cyclades and the Dodecanese. Planned legs: 16 Apr Lavrion-Syros, 17 Syros-Mykonos, 18 Mykonos-Naxos, 19 Naxos-Amorgos, 20 Amorgos-Astypalaia, 21 Astypalaia-Kos, 22 Kos-Nisyros/Tilos-Symi, 23 Symi-Rhodes. Mid-April is BEFORE the meltemi season (the summer etesian northerlies usually set in from mid-May), so the week is driven by passing synoptic systems rather than a steady regime. The typical spring sequence: a depression tracking east across the central Mediterranean or the Aegean is preceded by S-SE winds (sirocco/ostria) that build a sea over the long southerly fetch from the Cretan Sea, often with Saharan-dust haze, poor visibility and rain, and can blow strong for up to about two days; behind the front the wind veers sharply to a fresh-to-strong N-NW as pressure rises over the Balkans. Between systems, expect light, variable winds: near-calm mornings, an afternoon thermal sea breeze from roughly 14:00-15:00 local, and calm nights. The sea is still cold (about 16-18 C), so a cold air mass behind a front makes the air much colder than the sea, which favours showers, squalls and gusty instability (cross-check the convection card); warm, moist southerlies over the cooler sea instead favour haze and low cloud. Acceleration zones on this route, which amplify any northerly (post-frontal or early meltemi-like) flow well above the open-sea gradient wind: the Kea Channel between Lavrion/Makronisos and Kea (22-30 kt NE has been reported there in a moderate meltemi, easing in the lee of Kea's southern tip), the Kea-Kythnos strait, the Tinos-Mykonos strait (rough, steep seas), and the Paros-Naxos channel, whose jet extends south toward Ios. Lee-side and downslope gusts: the south sides of Kea and Tinos; in the Dodecanese, strong gusting on the leeward sides of Kos (especially off its mountainous south and south-east coast), Nisyros, Tilos and Astypalaia. Seas are short and steep in the straits between Nisyros, Tilos and Symi; the channel between Symi and the Datca peninsula accelerates NW wind; around Rhodes the northerly flow turns W-NW, and the Rhodes Strait between Rhodes' north tip and the Turkish coast funnels it. Amorgos-Astypalaia and Astypalaia-Kos are the longest open-water legs (about 25-35 nm): their sea state comes from fetch rather than funnelling, from the N-NW across the Ikarian Sea or from the S across the open Cretan Sea, so they are the legs most worth timing around a frontal passage. SIROCCO RISK (the main spring hazard on this route): a strong S-SE wind (scirocco/ostria, often Bft 6-7, occasionally 8) blowing ahead of a depression moving east across the Mediterranean, most frequent in April-May, typically lasting 1-2 days and ending in a frontal passage with rain and a sharp veer to a fresh-to-strong N-NW. Recognise it in the data, not from the calendar: (1) wind direction S, SSE or SE at most spots, strengthening day over day; (2) temperatures noticeably warmer than the days around it; (3) 500 hPa flow from the SW or S with z500 falling, i.e. an upper trough approaching from the west; (4) wave direction swinging to S-SE with height and period building, worst on the open, south-exposed legs (Amorgos-Astypalaia, Astypalaia-Kos, Nisyros-Tilos-Symi) because the fetch runs across the open Cretan/Karpathian Sea; (5) then rain, a jump in models disagreeing on direction, and the shift to N-NW with a temperature drop as the front passes; a synoptic chart showing a low over Libya, the Ionian or the central Mediterranean with tight SE isobars over the Aegean confirms it. When these signals line up, call it out explicitly as a sirocco setup: name the days and legs affected, the likely peak, and when the veer to N-NW should come; when they don't, say in one line that no sirocco setup is showing. In a southerly, reverse the lee logic: north coasts become the sheltered side, and south-facing harbours and anchorages turn uncomfortable or untenable; haze from Saharan dust can cut visibility. Rule of thumb for this week: in N-NW flow, read a spot's 15 kt open-sea value as roughly 20-25+ kt in the channels above, and plan channel transits for the morning, before the afternoon thermal adds to the gradient wind.",
+  "local_knowledge": "Route and season: a one-way passage Lavrion -> Rhodes, 16-23 April, through the central Cyclades and the Dodecanese. Flotilla legs on a Jeanneau Sun Odyssey 455: Lavrion-Ermoupoli (Syros) about 55 nm, Syros-Naxos about 30 nm, Naxos-Astypalaia about 65 nm, Astypalaia-Tilos about 55 nm, Tilos-Symi about 30 nm, Symi-Rhodes about 25 nm, within 16-23 April (the flotilla sets which day each leg sails). Mid-April is BEFORE the meltemi season (the summer etesian northerlies usually set in from mid-May), so the week is driven by passing synoptic systems rather than a steady regime. The typical spring sequence: a depression tracking east across the central Mediterranean or the Aegean is preceded by S-SE winds (sirocco/ostria) that build a sea over the long southerly fetch from the Cretan Sea, often with Saharan-dust haze, poor visibility and rain, and can blow strong for up to about two days; behind the front the wind veers sharply to a fresh-to-strong N-NW as pressure rises over the Balkans. Between systems, expect light, variable winds: near-calm mornings, an afternoon thermal sea breeze from roughly 14:00-15:00 local, and calm nights. The sea is still cold (about 16-18 C), so a cold air mass behind a front makes the air much colder than the sea, which favours showers, squalls and gusty instability (cross-check the convection card); warm, moist southerlies over the cooler sea instead favour haze and low cloud. Acceleration zones on this route, which amplify any northerly (post-frontal or early meltemi-like) flow well above the open-sea gradient wind: the Kea Channel between Lavrion/Makronisos and Kea (22-30 kt NE has been reported there in a moderate meltemi, easing in the lee of Kea's southern tip), the Kea-Kythnos strait, and the Paros-Naxos channel, whose jet extends south toward Ios. Lee-side and downslope gusts: the south sides of Kea and Tinos; in the Dodecanese, strong gusting on the leeward sides of Kos (especially off its mountainous south and south-east coast), Nisyros, Tilos and Astypalaia. Seas are short and steep in the straits between Nisyros, Tilos and Symi; the channel between Symi and the Datca peninsula accelerates NW wind; around Rhodes the northerly flow turns W-NW, and the Rhodes Strait between Rhodes' north tip and the Turkish coast funnels it. Naxos-Astypalaia (about 65 nm, past the Small Cyclades and south of Amorgos) and Astypalaia-Tilos (about 55 nm, south of Kos and Nisyros) are the longest open-water legs: their sea state comes from fetch rather than funnelling, from the N-NW across the Ikarian Sea or from the S across the open Cretan Sea, so they are the legs most worth timing around a frontal passage. SIROCCO RISK (the main spring hazard on this route): a strong S-SE wind (scirocco/ostria, often Bft 6-7, occasionally 8) blowing ahead of a depression moving east across the Mediterranean, most frequent in April-May, typically lasting 1-2 days and ending in a frontal passage with rain and a sharp veer to a fresh-to-strong N-NW. Recognise it in the data, not from the calendar: (1) wind direction S, SSE or SE at most spots, strengthening day over day; (2) temperatures noticeably warmer than the days around it; (3) 500 hPa flow from the SW or S with z500 falling, i.e. an upper trough approaching from the west; (4) wave direction swinging to S-SE with height and period building, worst on the open, south-exposed legs (Naxos-Astypalaia, Astypalaia-Tilos, Tilos-Symi) because the fetch runs across the open Cretan/Karpathian Sea; (5) then rain, a jump in models disagreeing on direction, and the shift to N-NW with a temperature drop as the front passes; a synoptic chart showing a low over Libya, the Ionian or the central Mediterranean with tight SE isobars over the Aegean confirms it. When these signals line up, call it out explicitly as a sirocco setup: name the days and legs affected, the likely peak, and when the veer to N-NW should come; when they don't, say in one line that no sirocco setup is showing. In a southerly, reverse the lee logic: north coasts become the sheltered side, and south-facing harbours and anchorages turn uncomfortable or untenable; haze from Saharan dust can cut visibility. Rule of thumb for this week: in N-NW flow, read a spot's 15 kt open-sea value as roughly 20-25+ kt in the channels above, and plan channel transits for the morning, before the afternoon thermal adds to the gradient wind.",
 
   // ---- Official forecast sources for the "Before you go" footer ---------------
   // List of {label, url} for authoritative sources a sailor should check before
@@ -270,11 +290,9 @@
   // letters) -- so write both by hand. Up to 21 spots need no other change;
   // beyond that, extend dashboard_template.html's PALETTE_LIGHT/
   // PALETTE_DARK color arrays (see README.md).
-  // Route: Lavrion -> Rhodes, 16-23 Apr 2027, one leg per day:
-  //   16 Lavrion -> Syros      17 Syros -> Mykonos     18 Mykonos -> Naxos
-  //   19 Naxos -> Amorgos      20 Amorgos -> Astypalaia
-  //   21 Astypalaia -> Kos     22 Kos -> Nisyros/Tilos -> Symi
-  //   23 Symi -> Rhodes
+  // Route (flotilla, 16-23 Apr 2027): Lavrion -> Ermoupoli (Syros) -> Naxos
+  //   -> Astypalaia -> Tilos -> Symi -> Rhodes; the harbours themselves are
+  //   the routing stops in "routing" -> "stops" above.
   // One point per characteristic stretch of water -- a known funnel/strait,
   // a lee-gust zone, or the middle of an exposed open crossing -- listed in
   // sailing order. Spacing is deliberately >= ~25 km between neighbours:
@@ -284,15 +302,13 @@
   "spots": [
     {"name": "Kea Channel (Lavrion/Makronisos–Kea)", "lat": 37.65, "lon": 24.20, "short": "Kea Ch.", "short_mobile": "KeC"},
     {"name": "Kythnos–Syros (open water)", "lat": 37.45, "lon": 24.65, "short": "Kythnos–Syros", "short_mobile": "KSy"},
-    {"name": "Central Cyclades (Syros–Mykonos–Paros basin)", "lat": 37.35, "lon": 25.05, "short": "Central Cyc.", "short_mobile": "CeC"},
-    {"name": "Tinos–Mykonos strait", "lat": 37.53, "lon": 25.27, "short": "Tinos–Myk.", "short_mobile": "TiM"},
+    {"name": "Central Cyclades (Syros–Paros basin)", "lat": 37.35, "lon": 25.05, "short": "Central Cyc.", "short_mobile": "CeC"},
     {"name": "Paros–Naxos channel", "lat": 37.06, "lon": 25.32, "short": "Paros–Naxos", "short_mobile": "PNx"},
     {"name": "Small Cyclades (Koufonisia–Amorgos)", "lat": 36.90, "lon": 25.72, "short": "Small Cyc.", "short_mobile": "SmC"},
     {"name": "Amorgos–Astypalaia crossing (open water)", "lat": 36.75, "lon": 26.00, "short": "Amorgos–Ast.", "short_mobile": "AmA"},
     {"name": "Astypalaia (W approach)", "lat": 36.55, "lon": 26.20, "short": "Astyp.", "short_mobile": "Ast"},
-    {"name": "Astypalaia–Kos crossing (open water)", "lat": 36.58, "lon": 26.55, "short": "Ast.–Kos", "short_mobile": "AKo"},
-    {"name": "Kos W (off Kefalos)", "lat": 36.70, "lon": 26.81, "short": "Kos W", "short_mobile": "KoW"},
-    {"name": "Kos–Nisyros channel (Kos S-coast lee)", "lat": 36.71, "lon": 27.15, "short": "Kos–Nisyros", "short_mobile": "KNi"},
+    {"name": "Astypalaia–Tilos W (open water E of Astypalaia)", "lat": 36.53, "lon": 26.58, "short": "Ast.–Tilos W", "short_mobile": "ATW"},
+    {"name": "Astypalaia–Tilos E (open water S of Kos)", "lat": 36.48, "lon": 26.85, "short": "Ast.–Tilos E", "short_mobile": "ATE"},
     {"name": "Nisyros–Tilos strait", "lat": 36.52, "lon": 27.30, "short": "Nisyros–Tilos", "short_mobile": "NTi"},
     {"name": "Tilos–Symi (open water S of Datça)", "lat": 36.50, "lon": 27.62, "short": "Tilos–Symi", "short_mobile": "TSy"},
     {"name": "Symi E (Gialos approach)", "lat": 36.58, "lon": 27.90, "short": "Symi", "short_mobile": "Sym"},

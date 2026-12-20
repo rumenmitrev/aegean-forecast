@@ -39,9 +39,11 @@ def test_server_roundtrip(tmp_path, no_sleep_no_net):
         with urllib.request.urlopen(base + "/") as r:
             assert b"leaflet" in r.read().lower()
         st, cfg = call(base, "/api/config")
-        assert st == 200 and len(cfg["spots"]) == 15 and cfg["stops"] == [] and cfg["coastline"]["bbox"]
+        # whatever the real area.json holds (copied above) comes back unchanged
+        file_spots, file_stops = act.extract_points(orig)
+        assert st == 200 and cfg["spots"] == file_spots and cfg["stops"] == file_stops and cfg["coastline"]["bbox"]
         # unchanged save: no write, no backup
-        st, res = call(base, "/api/save", {"spots": cfg["spots"], "stops": []})
+        st, res = call(base, "/api/save", {"spots": cfg["spots"], "stops": cfg["stops"]})
         assert res["changed"] is False and not (tmp_path / "area.json.bak").exists()
         # invalid -> 400, file untouched
         bad = cfg["spots"] + [dict(cfg["spots"][0])]
