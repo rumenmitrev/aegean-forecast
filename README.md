@@ -304,12 +304,39 @@ hours, models, runs blended, size). If the download fails the run carries on wit
 or without a grid; it never stops the forecast. Before the window opens the dashboard data says
 when routing opens (about 15 days before the trip).
 
-**Status:** the routing engine is built and tested, and the pipeline now publishes the wind grid
-and the routing setup (boat, limits, stops, grid location) with the dashboard data. Next: the map
-card draws both routes with a per-leg table (heading, wind angle, point of sail, ETA, limit
-warnings).
+**Using it on the dashboard.** Under the map there is a **Weather routing** panel (the `i`
+button explains it). It appears once the wind grid is published (from about 15 days before the
+trip; before that it says when routing opens). Step by step:
 
-Try it now on a recorded real 72-hour forecast (first spot -> last spot):
+1. Choose the route: **Planned stops** (the harbours from `area.json`, in order; a circular
+   route is also sailed the other way round and the two are compared) or **Two points** (the map
+   switches to *Route* mode: click the start, then the end; points snap to a spot or stop within
+   about 1 nm; pick sea, not land). The **Measure | Route** switch under the map decides what a
+   map click does; the distance tool is unchanged in *Measure* mode.
+2. Pick the departure **date** (limited to the days the wind grid covers) and the **hour**, or
+   **Best of 06/08/10/12** to try those hours and keep the fastest.
+3. Press **Plan route**. The first time, the page downloads the wind grid (a progress count is
+   shown) and builds the land mask; this is kept for further plans. The calculation runs in a
+   background worker, so the page stays responsive.
+4. Read the map: solid line = **sail-only**, dashed line = **motor-sailing** (engine on whenever
+   sailing would be slower than `motor_when_sail_below_kn`), small ticks = hours on the water,
+   green **S** / red **E** = start / end. Hover (or tap) a line for time, position, heading,
+   speed, true wind speed/direction, true wind angle and point of sail, sail or motor, gust
+   and wave height. **Clear route** removes everything.
+5. Read the table (one block per leg, sail-only and motor-sailing side by side, plus totals
+   for several legs): departure, ETA, duration, distance, tacks/gybes, motor hours, maximum
+   wind/gust and wave height. **Limits** shows *within limits* or lines such as
+   *wait or reconsider: gusts up to 36 kt for 5 h from 20:00 (limit 33)* -- the route is still
+   drawn, but the numbers say the conditions exceed the limits in `area.json`; consider another
+   day or hour. **Hourly table** lists heading, wind, wind angle, point of sail, speed and
+   sail/motor hour by hour.
+6. For a circular route a sentence compares clockwise and anticlockwise for each mode, and two
+   buttons switch the drawn direction.
+
+Times are local to the area's timezone. The page must be served over http(s) (GitHub Pages is
+fine); opened as a plain file it cannot load the wind grid and says so.
+
+Command-line check on a recorded real 72-hour forecast (first spot -> last spot):
 
 ```
 node --test router/                  # 15 tests: synthetic winds, real coastline, real forecast
@@ -317,7 +344,7 @@ node router/demo.js                  # writes router/out/demo_route.geojson (bot
 python3 router/fetch_grid_fixture.py # record a fresh forecast grid for the next days
 ```
 
-Known limits: no currents or tides; islets smaller than the coastline's resolution (~0.3 nm)
+Known limitations: advisory only; no currents or tides; islets smaller than the coastline's resolution (~0.3 nm)
 are unknown to it; the route can only be as good as the forecast.
 
 ## Tests

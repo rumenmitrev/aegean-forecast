@@ -202,10 +202,12 @@ def snapshot_seed(tree, seed_name):
             shutil.copytree(tree / d, dest / d)
 
 
-def replay_one(name, out_root, make_seed=False):
+def replay_one(name, out_root, make_seed=False, keep_tree=None):
     with tempfile.TemporaryDirectory(prefix=f"golden-{name}-") as w:
         tree, art = run_scenario(name, "replay", pathlib.Path(w))
         capture(tree, art, pathlib.Path(out_root) / name)
+        if keep_tree:  # debugging aid: keep the built tree (site/, dashboard.html ...) -- no effect on captures
+            shutil.copytree(tree, pathlib.Path(keep_tree) / name, dirs_exist_ok=True)
         if make_seed and SCENARIOS[name].get("make_seed"):
             snapshot_seed(tree, SCENARIOS[name]["make_seed"])
         return art["code"]
@@ -244,6 +246,7 @@ def main(argv=None):
                    help="replay from the existing cassette; hit the live network only for requests "
                         "it lacks and append those (existing recorded responses are kept)")
     p = sub.add_parser("replay"); p.add_argument("scenarios", nargs="*"); p.add_argument("--out")
+    p.add_argument("--keep-tree", help="also copy each scenario's built tree to DIR/<scenario>")
     sub.add_parser("bless")
     args = ap.parse_args(argv)
 
@@ -273,7 +276,7 @@ def main(argv=None):
     elif args.cmd == "replay":
         out = pathlib.Path(args.out) if args.out else pathlib.Path(tempfile.mkdtemp(prefix="golden-out-"))
         for n in args.scenarios or list(SCENARIOS):
-            code = replay_one(n, out)
+            code = replay_one(n, out, keep_tree=args.keep_tree)
             print(f"{n}: exit {code} -> {out / n}")
     elif args.cmd == "bless":
         for n in SCENARIOS:  # full_first first: it produces the seed for full_second

@@ -25,6 +25,8 @@
     --status-good:    #0ca30c;
     --map-sea:        #c2d4d8;
     --map-land:       #ebe4d3;
+    --route-sail:     #c2410c;
+    --route-motor:    #6d28d9;
     /* --place-N (N = 1..however many spots there are) are set by JS
        (applyPlacePalette(), from PALETTE_LIGHT/PALETTE_DARK below), not
        hardcoded here -- so adding a spot needs no CSS edit, up to the
@@ -48,6 +50,8 @@
       --status-good:    #0ca30c;
       --map-sea:        #12232b;
       --map-land:       #2b2a25;
+      --route-sail:     #fb923c;
+      --route-motor:    #c4b5fd;
     }
   }
   :root[data-theme="dark"] {
@@ -65,6 +69,8 @@
     --status-good:    #0ca30c;
     --map-sea:        #12232b;
     --map-land:       #2b2a25;
+    --route-sail:     #fb923c;
+    --route-motor:    #c4b5fd;
   }
 
   * { box-sizing: border-box; }
@@ -131,6 +137,67 @@
                         border: 1px solid var(--border); background: var(--surface-card); color: var(--ink-secondary); }
   @media (max-width: 480px) {
     .map-scale text, .map-measure-text { font-size: 15px; stroke-width: 4; }
+  }
+
+  /* Weather routing panel (inside the map card) */
+  .map-card { position: relative; }
+  .map-mode { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .map-mode button { border: 0; border-radius: 0; padding: 2px 10px; }
+  .map-mode button + button { border-left: 1px solid var(--border); }
+  .map-mode button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .route-line { fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .route-line.sail { stroke: var(--route-sail); }
+  .route-line.motor { stroke: var(--route-motor); stroke-dasharray: 5 3; }
+  .route-tick { stroke-width: 1; pointer-events: none; }
+  .route-tick.sail { stroke: var(--route-sail); } .route-tick.motor { stroke: var(--route-motor); }
+  .route-stop { fill: var(--surface-card); stroke: var(--ink-primary); stroke-width: 1.2; pointer-events: none; }
+  .route-end { stroke: var(--ink-primary); stroke-width: 1.2; pointer-events: none; }
+  .route-end-text { font: 700 7px "Public Sans", sans-serif; fill: var(--ink-primary); pointer-events: none;
+                    text-anchor: middle; dominant-baseline: central; }
+  .route-hover { fill: none; stroke: var(--ink-primary); stroke-width: 1.4; pointer-events: none; }
+  .route-tip { position: absolute; z-index: 20; pointer-events: none; background: var(--surface-card);
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.45;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.22); max-width: 260px; }
+  .route-tip b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; }
+  .routing { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-secondary); }
+  .routing h3 { margin: 0; font-size: 19px; font-weight: 700; font-family: "Barlow Condensed", sans-serif; color: var(--ink-primary); }
+  .routing .rt-sub { margin: 3px 0 10px; color: var(--ink-muted); font-size: 12.5px; }
+  .routing .rt-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-end; margin: 8px 0; }
+  .routing label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--ink-muted); font-weight: 600; }
+  .routing select, .routing input[type=date] { background: var(--surface-page); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--ink-primary); font-size: 13px; padding: 5px 8px; font-family: inherit; }
+  .routing .rt-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .routing .rt-seg button { font: inherit; font-size: 12.5px; padding: 5px 12px; border: 0; cursor: pointer;
+    background: var(--surface-card); color: var(--ink-secondary); }
+  .routing .rt-seg button + button { border-left: 1px solid var(--border); }
+  .routing .rt-seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .routing .rt-btn { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface-card); color: var(--ink-secondary); }
+  .routing .rt-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .routing .rt-btn:disabled { opacity: .45; cursor: default; }
+  .routing .rt-stops { margin: 4px 0 0; padding-left: 20px; font-size: 12.5px; }
+  .routing .rt-status { min-height: 18px; margin: 6px 0; font-size: 12.5px; }
+  .routing .rt-status.err { color: #c0391a; font-weight: 600; }
+  .routing .rt-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0; font-size: 12px; }
+  .routing .rt-legend svg { vertical-align: middle; margin-right: 5px; width: 30px; height: 10px; display: inline-block; }
+  .routing .rt-cmp { margin: 8px 0; padding: 8px 10px; background: var(--accent-wash); border-radius: 6px; color: var(--ink-primary); }
+  .routing .rt-leg-title { margin: 14px 0 4px; font-weight: 700; color: var(--ink-primary); font-size: 13.5px; }
+  .routing table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .routing th { text-align: left; color: var(--ink-muted); font-weight: 500; font-size: 11px; text-transform: uppercase;
+    letter-spacing: .04em; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--border); }
+  .routing td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--gridline); color: var(--ink-primary);
+    font-family: "IBM Plex Mono", ui-monospace, monospace; vertical-align: top; }
+  .routing td:first-child { font-family: inherit; color: var(--ink-secondary); white-space: nowrap; }
+  .routing .rt-warn { color: #c0391a; font-family: "Public Sans", sans-serif; font-weight: 600; }
+  :root[data-theme="dark"] .routing .rt-warn { color: #e8a162; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .routing .rt-warn { color: #e8a162; } }
+  .routing details { margin: 6px 0; }
+  .routing summary { cursor: pointer; font-size: 12.5px; color: var(--accent); }
+  .routing .rt-hourly { overflow-x: auto; }
+  @media (max-width: 480px) {
+    .route-line { stroke-width: 3.2; } .route-tick { stroke-width: 1.8; } .route-end-text { font-size: 12px; }
+    .routing td, .routing th { padding-right: 5px; font-size: 11.5px; }
   }
   .map-coast { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-linejoin: round; }
   .map-pin { stroke: var(--surface-card); stroke-width: 0.75; }
@@ -627,6 +694,10 @@ __DASHBOARD_DATA_JSON__
 __COASTLINE_DATA_JSON__
 </script>
 
+<!-- The weather router (router/router.js), inlined by write_dashboard() in place of the
+     placeholder below; also read back as text to build the routing Web Worker. -->
+<script id="router-src">/*__ROUTER_JS__*/</script>
+
 <script>
 (function () {
   "use strict";
@@ -808,7 +879,7 @@ __COASTLINE_DATA_JSON__
 
   function buildMap() {
     const card = document.getElementById("map-card");
-    if (!COASTLINE) return; // stays hidden -- new area, fetch_coastline.py not run yet
+    if (!COASTLINE) return null; // stays hidden -- new area, fetch_coastline.py not run yet
 
     const [minlon, minlat, maxlon, maxlat] = COASTLINE.bbox;
     const W = 640;
@@ -921,7 +992,30 @@ __COASTLINE_DATA_JSON__
     const info = document.createElement("span");
     const clear = document.createElement("button");
     clear.type = "button"; clear.textContent = "Clear"; clear.hidden = true;
-    readout.append(info, clear);
+    // Click mode: "measure" (distance tool) or "route" (pick start/end for the
+    // weather router). The switch stays hidden unless the routing panel enables it.
+    const api = { mode: "measure", svg, x, y, W, H, onClick: null, onMove: null, snapTargets: [], layerAnchor: null };
+    const modeBox = document.createElement("span");
+    modeBox.className = "map-mode"; modeBox.hidden = true;
+    const modeBtns = {};
+    [["measure", "Measure"], ["route", "Route"]].forEach(([m, label]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", String(m === "measure"));
+      b.addEventListener("click", () => api.setMode(m));
+      modeBtns[m] = b; modeBox.appendChild(b);
+    });
+    const hint = document.createElement("span");
+    hint.hidden = true;
+    api.hintEl = hint;
+    api.setMode = m => {
+      api.mode = m;
+      Object.keys(modeBtns).forEach(k => modeBtns[k].setAttribute("aria-pressed", String(k === m)));
+      measureLayer.style.display = m === "measure" ? "" : "none";
+      info.hidden = m !== "measure"; hint.hidden = m === "measure";
+      clear.hidden = m !== "measure" || pts.length === 0;
+    };
+    api.showModeSwitch = () => { modeBox.hidden = false; };
+    readout.append(modeBox, info, hint, clear);
     const pinXY = PLACES.filter(p => COASTLINE.pins[p]).map(p => {
       const [lat, lon] = COASTLINE.pins[p]; return { lat, lon, px: x(lon), py: y(lat) };
     });
@@ -948,7 +1042,7 @@ __COASTLINE_DATA_JSON__
         t.textContent = `${d.toFixed(1)} nm`;
         measureLayer.appendChild(t);
       });
-      clear.hidden = pts.length === 0;
+      clear.hidden = pts.length === 0 || api.mode !== "measure";
       if (!pts.length) {
         info.textContent = "Click the map to measure distances (points snap to the spots).";
       } else if (pts.length === 1) {
@@ -966,15 +1060,28 @@ __COASTLINE_DATA_JSON__
       const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
       const snapR = PIN_R * 3;                                 // generous target on phones too
       const near = pinXY.find(p => Math.hypot(p.px - pt.x, p.py - pt.y) <= snapR);
-      pts.push(near ? { lat: near.lat, lon: near.lon } : { lat: unitLat(pt.y), lon: unitLon(pt.x) });
+      const geo = near ? { lat: near.lat, lon: near.lon } : { lat: unitLat(pt.y), lon: unitLon(pt.x) };
+      if (api.onClick && api.onClick(pt, geo, !!near, ev)) return;   // routing panel handled it
+      if (api.mode !== "measure") return;
+      pts.push(geo);
       drawMeasure();
     });
+    svg.addEventListener("pointermove", ev => {
+      if (!api.onMove) return;
+      const m = svg.getScreenCTM();
+      if (m) api.onMove(new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()), ev);
+    });
+    svg.addEventListener("pointerleave", () => { if (api.onMove) api.onMove(null); });
+    api.unitLat = unitLat; api.unitLon = unitLon; api.PIN_SNAP = PIN_R * 3;
+    api.pinXY = pinXY; api.measureLayer = measureLayer;
     clear.addEventListener("click", () => { pts.length = 0; drawMeasure(); });
     drawMeasure();
 
     card.appendChild(svg);
     card.appendChild(readout);
     card.hidden = false;
+    api.card = card;
+    return api;
   }
 
   function buildStatusStrip() {
@@ -2476,10 +2583,478 @@ __COASTLINE_DATA_JSON__
     return card;
   }
 
+  // ─── Weather routing (router/router.js inlined above; see README) ───────────
+
+  // Runs inside a Web Worker (source = router + this function) or, if Workers
+  // are unavailable, in the page itself -- same code either way.
+  function routerTaskMain(scope) {
+    var field = null, land = null;
+    scope.onmessage = function (e) {
+      var m = e.data;
+      try {
+        if (m.type === "init") {
+          field = Router.makeGridField(m.grid);
+          land = Router.makeLandMask(m.coast, m.clearanceNm, 0.005);
+          scope.postMessage({ id: m.id, ok: true, tStartMs: field.tStartMs, tEndMs: field.tEndMs });
+        } else if (m.type === "plan") {
+          var o = { stops: m.stops, field: field, boat: m.boat, settings: m.settings, land: land, mode: "both",
+                    departHours: m.departHours, tz: m.tz };
+          scope.postMessage({ id: m.id, ok: true, result: Router.compareLoopDirections(o) });
+        }
+      } catch (err) {
+        scope.postMessage({ id: m.id, ok: false, message: String((err && err.message) || err) });
+      }
+    };
+  }
+
+  function buildRouting(mapApi) {
+    const R = DATA.routing;
+    if (!mapApi || !R || typeof Router === "undefined") return;     // older payload / no coastline / no router
+    const card = mapApi.card;
+    const TZ = DATA.timezone || "UTC";
+    const boat = R.boat || {};
+    const panel = document.createElement("div");
+    panel.className = "routing";
+    card.appendChild(panel);
+
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+    CARD_HELP.routing = {
+      title: "Weather routing",
+      paras: [
+        "Advisory only, not for navigation. It finds the fastest sea-only course on the most-probable wind grid (a blend of the last forecast runs of several models), using an isochrone method: every half hour it works out where the boat could be, then keeps the furthest-advanced positions.",
+        "Boat: " + (boat.name || "the polar from area.json") + ". Speed comes from the boat's polar (area.json \"routing\" block) scaled by its cruising efficiency, and is reduced a little when sailing upwind into waves.",
+        "Two answers are drawn: sail-only (solid line) and motor-sailing (dashed line), where the engine is switched on whenever sailing would be slower than " + (boat.motor_when_sail_below_kn != null ? boat.motor_when_sail_below_kn + " kn" : "the configured threshold") + ".",
+        "The route keeps at least " + (R.settings && R.settings.land_clearance_nm != null ? R.settings.land_clearance_nm : "a safe") + " nm off the coast (except next to the start, the end and the stops) and never crosses land. Small rocks and islets below the coastline's resolution are not known to it, and currents are ignored.",
+        "Departure: pick a date and hour, or \"Best of 06/08/10/12\" to try those hours and keep the fastest. If wind, gusts or waves exceed your limits (area.json) on part of a route, the table says \"wait or reconsider\" with the numbers; the route is still drawn so you can see it.",
+        "For a circular trip it also compares clockwise against anticlockwise."
+      ]
+    };
+
+    const head = mk("div", "card-title-row");
+    head.appendChild(mk("h3", null, "Weather routing \u2014 advisory, not for navigation"));
+    head.appendChild(makeInfoBtn("routing"));
+    panel.appendChild(head);
+
+    if (!R.grid) {
+      panel.appendChild(mk("p", "rt-sub", R.gridNote || "Routing wind grid not available this run."));
+      return;
+    }
+
+    const fmtDay = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" });
+    const fmtHM = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    const fmtISO = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+    const T = ms => fmtDay.format(ms) + " " + fmtHM.format(ms);
+    const HM = ms => fmtHM.format(ms);
+    const dur = min => { const m = Math.round(min); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") + " min"; };
+    const hrs = min => (min / 60).toFixed(1).replace(/\.0$/, "");
+    const pos = (lat, lon) => Math.abs(lat).toFixed(2) + "\u00b0" + (lat >= 0 ? "N" : "S") + " " + Math.abs(lon).toFixed(2) + "\u00b0" + (lon >= 0 ? "E" : "W");
+    const hdg3 = h => String(Math.round(h) % 360).padStart(3, "0") + "\u00b0";
+
+    const gridStartMs = Router.parseUtc(R.grid.start), gridEndMs = Router.parseUtc(R.grid.end);
+    panel.appendChild(mk("p", "rt-sub", "Fastest sea-only course on the most-probable wind grid \u00b7 boat: " + (boat.name || "polar from area.json") +
+      " \u00b7 grid " + T(gridStartMs) + " \u2192 " + T(gridEndMs) + " local (" + TZ + ")"));
+
+    // ── Controls ──
+    let source = "stops";                                         // "stops" | "two"
+    const twoPts = [];                                             // [{lat, lon, name}]
+    const srcRow = mk("div", "rt-row");
+    const seg = mk("span", "rt-seg");
+    const segBtns = {};
+    [["stops", "Planned stops"], ["two", "Two points"]].forEach(([k, label]) => {
+      const b = mk("button", null, label); b.type = "button";
+      b.addEventListener("click", () => setSource(k));
+      segBtns[k] = b; seg.appendChild(b);
+    });
+    srcRow.appendChild(seg);
+    panel.appendChild(srcRow);
+    const srcInfo = mk("div", "rt-stops-wrap");
+    panel.appendChild(srcInfo);
+
+    const ctrl = mk("div", "rt-row");
+    const dateIn = document.createElement("input"); dateIn.type = "date";
+    dateIn.min = fmtISO.format(gridStartMs); dateIn.max = fmtISO.format(gridEndMs);
+    const firstDepart = R.stops[0] && /^\d{4}-\d\d-\d\d/.test(R.stops[0].depart || "") ? R.stops[0].depart.slice(0, 10) : null;
+    dateIn.value = firstDepart && firstDepart >= dateIn.min && firstDepart <= dateIn.max ? firstDepart : dateIn.min;
+    const hourSel = document.createElement("select");
+    const BEST = [6, 8, 10, 12];
+    hourSel.appendChild(new Option("Best of 06/08/10/12", "best"));
+    for (let h = 0; h < 24; h++) hourSel.appendChild(new Option(String(h).padStart(2, "0") + ":00", String(h)));
+    const lab = (t, input) => { const l = mk("label", null, t); l.appendChild(input); return l; };
+    const planBtn = mk("button", "rt-btn primary", "Plan route"); planBtn.type = "button";
+    const clearBtn = mk("button", "rt-btn", "Clear route"); clearBtn.type = "button"; clearBtn.hidden = true;
+    ctrl.append(lab("Departure date (" + TZ.split("/").pop().replace("_", " ") + ")", dateIn), lab("Hour", hourSel), planBtn, clearBtn);
+    panel.appendChild(ctrl);
+    const status = mk("div", "rt-status");
+    panel.appendChild(status);
+    const legend = mk("div", "rt-legend"); legend.hidden = true;
+    const legItem = (cls, label) => {
+      const sp = mk("span");
+      const s = el("svg", { width: 30, height: 10, viewBox: "0 0 30 10" });
+      s.appendChild(el("line", { x1: 1, y1: 5, x2: 29, y2: 5, stroke: "var(--route-" + cls + ")", "stroke-width": 2.5,
+                                  "stroke-dasharray": cls === "motor" ? "6 4" : "none", "stroke-linecap": "round" }));
+      sp.append(s, label); return sp;
+    };
+    legend.append(legItem("sail", "Sail-only"), legItem("motor", "Motor-sailing (engine when sailing is too slow)"),
+                  mk("span", null, "ticks = hours on the water \u00b7 hover or tap a line for details"));
+    panel.appendChild(legend);
+    const out = mk("div", "rt-out");
+    panel.appendChild(out);
+
+    function setStatus(t, err) { status.textContent = t || ""; status.className = "rt-status" + (err ? " err" : ""); }
+
+    // ── Map layer ──
+    const layer = el("g", {});
+    mapApi.svg.appendChild(layer);
+    const pickLayer = el("g", {});
+    mapApi.svg.appendChild(pickLayer);
+    const hoverMark = el("circle", { r: 3.6, class: "route-hover" }); hoverMark.style.display = "none";
+    mapApi.svg.appendChild(hoverMark);
+    const tip = mk("div", "route-tip"); tip.hidden = true; card.appendChild(tip);
+    let flat = [];                                                 // hover/tap targets {x, y, p, modeName}
+    const snapList = () => (source === "stops" ? R.stops : []).concat(mapApi.pinXY).map(s => ({ lat: s.lat, lon: s.lon, name: s.name || null }));
+
+    function setSource(k) {
+      source = k;
+      Object.keys(segBtns).forEach(q => segBtns[q].setAttribute("aria-pressed", String(q === k)));
+      srcInfo.replaceChildren();
+      if (k === "stops") {
+        const ol = mk("ol", "rt-stops");
+        R.stops.forEach(s => ol.appendChild(mk("li", null, s.name)));
+        srcInfo.appendChild(ol);
+        if (R.circular) srcInfo.appendChild(mk("div", "rt-sub", "Circular route \u2014 clockwise and anticlockwise are compared."));
+        mapApi.hintEl.textContent = "Route mode is for \u201cTwo points\u201d: switch the source above.";
+      } else {
+        mapApi.setMode("route");
+        refreshTwo();
+      }
+      drawPicks();
+    }
+    function refreshTwo() {
+      const d = twoPts.map((p, i) => (i ? "End" : "Start") + ": " + p.name).join(" \u00b7 ");
+      srcInfo.replaceChildren(mk("div", "rt-sub", d || "Click the map to set the start, then the end (points snap to spots and stops within ~1 nm; pick sea, not land)."));
+      mapApi.hintEl.textContent = twoPts.length === 0 ? "Click the start point\u2026" : twoPts.length === 1 ? "Click the end point\u2026" : "Click again to start over.";
+    }
+    function endMarker(parent, lat, lon, isEnd) {
+      const cx = mapApi.x(lon).toFixed(1), cy = mapApi.y(lat).toFixed(1);
+      parent.appendChild(el("circle", { cx, cy, r: 5, class: "route-end", fill: isEnd ? "#ef4444" : "#22c55e" }));
+      const t = el("text", { x: cx, y: cy, class: "route-end-text" }); t.textContent = isEnd ? "E" : "S"; parent.appendChild(t);
+    }
+    function drawPicks() {
+      pickLayer.replaceChildren();
+      if (source === "two" && !view) twoPts.forEach((p, i) => endMarker(pickLayer, p.lat, p.lon, i === 1));
+    }
+
+    // ── Map interaction: route picks, track tooltips ──
+    function nearestTrackPoint(pt, maxD) {
+      let best = null, bd = maxD;
+      for (const f of flat) { const d = Math.hypot(f.x - pt.x, f.y - pt.y); if (d < bd) { bd = d; best = f; } }
+      return best;
+    }
+    function showTip(f, ev) {
+      const p = f.p;
+      tip.replaceChildren();
+      const row = (k, v) => { const d = mk("div"); d.append(k + " ", mk("b", null, v)); tip.appendChild(d); };
+      const h = mk("div"); h.appendChild(mk("b", null, f.modeName + " \u00b7 " + T(p.tMs))); tip.appendChild(h);
+      row("Position", pos(p.lat, p.lon));
+      row("Heading", hdg3(p.heading) + " \u00b7 " + p.speed.toFixed(1) + " kn \u00b7 " + (p.mode === "motor" ? "motoring" : "sailing"));
+      row("Wind", Math.round(p.tws) + " kt from " + hdg3(p.twd) + (p.gust != null ? " (gust " + Math.round(p.gust) + ")" : ""));
+      row("TWA", Math.round(p.twa) + "\u00b0 " + (p.side === "P" ? "port" : "starboard") + " \u00b7 " + p.pointOfSail);
+      if (p.hs != null) row("Waves", "Hs " + p.hs.toFixed(1) + " m");
+      tip.hidden = false;
+      const cr = card.getBoundingClientRect();
+      let left = ev.clientX - cr.left + 14, top = ev.clientY - cr.top + 14;
+      left = Math.min(left, cr.width - tip.offsetWidth - 6); if (left < 6) left = 6;
+      if (top + tip.offsetHeight > cr.height - 4) top = ev.clientY - cr.top - tip.offsetHeight - 14;
+      tip.style.left = left + "px"; tip.style.top = Math.max(top, 4) + "px";
+      hoverMark.setAttribute("cx", f.x.toFixed(1)); hoverMark.setAttribute("cy", f.y.toFixed(1)); hoverMark.style.display = "";
+    }
+    function hideTip() { tip.hidden = true; hoverMark.style.display = "none"; }
+    mapApi.onMove = (pt, ev) => {
+      if (!pt) { hideTip(); return; }
+      if (ev.pointerType === "touch") return;
+      const f = flat.length ? nearestTrackPoint(pt, 6) : null;
+      if (f) showTip(f, ev); else hideTip();
+    };
+    mapApi.onClick = (pt, geo, snapped, ev) => {
+      const f = flat.length ? nearestTrackPoint(pt, 6) : null;
+      if (f) { showTip(f, ev); return true; }
+      hideTip();
+      if (mapApi.mode !== "route") return false;
+      if (source !== "two") { setStatus("Switch the source to \u201cTwo points\u201d to pick points on the map."); return true; }
+      let p = { lat: geo.lat, lon: geo.lon, name: null };
+      const near = snapList().filter(s => Router.dist(s.lat, s.lon, geo.lat, geo.lon) <= 1)
+        .sort((a, b) => Router.dist(a.lat, a.lon, geo.lat, geo.lon) - Router.dist(b.lat, b.lon, geo.lat, geo.lon))[0];
+      if (near) p = { lat: near.lat, lon: near.lon, name: near.name };
+      if (!p.name) {
+        const spot = Object.keys(COASTLINE.pins).find(k => Router.dist(COASTLINE.pins[k][0], COASTLINE.pins[k][1], p.lat, p.lon) < 0.05);
+        p.name = spot ? (DATA.labels[spot] ? DATA.labels[spot].short : spot) : pos(p.lat, p.lon);
+      }
+      if (view) clearRoute();
+      if (twoPts.length >= 2) twoPts.length = 0;
+      twoPts.push(p);
+      setStatus("");
+      refreshTwo(); drawPicks();
+      return true;
+    };
+
+    // ── Compute backend: Web Worker from a Blob of the router source, else main thread ──
+    const routerSrc = document.getElementById("router-src").textContent;
+    let backend = null, callId = 0;
+    function makeBackend(forceMain) {
+      const pending = new Map();
+      const done = e => { const m = e.data, p = pending.get(m.id); if (p) { pending.delete(m.id); m.ok ? p.res(m) : p.rej(new Error(m.message)); } };
+      let worker = null, local = null;
+      if (!forceMain) {
+        try {
+          const src = routerSrc + "\n;(" + routerTaskMain.toString() + ")(self);";
+          worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+          worker.onmessage = done;
+          worker.onerror = ev => { const err = new Error("worker failed: " + (ev.message || "error")); err.workerFailed = true; pending.forEach(p => p.rej(err)); pending.clear(); };
+        } catch (err) { worker = null; }
+      }
+      function viaMain(msg) {
+        if (!local) { local = { postMessage: m => setTimeout(() => done({ data: m }), 0) }; routerTaskMain(local); }
+        setTimeout(() => local.onmessage({ data: msg }), 20);        // let the UI paint the status first
+      }
+      return {
+        usesWorker: !!worker,
+        call(msg) {
+          const id = ++callId; msg.id = id;
+          return new Promise((res, rej) => { pending.set(id, { res, rej }); worker ? worker.postMessage(msg) : viaMain(msg); });
+        }
+      };
+    }
+
+    let ready = null, gridCache = null;                            // grid + field/land are built once and cached
+    async function loadGrid() {
+      const url = new URL(R.grid.url, location.href); url.searchParams.set("v", DATA.runStamp || "");
+      let resp;
+      try { resp = await fetch(url); } catch (e) { throw new Error("Could not load the wind grid (" + e.message + "). Open the page over http(s), not from a file."); }
+      if (!resp.ok) throw new Error("Could not load the wind grid (HTTP " + resp.status + ").");
+      const total = +resp.headers.get("content-length") || 0;
+      if (!resp.body || !resp.body.getReader) return resp.json();
+      const rd = resp.body.getReader(), chunks = []; let got = 0;
+      for (;;) {
+        const { done, value } = await rd.read(); if (done) break;
+        chunks.push(value); got += value.length;
+        setStatus("Loading wind grid\u2026 " + (got / 1e6).toFixed(1) + (total ? " / " + (total / 1e6).toFixed(1) : "") + " MB");
+      }
+      const all = new Uint8Array(got); let o = 0; chunks.forEach(c => { all.set(c, o); o += c.length; });
+      return JSON.parse(new TextDecoder().decode(all));
+    }
+    function initMsg() {
+      return { type: "init", grid: gridCache, coast: { bbox: COASTLINE.bbox, land: COASTLINE.land || [] },
+               clearanceNm: R.settings && R.settings.land_clearance_nm != null ? R.settings.land_clearance_nm : 0.5 };
+    }
+    function ensureReady() {
+      if (ready) return ready;
+      ready = (async () => {
+        if (!gridCache) gridCache = await loadGrid();
+        setStatus("Preparing land mask\u2026");
+        backend = makeBackend(false);
+        try { return await backend.call(initMsg()); }
+        catch (e) {
+          if (!backend.usesWorker) throw e;
+          backend = makeBackend(true);                               // worker unusable -> same work in the page
+          return await backend.call(initMsg());
+        }
+      })();
+      ready.catch(() => { ready = null; });                          // allow a retry
+      return ready;
+    }
+
+    // ── Plan ──
+    let view = null;                                               // last result + chosen direction
+    async function plan() {
+      let stops;
+      if (source === "stops") stops = R.stops.map(s => Object.assign({}, s));
+      else {
+        if (twoPts.length < 2) { setStatus("Pick a start and an end point on the map first.", true); return; }
+        stops = twoPts.map(p => ({ name: p.name, lat: p.lat, lon: p.lon }));
+      }
+      if (!dateIn.value) { setStatus("Pick a departure date.", true); return; }
+      stops[0].depart = dateIn.value;
+      const hours = hourSel.value === "best" ? BEST : [+hourSel.value];
+      planBtn.disabled = true; clearRoute(true);
+      try {
+        await ensureReady();
+        setStatus("Computing the route\u2026");
+        const t0 = performance.now();
+        const msg = () => ({ type: "plan", stops, departHours: hours, tz: TZ, boat: R.boat, settings: Object.assign({}, R.settings, { limits: R.limits }) });
+        let r;
+        try { r = await backend.call(msg()); }
+        catch (e) {
+          if (!backend.usesWorker || !e.workerFailed) throw e;
+          backend = makeBackend(true); await backend.call(initMsg()); r = await backend.call(msg());
+        }
+        view = { res: r.result, stops, dir: "forward" };
+        const cmp = r.result.comparison;
+        if (cmp && cmp.sail && cmp.sail.faster === "reverse") view.dir = "reverse";
+        setStatus(""); render();
+        console.debug("route computed in " + Math.round(performance.now() - t0) + " ms" + (backend.usesWorker ? " (worker)" : " (main thread)"));
+      } catch (e) {
+        setStatus(e.message || String(e), true);
+      } finally { planBtn.disabled = false; }
+    }
+    planBtn.addEventListener("click", plan);
+    function clearRoute(keepStatus) {
+      view = null; flat = []; layer.replaceChildren(); out.replaceChildren(); legend.hidden = true; clearBtn.hidden = true; hideTip();
+      if (!keepStatus) setStatus("");
+      drawPicks();
+    }
+    clearBtn.addEventListener("click", () => { clearRoute(); });
+
+    // ── Rendering ──
+    const isCW = stops => { let a = 0; for (let i = 0; i < stops.length; i++) { const p = stops[i], q = stops[(i + 1) % stops.length]; a += p.lon * q.lat - q.lon * p.lat; } return a < 0; };
+    function warnText(o) {
+      const h = " for " + hrs(o.minutes) + " h" + (o.firstTMs != null ? " from " + HM(o.firstTMs) : "");
+      if (o.kind === "wind") return "wait or reconsider: wind up to " + Math.round(o.max) + " kt" + h + " (limit " + o.limit + ")";
+      if (o.kind === "gust") return "wait or reconsider: gusts up to " + Math.round(o.max) + " kt" + h + " (limit " + o.limit + ")";
+      return "wait or reconsider: waves up to " + o.max.toFixed(1) + " m Hs" + h + " (limit " + o.limit + ")";
+    }
+    const MODES = [["sail", "Sail-only"], ["motor", "Motor-sailing"]];
+
+    function render() {
+      const res = view.res, isRev = view.dir === "reverse";
+      const shown = isRev ? res.reverse : res.forward;
+      const stops = isRev ? res.reverseStops : view.stops;
+      out.replaceChildren(); layer.replaceChildren(); flat = []; pickLayer.replaceChildren();
+      legend.hidden = false; clearBtn.hidden = false;
+
+      // clockwise vs anticlockwise
+      if (res.loop && res.reversible) {
+        const fwdName = isCW(view.stops) ? "clockwise" : "anticlockwise", revName = fwdName === "clockwise" ? "anticlockwise" : "clockwise";
+        const parts = MODES.map(([k, label]) => {
+          const c = res.comparison[k];
+          if (!c || !c.faster) return label + ": no complete route in one direction";
+          if (c.faster === "equal") return label + ": both directions take the same time";
+          const fast = c.faster === "forward" ? fwdName : revName;
+          return label + ": " + fast + " is faster by " + dur(Math.abs(c.deltaMin)) + " (" + dur(Math.min(c.forwardMin, c.reverseMin)) + " vs " + dur(Math.max(c.forwardMin, c.reverseMin)) + ")";
+        });
+        const box = mk("div", "rt-cmp");
+        box.appendChild(mk("div", null, "Clockwise vs anticlockwise \u2014 " + parts.join(" \u00b7 ")));
+        const sw = mk("span", "rt-seg"); sw.style.marginTop = "6px";
+        [["forward", fwdName + " (as planned)"], ["reverse", revName]].forEach(([k, label]) => {
+          const b = mk("button", null, "Show " + label); b.type = "button"; b.setAttribute("aria-pressed", String(view.dir === k));
+          b.addEventListener("click", () => { view.dir = k; render(); }); sw.appendChild(b);
+        });
+        box.appendChild(sw); out.appendChild(box);
+      }
+
+      // map drawing
+      MODES.forEach(([k, label]) => {
+        const r = shown[k]; if (!r) return;
+        r.legs.forEach(leg => {
+          const tr = leg.route && leg.route.track; if (!tr || tr.length < 2) return;
+          layer.appendChild(el("polyline", { class: "route-line " + k, points: tr.map(p => mapApi.x(p.lon).toFixed(1) + "," + mapApi.y(p.lat).toFixed(1)).join(" ") }));
+          const t0 = tr[0].tMs, totalH = (tr[tr.length - 1].tMs - t0) / 3600000, every = Math.max(1, Math.ceil(totalH / 14));
+          tr.forEach((p, i) => {
+            const x = mapApi.x(p.lon), y = mapApi.y(p.lat);
+            flat.push({ x, y, p, modeName: label });
+            const h = (p.tMs - t0) / 3600000;
+            if (i > 0 && i < tr.length - 1 && Math.abs(h - Math.round(h)) < 1e-6 && Math.round(h) % every === 0) {
+              // tick perpendicular to the heading (screen: east = +x, north = -y)
+              const a = (p.heading || 0) * Math.PI / 180, nx = Math.cos(a), ny = Math.sin(a), L = 2.6;
+              layer.appendChild(el("line", { class: "route-tick " + k, x1: (x - nx * L).toFixed(1), y1: (y - ny * L).toFixed(1), x2: (x + nx * L).toFixed(1), y2: (y + ny * L).toFixed(1) }));
+            }
+          });
+        });
+      });
+      stops.forEach((s, i) => {
+        if (i === 0 || i === stops.length - 1) { endMarker(layer, s.lat, s.lon, i > 0); return; }
+        layer.appendChild(el("circle", { cx: mapApi.x(s.lon).toFixed(1), cy: mapApi.y(s.lat).toFixed(1), r: 2.8, class: "route-stop" }));
+      });
+
+      // tables
+      MODES.forEach(([k, label]) => {
+        const r = shown[k];
+        if (r && r.ok) return;
+        const leg = r && r.legs.find(l => !l.route.ok);
+        out.appendChild(mk("div", "rt-status err", label + ": no route \u2014 " + ((leg && leg.route.reason) || "no complete route") + "."));
+      });
+      const nLegs = Math.max(...MODES.map(([k]) => (shown[k] ? shown[k].legs.length : 0)));
+      for (let i = 0; i < nLegs; i++) {
+        const lg = MODES.map(([k]) => shown[k] && shown[k].legs[i]);
+        const ref = lg.find(Boolean); if (!ref) continue;
+        const routes = lg.map(l => (l && l.route && l.route.ok) ? l.route : null);
+        if (!routes[0] && !routes[1]) continue;
+        out.appendChild(mk("div", "rt-leg-title", (nLegs > 1 ? "Leg " + (i + 1) + ": " : "") + ref.from.name + " \u2192 " + ref.to.name));
+        const rowsDef = [
+          ["Depart", r => T(r.departMs)], ["ETA", r => T(r.arriveMs)], ["Duration", r => dur(r.durationMin)],
+          ["Distance", r => r.distanceNm.toFixed(1) + " nm"], ["Tacks / gybes", r => String(r.tacks)],
+          ["Motor hours", r => hrs(r.motorMin) + " h"],
+          ["Max wind / gust", r => Math.round(Math.max(...r.track.map(p => p.tws))) + " / " + Math.round(Math.max(...r.track.map(p => p.gust || 0))) + " kt"],
+          ["Max Hs", r => { const v = r.track.filter(p => p.hs != null).map(p => p.hs); return v.length ? Math.max(...v).toFixed(1) + " m" : "\u2013"; }]
+        ];
+        const table = document.createElement("table");
+        const th = table.createTHead().insertRow(); ["", "Sail-only", "Motor-sailing"].forEach(t => th.appendChild(mk("th", null, t)));
+        const tb = table.createTBody();
+        rowsDef.forEach(([name, fn]) => {
+          const tr = tb.insertRow(); tr.insertCell().textContent = name;
+          routes.forEach(r => { tr.insertCell().textContent = r ? fn(r) : "\u2013"; });
+        });
+        const wr = tb.insertRow(); wr.insertCell().textContent = "Limits";
+        routes.forEach(r => {
+          const c = wr.insertCell();
+          if (!r) { c.textContent = "\u2013"; return; }
+          if (!r.overLimits.length) { c.textContent = "within limits"; return; }
+          r.overLimits.forEach(o => { c.appendChild(mk("div", "rt-warn", warnText(o))); });
+        });
+        out.appendChild(table);
+
+        // hourly detail (built when first opened)
+        const det = document.createElement("details");
+        det.appendChild(mk("summary", null, "Hourly table"));
+        const hw = mk("div", "rt-hourly");
+        det.addEventListener("toggle", () => {
+          if (!det.open || hw.childElementCount) return;
+          MODES.forEach(([k, label], mi) => {
+            const r = routes[mi]; if (!r) return;
+            hw.appendChild(mk("div", "rt-leg-title", label));
+            const t = document.createElement("table");
+            const h = t.createTHead().insertRow();
+            ["Time", "Heading", "Wind", "TWA", "Point of sail", "Speed", "Mode"].forEach(x => h.appendChild(mk("th", null, x)));
+            const b = t.createTBody(), t0 = r.track[0].tMs, lastJ = r.track.length - 1;
+            r.track.forEach((p, j) => {
+              if (j !== lastJ && (p.tMs - t0) % 3600000 !== 0) return;
+              const row = b.insertRow();
+              [T(p.tMs), j === lastJ ? "\u2013" : hdg3(p.heading), Math.round(p.tws) + " kt / " + hdg3(p.twd),
+               Math.round(p.twa) + "\u00b0" + (p.side || ""), p.pointOfSail, j === lastJ ? "\u2013" : p.speed.toFixed(1) + " kn",
+               j === lastJ ? "\u2013" : p.mode === "motor" ? "motor" : "sail"].forEach(x => row.insertCell().textContent = x);
+            });
+            hw.appendChild(t);
+          });
+        });
+        det.appendChild(hw); out.appendChild(det);
+      }
+
+      if (nLegs > 1) {
+        out.appendChild(mk("div", "rt-leg-title", "Totals"));
+        const table = document.createElement("table");
+        const th = table.createTHead().insertRow(); ["", "Sail-only", "Motor-sailing"].forEach(t => th.appendChild(mk("th", null, t)));
+        const tb = table.createTBody();
+        [["Time under way", t => dur(t.durationMin)], ["Elapsed (incl. waits)", t => dur(t.elapsedMin)], ["Distance", t => t.distanceNm.toFixed(1) + " nm"],
+         ["Tacks / gybes", t => String(t.tacks)], ["Motor hours", t => hrs(t.motorMin) + " h"]].forEach(([name, fn]) => {
+          const tr = tb.insertRow(); tr.insertCell().textContent = name;
+          MODES.forEach(([k]) => { tr.insertCell().textContent = shown[k] && shown[k].ok ? fn(shown[k].totals) : "\u2013"; });
+        });
+        out.appendChild(table);
+      }
+      out.appendChild(mk("p", "rt-sub", "Departure options tried per leg: " + (hourSel.value === "best" ? "06/08/10/12 (fastest kept)" : hourSel.value.padStart(2, "0") + ":00") +
+        ". Advisory only \u2014 no currents, no unknown small rocks; check the real conditions before you go."));
+    }
+
+    setSource("stops");
+    mapApi.showModeSwitch();
+    mapApi.setMode("measure");
+  }
+
   buildHeader();
   buildFooter();
   buildSummary();
-  buildMap();
+  const mapApi = buildMap();
+  buildRouting(mapApi);
   buildStatusStrip();
 
   const cardsEl = document.getElementById("cards");

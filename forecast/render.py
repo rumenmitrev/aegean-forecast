@@ -3,7 +3,7 @@ import json
 import pathlib
 
 from forecast.config import (
-    CHARTS_DIR, CHART_PRODUCTS, COASTLINE_JSON, DASHBOARD_OUT, DASHBOARD_TEMPLATE,
+    CHARTS_DIR, CHART_PRODUCTS, COASTLINE_JSON, ROOT, DASHBOARD_OUT, DASHBOARD_TEMPLATE,
     DIR_FLAG_MIN_WIND_KT, EYEBROW, HEADING, MEDIUM_MODELS_LABEL, MEDIUM_MODEL_LABELS,
     OFFICIAL_SOURCES, PAGE_TITLE, POSEIDON_ENABLED, SITE_DIR, SITE_URL, SPOTS,
     SPOT_LABELS, SPREAD_DIR_DEG, SPREAD_WIND_KT, TRIP_END, TRIP_START, TRIP_TZ,
@@ -385,6 +385,8 @@ def write_dashboard(payload):
     html = template.replace("<title>Sailing Forecast</title>", head_tags)
     html = html.replace("__DASHBOARD_DATA_JSON__", json.dumps(payload, ensure_ascii=False))
     html = html.replace("__COASTLINE_DATA_JSON__", coastline)
+    router_js = ROOT / "router" / "router.js"
+    html = html.replace("/*__ROUTER_JS__*/", router_js.read_text(encoding="utf-8") if router_js.exists() else "")
     DASHBOARD_OUT.write_text(html, encoding="utf-8")
     # Separate publish dir with only index.html -- deploying SITE_DIR (not the
     # repo root) keeps runs.csv / the script / the token file off the public site.
