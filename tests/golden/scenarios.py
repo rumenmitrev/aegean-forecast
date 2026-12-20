@@ -2,7 +2,7 @@
 
 Fields
   instant      frozen clock (ISO with offset)
-  area         overrides applied to the real area.json text; "today+N" is
+  area         overrides applied to the real area.json text; "today+N" or "today-N" is
                resolved against the instant's calendar date; numeric values
                (e.g. grid_step_deg) replace the number after the key
   ai_mode_env  value for the AI_MODE env var (None = unset)
@@ -49,4 +49,12 @@ SCENARIOS = {
         ai_mode_env=None, claude_key=True, cassette="full_first", record=False, seed=None,
         inject={"http500_spot": "Kos W (off Kefalos)",
                 "connection_error_hosts": ["charts.ecmwf.int"]}),
+    # Trip already under way (started 2 days ago): window partly in the past, AI must be on.
+    "during_trip": dict(
+        instant=INSTANT, area={"trip_start": "today-2", "trip_end": "today+5", "ai": "auto", "grid_step_deg": 0.5},
+        ai_mode_env=None, claude_key=True, cassette="during_trip", record=True, seed=None),
+    # Trip fully over: must finish cleanly, publish a page, no history saved.
+    "after_trip": dict(
+        instant=INSTANT, area={"trip_start": "today-12", "trip_end": "today-5", "ai": "auto", "grid_step_deg": 0.5},
+        ai_mode_env=None, claude_key=True, cassette="after_trip", record=True, seed=None),
 }

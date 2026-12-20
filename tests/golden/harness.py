@@ -54,8 +54,8 @@ def scenario_area_text(sc):
     today = dt.datetime.fromisoformat(sc["instant"]).date()
 
     def resolve(v):
-        if isinstance(v, str) and v.startswith("today+"):
-            return (today + dt.timedelta(days=int(v[6:]))).isoformat()
+        if isinstance(v, str) and v.startswith(("today+", "today-")):
+            return (today + dt.timedelta(days=int(v[5:]))).isoformat()
         return v
 
     for key, val in sc["area"].items():

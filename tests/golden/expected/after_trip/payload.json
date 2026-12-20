@@ -1,0 +1,549 @@
+{
+  "dates": [
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "runStamp": "2026-12-20T09:30+02:00",
+  "places": [
+    "Kea Channel (Lavrion/Makronisos–Kea)",
+    "Kythnos–Syros (open water)",
+    "Central Cyclades (Syros–Mykonos–Paros basin)",
+    "Tinos–Mykonos strait",
+    "Paros–Naxos channel",
+    "Small Cyclades (Koufonisia–Amorgos)",
+    "Amorgos–Astypalaia crossing (open water)",
+    "Astypalaia (W approach)",
+    "Astypalaia–Kos crossing (open water)",
+    "Kos W (off Kefalos)",
+    "Kos–Nisyros channel (Kos S-coast lee)",
+    "Nisyros–Tilos strait",
+    "Tilos–Symi (open water S of Datça)",
+    "Symi E (Gialos approach)",
+    "Rhodes Strait (N tip)"
+  ],
+  "tiers": [
+    {
+      "name": "EC46 extended range",
+      "state": "pending",
+      "note": "opens ~2026-10-23"
+    },
+    {
+      "name": "Medium-range consensus",
+      "state": "pending",
+      "note": "opens ~2026-11-23"
+    },
+    {
+      "name": "Sea state",
+      "state": "pending",
+      "note": "opens ~2026-11-23"
+    },
+    {
+      "name": "ECMWF synoptic charts",
+      "state": "pending",
+      "note": "opens ~9-10 days out"
+    },
+    {
+      "name": "Poseidon regional (unofficial)",
+      "state": "pending",
+      "note": "horizon ~5-6 days — rerun closer to the trip"
+    }
+  ],
+  "params": {
+    "wind_mean": {
+      "available": false,
+      "label": "Wind (mean)",
+      "unit": "kt",
+      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+    },
+    "wind_max": {
+      "available": false,
+      "label": "Wind (max)",
+      "unit": "kt",
+      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+    },
+    "gust": {
+      "available": false,
+      "label": "Gust (max)",
+      "unit": "kt",
+      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+    },
+    "rain": {
+      "available": false,
+      "label": "Rain",
+      "unit": "mm",
+      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+    },
+    "temp_lo": {
+      "available": false,
+      "label": "Temp (low)",
+      "unit": "°C",
+      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+    },
+    "temp_hi": {
+      "available": false,
+      "label": "Temp (high)",
+      "unit": "°C",
+      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+    },
+    "wind_dir": {
+      "available": false,
+      "label": "Wind direction",
+      "unit": "",
+      "opensNote": "Opens ~2026-10-23 (EC46 extended range)"
+    },
+    "wave": {
+      "available": false,
+      "label": "Wave height (Hs)",
+      "unit": "m",
+      "opensNote": "Sea state opens ~2026-11-23 — rerun the forecast script closer to the trip"
+    },
+    "period": {
+      "available": false,
+      "label": "Wave period",
+      "unit": "s",
+      "opensNote": "Sea state opens ~2026-11-23 — rerun the forecast script closer to the trip"
+    },
+    "wave_dir": {
+      "available": false,
+      "label": "Wave direction",
+      "unit": "",
+      "opensNote": "Sea state opens ~2026-11-23 — rerun the forecast script closer to the trip"
+    },
+    "poseidon_wind": {
+      "available": false,
+      "label": "Wind (mean)",
+      "unit": "kt",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_wind_max": {
+      "available": false,
+      "label": "Wind (max)",
+      "unit": "kt",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_rain": {
+      "available": false,
+      "label": "Rain",
+      "unit": "mm",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_temp_lo": {
+      "available": false,
+      "label": "Temp (low)",
+      "unit": "°C",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_temp_hi": {
+      "available": false,
+      "label": "Temp (high)",
+      "unit": "°C",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_wave": {
+      "available": false,
+      "label": "Wave height",
+      "unit": "m",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_wind_dir": {
+      "available": false,
+      "label": "Wind direction",
+      "unit": "",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    },
+    "poseidon_wave_dir": {
+      "available": false,
+      "label": "Wave direction",
+      "unit": "",
+      "opensNote": "HCMR Poseidon (unofficial) — horizon is ~5-6 days; rerun closer to the trip"
+    }
+  },
+  "sailingSummary": null,
+  "pageTitle": "Lavrion → Rhodes Forecast",
+  "eyebrow": "Cyclades & Dodecanese · sailing forecast 16-23 Apr",
+  "heading": "Lavrion · Syros · Naxos · Amorgos · Astypalaia · Kos · Symi · Rhodes",
+  "labels": {
+    "Kea Channel (Lavrion/Makronisos–Kea)": {
+      "short": "Kea Ch.",
+      "shortMobile": "KeC"
+    },
+    "Kythnos–Syros (open water)": {
+      "short": "Kythnos–Syros",
+      "shortMobile": "KSy"
+    },
+    "Central Cyclades (Syros–Mykonos–Paros basin)": {
+      "short": "Central Cyc.",
+      "shortMobile": "CeC"
+    },
+    "Tinos–Mykonos strait": {
+      "short": "Tinos–Myk.",
+      "shortMobile": "TiM"
+    },
+    "Paros–Naxos channel": {
+      "short": "Paros–Naxos",
+      "shortMobile": "PNx"
+    },
+    "Small Cyclades (Koufonisia–Amorgos)": {
+      "short": "Small Cyc.",
+      "shortMobile": "SmC"
+    },
+    "Amorgos–Astypalaia crossing (open water)": {
+      "short": "Amorgos–Ast.",
+      "shortMobile": "AmA"
+    },
+    "Astypalaia (W approach)": {
+      "short": "Astyp.",
+      "shortMobile": "Ast"
+    },
+    "Astypalaia–Kos crossing (open water)": {
+      "short": "Ast.–Kos",
+      "shortMobile": "AKo"
+    },
+    "Kos W (off Kefalos)": {
+      "short": "Kos W",
+      "shortMobile": "KoW"
+    },
+    "Kos–Nisyros channel (Kos S-coast lee)": {
+      "short": "Kos–Nisyros",
+      "shortMobile": "KNi"
+    },
+    "Nisyros–Tilos strait": {
+      "short": "Nisyros–Tilos",
+      "shortMobile": "NTi"
+    },
+    "Tilos–Symi (open water S of Datça)": {
+      "short": "Tilos–Symi",
+      "shortMobile": "TSy"
+    },
+    "Symi E (Gialos approach)": {
+      "short": "Symi",
+      "shortMobile": "Sym"
+    },
+    "Rhodes Strait (N tip)": {
+      "short": "Rhodes",
+      "shortMobile": "Rho"
+    }
+  },
+  "mediumModelsLabel": "ECMWF IFS / NOAA GFS / DWD ICON",
+  "spreadWindKt": 6,
+  "spreadDirDeg": 45,
+  "dirFlagMinWindKt": 5,
+  "charts": [],
+  "convection": {},
+  "officialSources": [
+    {
+      "label": "HNMS marine forecast (Greek seas)",
+      "url": "https://www.emy.gr/en/marine?area=greek-seas"
+    },
+    {
+      "label": "HNMS marine warnings",
+      "url": "https://www.emy.gr/en/warnings?tab=sea-regions"
+    },
+    {
+      "label": "HCMR Poseidon sea forecasts",
+      "url": "https://poseidon.hcmr.gr"
+    },
+    {
+      "label": "Navtex 518 kHz — Iraklion (H)"
+    },
+    {
+      "label": "VHF Ch 16 — coast-station weather bulletins are announced here"
+    }
+  ],
+  "spotCoords": {
+    "Kea Channel (Lavrion/Makronisos–Kea)": [
+      37.65,
+      24.2
+    ],
+    "Kythnos–Syros (open water)": [
+      37.45,
+      24.65
+    ],
+    "Central Cyclades (Syros–Mykonos–Paros basin)": [
+      37.35,
+      25.05
+    ],
+    "Tinos–Mykonos strait": [
+      37.53,
+      25.27
+    ],
+    "Paros–Naxos channel": [
+      37.06,
+      25.32
+    ],
+    "Small Cyclades (Koufonisia–Amorgos)": [
+      36.9,
+      25.72
+    ],
+    "Amorgos–Astypalaia crossing (open water)": [
+      36.75,
+      26.0
+    ],
+    "Astypalaia (W approach)": [
+      36.55,
+      26.2
+    ],
+    "Astypalaia–Kos crossing (open water)": [
+      36.58,
+      26.55
+    ],
+    "Kos W (off Kefalos)": [
+      36.7,
+      26.81
+    ],
+    "Kos–Nisyros channel (Kos S-coast lee)": [
+      36.71,
+      27.15
+    ],
+    "Nisyros–Tilos strait": [
+      36.52,
+      27.3
+    ],
+    "Tilos–Symi (open water S of Datça)": [
+      36.5,
+      27.62
+    ],
+    "Symi E (Gialos approach)": [
+      36.58,
+      27.9
+    ],
+    "Rhodes Strait (N tip)": [
+      36.52,
+      28.22
+    ]
+  },
+  "timezone": "Europe/Athens",
+  "cardSummaries": {},
+  "routing": {
+    "boat": {
+      "name": "Jeanneau Sun Odyssey 455 (deep keel, in-mast furling) - Jeanneau VPP",
+      "loa_ft": 47,
+      "polar": {
+        "twa": [
+          40,
+          45,
+          52,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "tws": [
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          20,
+          25
+        ],
+        "speed": [
+          [
+            2.82,
+            4.25,
+            5.45,
+            6.42,
+            7.13,
+            7.51,
+            7.73,
+            7.97,
+            8.12
+          ],
+          [
+            3.15,
+            4.7,
+            5.95,
+            6.95,
+            7.59,
+            7.88,
+            8.06,
+            8.28,
+            8.41
+          ],
+          [
+            3.6,
+            5.24,
+            6.51,
+            7.45,
+            7.98,
+            8.24,
+            8.38,
+            8.6,
+            8.78
+          ],
+          [
+            4.03,
+            5.76,
+            7.08,
+            7.82,
+            8.25,
+            8.54,
+            8.68,
+            8.91,
+            9.12
+          ],
+          [
+            4.39,
+            6.17,
+            7.48,
+            8.14,
+            8.48,
+            8.77,
+            8.99,
+            9.25,
+            9.51
+          ],
+          [
+            4.57,
+            6.37,
+            7.64,
+            8.29,
+            8.7,
+            8.94,
+            9.17,
+            9.55,
+            9.88
+          ],
+          [
+            4.62,
+            6.54,
+            7.83,
+            8.42,
+            8.76,
+            9.11,
+            9.38,
+            9.8,
+            10.22
+          ],
+          [
+            4.7,
+            6.6,
+            7.86,
+            8.51,
+            8.9,
+            9.17,
+            9.46,
+            10.0,
+            10.53
+          ],
+          [
+            4.57,
+            6.43,
+            7.74,
+            8.45,
+            8.95,
+            9.33,
+            9.58,
+            10.05,
+            10.6
+          ],
+          [
+            4.26,
+            6.1,
+            7.48,
+            8.26,
+            8.8,
+            9.28,
+            9.71,
+            10.3,
+            10.68
+          ],
+          [
+            3.56,
+            5.26,
+            6.67,
+            7.7,
+            8.34,
+            8.84,
+            9.32,
+            10.31,
+            11.65
+          ],
+          [
+            2.79,
+            4.22,
+            5.52,
+            6.67,
+            7.6,
+            8.21,
+            8.68,
+            9.56,
+            10.85
+          ],
+          [
+            2.24,
+            3.4,
+            4.53,
+            5.58,
+            6.56,
+            7.43,
+            8.05,
+            8.96,
+            10.05
+          ],
+          [
+            2.07,
+            3.14,
+            4.19,
+            5.2,
+            6.14,
+            7.03,
+            7.74,
+            8.71,
+            9.75
+          ]
+        ]
+      },
+      "polar_efficiency": 0.85,
+      "manoeuvre_penalty_min": 2,
+      "motor_speed_kn": 6.5,
+      "motor_when_sail_below_kn": 4.5,
+      "wave_penalty": {
+        "upwind_twa_max": 70,
+        "per_m_hs": 0.08
+      }
+    },
+    "limits": {
+      "max_wind_kn": 25,
+      "max_gust_kn": 33,
+      "max_hs_m": 2.5
+    },
+    "settings": {
+      "land_clearance_nm": 0.5,
+      "waypoint_radius_nm": 1.0,
+      "time_step_min": 30,
+      "heading_step_deg": 5
+    },
+    "stops": [
+      {
+        "name": "Kea Channel (Lavrion/Makronisos–Kea)",
+        "lat": 37.65,
+        "lon": 24.2,
+        "depart": "2026-12-08"
+      },
+      {
+        "name": "Rhodes Strait (N tip)",
+        "lat": 36.52,
+        "lon": 28.22
+      }
+    ],
+    "circular": false,
+    "grid": null,
+    "gridNote": "Routing wind grid not available this run -- rerun the forecast"
+  }
+}

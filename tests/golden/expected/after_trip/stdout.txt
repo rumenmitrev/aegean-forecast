@@ -1,0 +1,45 @@
+Today 2026-12-20, trip starts in -12 days.
+AI summaries: enabled (area.json "ai" = auto).
+
+##### ECMWF EC46 sub-seasonal, 51-member ENSEMBLE MEAN (36 km) #####
+Ensemble mean smooths out fronts. Read wind as 'regime tendency', not a forecast.
+
+##### Medium-range consensus: mean of ECMWF IFS / NOAA GFS / DWD ICON #####
+Each model sampled over a ~33x27km kernel (3x3 grid, 0.15 deg step) around every spot, not one point. Wind/temp/rain/direction = kernel mean; gust = kernel max, then worst case across the models. Flag = models disagree on wind (>6kt spread) or direction (>45deg spread, wind >= 5kt). Per-model detail is in runs.csv.
+
+##### Sea state: significant wave height, period, direction #####
+Same ~33x27km kernel as wind (3x3 grid, 0.15 deg step): wave height = kernel max (worst case, same reasoning as gust); period/direction = kernel mean. Single model (Open-Meteo Marine), no models-consensus step on top.
+Dates past best_match's ~9-10 day horizon are filled from ECMWF WAM (marked * on the dashboard).
+
+##### ECMWF official synoptic charts (fronts / highs / lows / gradient wind) #####
+Source: charts.ecmwf.int, area 'south_east_europe'. Real ECMWF rendering, not derived numbers -- read pressure contours for fronts/lows.
+  MSLP + 850 hPa wind:
+    2026-12-08: beyond current forecast horizon
+    2026-12-09: beyond current forecast horizon
+    2026-12-10: beyond current forecast horizon
+    2026-12-11: beyond current forecast horizon
+    2026-12-12: beyond current forecast horizon
+    2026-12-13: beyond current forecast horizon
+    2026-12-14: beyond current forecast horizon
+    2026-12-15: beyond current forecast horizon
+  500 hPa geopotential + 850 hPa temperature:
+    2026-12-08: beyond current forecast horizon
+    2026-12-09: beyond current forecast horizon
+    2026-12-10: beyond current forecast horizon
+    2026-12-11: beyond current forecast horizon
+    2026-12-12: beyond current forecast horizon
+    2026-12-13: beyond current forecast horizon
+    2026-12-14: beyond current forecast horizon
+    2026-12-15: beyond current forecast horizon
+(None of the trip dates are inside the chart horizon yet -- rerun closer to the trip.)
+
+##### HCMR Poseidon regional forecast: wind + wave (unofficial, Greek-seas-specific) #####
+Independent second opinion alongside the ECMWF chart above -- own model, own point (no kernel), no gust or wave-period field available from this source. Not a documented/stable API; see aegean_forecast.py's POSEIDON_* comments.
+(Trip dates are beyond HCMR's actual short horizon yet -- rerun closer to the trip.)
+
+History: nothing to save this run (no wind or sea data yet).
+Trend: 0 run(s) used; confidence high 0, medium 0, low 0.
+Generating per-card summaries...
+
+Dashboard written to <TREE>/dashboard.html (publish dir: <TREE>/site/)
+Published by the GitHub Actions 'pages' job to: https://rumenmitrev.github.io/aegean-forecast/
